@@ -1,0 +1,624 @@
+ERROR - 2026-08-10 07:41:34 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/beranda', [], true)
+14 APPPATH\Controllers\Home.php(93): view('pages/beranda', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 07:46:45 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/profil/program_kerja', [], true)
+14 APPPATH\Controllers\Home.php(276): view('pages/profil/program_kerja', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->programKerja()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 07:46:53 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/profil/program_kerja', [], true)
+14 APPPATH\Controllers\Home.php(276): view('pages/profil/program_kerja', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->programKerja()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 07:46:59 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/berita', [], true)
+14 APPPATH\Controllers\Home.php(122): view('pages/berita', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->berita()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 07:53:07 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/berita', [], true)
+14 APPPATH\Controllers\Home.php(122): view('pages/berita', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->berita()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 07:53:52 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/berita', [], true)
+14 APPPATH\Controllers\Home.php(122): view('pages/berita', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->berita()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 08:00:08 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/berita', [], true)
+14 APPPATH\Controllers\Home.php(122): view('pages/berita', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->berita()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 08:00:20 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/berita', [], true)
+14 APPPATH\Controllers\Home.php(122): view('pages/berita', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->berita()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 08:00:23 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/beranda', [], true)
+14 APPPATH\Controllers\Home.php(93): view('pages/beranda', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 08:04:32 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/beranda', [], true)
+14 APPPATH\Controllers\Home.php(93): view('pages/beranda', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 08:05:29 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/beranda', [], true)
+14 APPPATH\Controllers\Home.php(93): view('pages/beranda', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:12:23 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/majelis', [], true)
+14 APPPATH\Controllers\Home.php(330): view('pages/majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->majelis()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:12:29 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:13:39 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:17:46 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:17:52 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/majelis', [], true)
+14 APPPATH\Controllers\Home.php(330): view('pages/majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->majelis()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:17:59 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/majelis', [], true)
+14 APPPATH\Controllers\Home.php(330): view('pages/majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->majelis()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:18:02 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:19:24 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:20:23 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:21:20 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/detail_majelis', [], true)
+14 APPPATH\Controllers\Home.php(382): view('pages/detail_majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->detailMajelis('8')
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:21:32 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/majelis', [], true)
+14 APPPATH\Controllers\Home.php(330): view('pages/majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->majelis()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 09:23:33 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/majelis', [], true)
+14 APPPATH\Controllers\Home.php(330): view('pages/majelis', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->majelis()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-10 11:40:59 --> Table 'db_hmisulbar.tb_cabang' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `tb_cabang`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tb_cabang`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tb_cabang`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1655): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tb_cabang`', [], false)
+ 5 APPPATH\Views\pages\layout\header.php(17): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\header.php')
+ 7 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\View\View.php(489): CodeIgniter\View\View->render('pages/layout/header', null, true)
+ 9 APPPATH\Views\pages\layout\main.php(43): CodeIgniter\View\View->include('pages/layout/header')
+10 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\hmisulbar\\app\\Views\\pages\\layout\\main.php')
+11 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(256): CodeIgniter\View\View->render('pages/layout/main', [], true)
+13 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/beranda', [], true)
+14 APPPATH\Controllers\Home.php(93): view('pages/beranda', [...])
+15 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+16 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+17 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+18 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+20 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
