@@ -2,106 +2,418 @@
 
 namespace App\Controllers;
 
-use App\Models\AumModel;
 use App\Models\BannerModel;
 use App\Models\BeritaModel;
 use App\Models\DokumenModel;
-use App\Models\KampusModel;
-use App\Models\MajelisModel;
-use App\Models\OpiniModel;
-use App\Models\OrtomModel;
-use App\Models\PdmModel;
-use App\Models\ProgramKerjaModel;
-use App\Models\RefleksiModel;
-use App\Models\SekolahModel;
-use App\Models\SejarahModel;
+use App\Models\EkstrakurikulerModel;
+use App\Models\FasilitasModel;
+use App\Models\GaleriModel;
+use App\Models\GtkModel;
+use App\Models\JurusanModel;
+use App\Models\MitraIndustriModel;
+use App\Models\PengumumanModel;
+use App\Models\PpdbModel;
+use App\Models\PrestasiModel;
+use App\Models\ProfilSekolahModel;
 use App\Models\SliderModel;
-use App\Models\StrukturOrganisasiModel;
-use App\Models\TentangKamiModel;
 use App\Models\VisiMisiModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Home extends BaseController
 {
-    protected BannerModel $bannerModel;
-    protected BeritaModel $beritaModel;
-    protected DokumenModel $dokumenModel;
-    protected RefleksiModel $refleksiModel;
-    protected SliderModel $sliderModel;
-    protected TentangKamiModel $tentangKamiModel;
+    protected ProfilSekolahModel $profilModel;
     protected VisiMisiModel $visiMisiModel;
-    protected SejarahModel $sejarahModel;
-    protected StrukturOrganisasiModel $strukturModel;
-    protected ProgramKerjaModel $programModel;
-    protected AumModel $aumModel;
-    protected OrtomModel $ortomModel;
-    protected SekolahModel $sekolahModel;
-    protected KampusModel $kampusModel;
-    protected MajelisModel $majelisModel;
-    protected PdmModel $pdmModel;
-    protected OpiniModel $opiniModel;
+    protected JurusanModel $jurusanModel;
+    protected GtkModel $gtkModel;
+    protected EkstrakurikulerModel $ekskulModel;
+    protected FasilitasModel $fasilitasModel;
+    protected PrestasiModel $prestasiModel;
+    protected MitraIndustriModel $mitraModel;
+    protected PpdbModel $ppdbModel;
+    protected BeritaModel $beritaModel;
+    protected PengumumanModel $pengumumanModel;
+    protected DokumenModel $dokumenModel;
+    protected GaleriModel $galeriModel;
+    protected SliderModel $sliderModel;
+    protected BannerModel $bannerModel;
 
     public function __construct()
     {
         helper(['text', 'url', 'number', 'form']);
 
-        $this->bannerModel      = new BannerModel();
-        $this->beritaModel      = new BeritaModel();
-        $this->dokumenModel     = new DokumenModel();
-        $this->refleksiModel    = new RefleksiModel();
-        $this->sliderModel      = new SliderModel();
-        $this->tentangKamiModel = new TentangKamiModel();
-        $this->visiMisiModel    = new VisiMisiModel();
-        $this->sejarahModel     = new SejarahModel();
-        $this->strukturModel    = new StrukturOrganisasiModel();
-        $this->programModel     = new ProgramKerjaModel();
-        $this->aumModel         = new AumModel();
-        $this->ortomModel       = new OrtomModel();
-        $this->sekolahModel     = new SekolahModel();
-        $this->kampusModel      = new KampusModel();
-        $this->majelisModel     = new MajelisModel();
-        $this->pdmModel         = new PdmModel();
-        $this->opiniModel       = new OpiniModel();
+        $this->profilModel     = new ProfilSekolahModel();
+        $this->visiMisiModel   = new VisiMisiModel();
+        $this->jurusanModel    = new JurusanModel();
+        $this->gtkModel        = new GtkModel();
+        $this->ekskulModel     = new EkstrakurikulerModel();
+        $this->fasilitasModel  = new FasilitasModel();
+        $this->prestasiModel   = new PrestasiModel();
+        $this->mitraModel      = new MitraIndustriModel();
+        $this->ppdbModel       = new PpdbModel();
+        $this->beritaModel     = new BeritaModel();
+        $this->pengumumanModel = new PengumumanModel();
+        $this->dokumenModel    = new DokumenModel();
+        $this->galeriModel     = new GaleriModel();
+        $this->sliderModel     = new SliderModel();
+        $this->bannerModel     = new BannerModel();
     }
 
+    /**
+     * Data global untuk Navbar & Footer (Identitas Sekolah & Daftar Jurusan)
+     */
     private function getNavData(): array
     {
+        $profilSekolah = $this->profilModel->first() ?? [];
+        $navJurusan    = $this->jurusanModel
+            ->where('status', 'Aktif')
+            ->orderBy('nama_jurusan', 'ASC')
+            ->findAll();
+
         return [
-            'navAum'    => $this->aumModel->orderBy('jenis', 'ASC')->orderBy('nama_aum', 'ASC')->findAll(),
-            'navKampus' => $this->kampusModel->orderBy('nama_kampus', 'ASC')->findAll(),
+            'profilSekolah' => $profilSekolah,
+            'identitas'     => $profilSekolah,
+            'navJurusan'    => $navJurusan,
         ];
     }
 
+    // ==========================================
+    // 1. HALAMAN BERANDA
+    // ==========================================
+
     public function index(): string
     {
-        $data = array_merge($this->getNavData(), [
-            'title'          => 'BADKO HMI Sulawesi Barat ',
-            'sliders'        => $this->sliderModel->where('status', 'aktif')->orderBy('id', 'DESC')->findAll(),
-            'banners'        => $this->bannerModel->where('status', 'aktif')->orderBy('id', 'DESC')->findAll(),
-            'berita'         => $this->beritaModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(6),
-            'opini'          => $this->opiniModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(4),
-            'refleksi'       => $this->refleksiModel->orderBy('created_at', 'DESC')->findAll(4),
+        $db           = \Config\Database::connect();
+        $tabelGtk     = $this->gtkModel->table ?? 'gtk';
+        $jurusanAktif = $this->jurusanModel->where('status', 'Aktif')->orderBy('id_jurusan', 'ASC')->findAll();
+        $mitraAktif   = $this->mitraModel->orderBy('id_mitra', 'DESC')->findAll();
 
-            // Perhitungan Statistik Realtime
-            'total_pdm'      => $this->pdmModel->countAllResults(),
-            'total_sekolah'  => $this->sekolahModel->countAllResults(),
-            'total_majelis'  => $this->majelisModel->where('status', 'aktif')->countAllResults(),
-            'total_aum'      => $this->aumModel->countAllResults(),
-            'pdm_list'       => $this->pdmModel->orderBy('nama_pdm', 'ASC')->findAll(),
+        $totalGtk = $db->fieldExists('status', $tabelGtk)
+            ? $this->gtkModel->where('status', 'Aktif')->countAllResults()
+            : $this->gtkModel->countAllResults();
+
+        $data = array_merge($this->getNavData(), [
+            'title'          => 'SMK YPPP Wonomulyo - Unggul, Berkarakter & Siap Kerja',
+            'sliders'        => $this->sliderModel->where('status', 'aktif')->orderBy('urutan', 'ASC')->findAll(),
+            'banners'        => $this->bannerModel->where('status', 'aktif')->orderBy('id', 'DESC')->findAll(),
+            'jurusan'        => $jurusanAktif,
+            'jurusan_list'   => $jurusanAktif,
+            'berita'         => $this->beritaModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(6),
+            'pengumuman'     => $this->pengumumanModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(4),
+            'prestasi'       => $this->prestasiModel->orderBy('tahun', 'DESC')->orderBy('id_prestasi', 'DESC')->findAll(4),
+            'mitra'          => $mitraAktif,
+            'mitra_list'     => $mitraAktif,
+            'galeri'         => $this->galeriModel->orderBy('tanggal', 'DESC')->findAll(6),
+
+            // Statistik Realtime Sekolah
+            'total_jurusan'  => $this->jurusanModel->where('status', 'Aktif')->countAllResults(),
+            'total_gtk'      => $totalGtk,
+            'total_ekskul'   => $this->ekskulModel->where('status', 'Aktif')->countAllResults(),
+            'total_mitra'    => $this->mitraModel->countAllResults(),
+            'total_prestasi' => $this->prestasiModel->countAllResults(),
         ]);
 
         return view('pages/beranda', $data);
     }
 
     // ==========================================
-    // METHOD HALAMAN BERITA PUBLIK
+    // 2. PROFIL SEKOLAH
+    // ==========================================
+
+    public function profil(): string
+    {
+        $profil  = $this->profilModel->first() ?? [];
+        $sliders = $this->sliderModel->where('status', 'aktif')->orderBy('urutan', 'ASC')->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'     => 'Profil & Gambaran Umum - SMK YPPP Wonomulyo',
+            'profil'    => $profil,
+            'identitas' => $profil,
+            'banners'   => $sliders,
+        ]);
+
+        $viewPath = is_file(APPPATH . 'Views/pages/profil/index.php')
+            ? 'pages/profil/index'
+            : 'pages/profil/tentang_kami';
+
+        return view($viewPath, $data);
+    }
+
+    public function visiMisi(): string
+    {
+        $data = array_merge($this->getNavData(), [
+            'title'     => 'Visi, Misi & Tujuan - SMK YPPP Wonomulyo',
+            'visi_misi' => $this->visiMisiModel->orderBy('id_visi', 'DESC')->first() ?? [],
+        ]);
+
+        return view('pages/profil/visi_misi', $data);
+    }
+
+    public function gtk(): string
+    {
+        $db       = \Config\Database::connect();
+        $tabelGtk = $this->gtkModel->table ?? 'gtk';
+        $kategori = $this->request->getGet('kategori');
+
+        // Deteksi otomatis nama kolom yang ada pada tabel GTK
+        $kolomStatus   = $db->fieldExists('status', $tabelGtk) ? 'status' : null;
+        $kolomKategori = $db->fieldExists('kategori', $tabelGtk)
+            ? 'kategori'
+            : ($db->fieldExists('jenis_ptk', $tabelGtk) ? 'jenis_ptk' : null);
+        $kolomUrutan   = $db->fieldExists('urutan', $tabelGtk) ? 'urutan' : null;
+        $kolomNama     = $db->fieldExists('nama', $tabelGtk)
+            ? 'nama'
+            : ($db->fieldExists('nama_lengkap', $tabelGtk)
+                ? 'nama_lengkap'
+                : ($db->fieldExists('nama_gtk', $tabelGtk) ? 'nama_gtk' : ($this->gtkModel->primaryKey ?? 'id_gtk')));
+
+        $builder = $this->gtkModel;
+
+        if ($kolomStatus !== null) {
+            $builder->where($kolomStatus, 'Aktif');
+        }
+
+        if (!empty($kategori) && $kolomKategori !== null) {
+            $builder->where($kolomKategori, $kategori);
+        }
+
+        if ($kolomUrutan !== null) {
+            $builder->orderBy($kolomUrutan, 'ASC');
+        }
+
+        $gtkList = $builder->orderBy($kolomNama, 'ASC')->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'          => 'Guru & Tenaga Kependidikan - SMK YPPP Wonomulyo',
+            'gtkList'        => $gtkList,
+            'gtk_list'       => $gtkList,
+            'filterKategori' => $kategori,
+        ]);
+
+        return view('pages/profil/gtk', $data);
+    }
+
+    public function fasilitas(): string
+    {
+        $kategori = $this->request->getGet('kategori');
+
+        if (!empty($kategori)) {
+            $this->fasilitasModel->where('kategori', $kategori);
+        }
+
+        $fasilitasList = $this->fasilitasModel->orderBy('id_fasilitas', 'DESC')->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'          => 'Sarana & Prasarana - SMK YPPP Wonomulyo',
+            'fasilitasList'  => $fasilitasList,
+            'fasilitas_list' => $fasilitasList,
+            'filterKategori' => $kategori,
+        ]);
+
+        return view('pages/profil/fasilitas', $data);
+    }
+
+    // ==========================================
+    // 3. KOMPETENSI KEAHLIAN (JURUSAN)
+    // ==========================================
+
+    public function jurusan(): string
+    {
+        $jurusanList = $this->jurusanModel
+            ->where('status', 'Aktif')
+            ->orderBy('nama_jurusan', 'ASC')
+            ->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'        => 'Kompetensi Keahlian - SMK YPPP Wonomulyo',
+            'jurusanList'  => $jurusanList,
+            'jurusan_list' => $jurusanList,
+        ]);
+
+        return view('pages/jurusan', $data);
+    }
+
+    public function detailJurusan($param = null): string
+    {
+        if (!$param) {
+            throw PageNotFoundException::forPageNotFound('Kompetensi keahlian tidak ditemukan.');
+        }
+
+        $field   = is_numeric($param) ? 'id_jurusan' : 'slug';
+        $jurusan = $this->jurusanModel
+            ->where('status', 'Aktif')
+            ->where($field, $param)
+            ->first();
+
+        if (!$jurusan) {
+            throw PageNotFoundException::forPageNotFound('Kompetensi keahlian tidak ditemukan.');
+        }
+
+        $jurusanLainnya = $this->jurusanModel
+            ->where('status', 'Aktif')
+            ->where('id_jurusan !=', $jurusan['id_jurusan'])
+            ->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'          => $jurusan['nama_jurusan'] . ' - SMK YPPP Wonomulyo',
+            'jurusan'        => $jurusan,
+            'jurusanLainnya' => $jurusanLainnya,
+        ]);
+
+        return view('pages/detail_jurusan', $data);
+    }
+
+    // ==========================================
+    // 4. KESISWAAN (EKSKUL & PRESTASI) & BKK / MITRA
+    // ==========================================
+
+    public function ekstrakurikuler(): string
+    {
+        $ekskulList = $this->ekskulModel
+            ->where('status', 'Aktif')
+            ->orderBy('nama_ekskul', 'ASC')
+            ->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'           => 'Ekstrakurikuler - SMK YPPP Wonomulyo',
+            'ekskulList'      => $ekskulList,
+            'ekskul_list'     => $ekskulList,
+            'ekstrakurikuler' => $ekskulList,
+        ]);
+
+        return view('pages/ekstrakurikuler', $data);
+    }
+
+    public function prestasi(): string
+    {
+        $tingkat = $this->request->getGet('tingkat');
+
+        if (!empty($tingkat)) {
+            $this->prestasiModel->where('tingkat', $tingkat);
+        }
+
+        $prestasiList = $this->prestasiModel
+            ->orderBy('tahun', 'DESC')
+            ->orderBy('id_prestasi', 'DESC')
+            ->paginate(9, 'prestasi');
+
+        $data = array_merge($this->getNavData(), [
+            'title'         => 'Prestasi Siswa & Sekolah - SMK YPPP Wonomulyo',
+            'prestasiList'  => $prestasiList,
+            'prestasi_list' => $prestasiList,
+            'prestasi'      => $prestasiList,
+            'pager'         => $this->prestasiModel->pager,
+            'filterTingkat' => $tingkat,
+        ]);
+
+        return view('pages/prestasi', $data);
+    }
+
+    public function mitraIndustri(): string
+    {
+        $keyword = $this->request->getGet('q');
+
+        if (!empty($keyword)) {
+            $this->mitraModel->groupStart()
+                ->like('nama_perusahaan', $keyword)
+                ->orLike('bidang_usaha', $keyword)
+                ->orLike('kota', $keyword)
+                ->groupEnd();
+        }
+
+        $mitraList = $this->mitraModel->orderBy('nama_perusahaan', 'ASC')->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'      => 'Mitra Industri & BKK - SMK YPPP Wonomulyo',
+            'mitraList'  => $mitraList,
+            'mitra_list' => $mitraList,
+            'keyword'    => $keyword,
+        ]);
+
+        $viewPath = is_file(APPPATH . 'Views/pages/mitra_industri.php')
+            ? 'pages/mitra_industri'
+            : 'pages/mitra';
+
+        return view($viewPath, $data);
+    }
+
+    public function mitra(): string
+    {
+        return $this->mitraIndustri();
+    }
+
+    // ==========================================
+    // 5. PPDB ONLINE (PENERIMAAN PESERTA DIDIK BARU)
+    // ==========================================
+
+    public function ppdb(): string
+    {
+        $jurusanList = $this->jurusanModel
+            ->where('status', 'Aktif')
+            ->orderBy('nama_jurusan', 'ASC')
+            ->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'        => 'PPDB Online - SMK YPPP Wonomulyo',
+            'jurusanList'  => $jurusanList,
+            'jurusan_list' => $jurusanList,
+            'brosurPpdb'   => $this->dokumenModel->where('kategori', 'PPDB')->where('akses', 'Publik')->findAll(),
+        ]);
+
+        return view('pages/ppdb', $data);
+    }
+
+    public function daftarPpdb()
+    {
+        $rules = [
+            'nisn'                => 'required|min_length[10]|max_length[20]',
+            'nama_lengkap'        => 'required|min_length[3]|max_length[150]',
+            'jenis_kelamin'       => 'required|in_list[L,P]',
+            'asal_sekolah'        => 'required',
+            'id_jurusan_pilihan1' => 'required|numeric',
+            'no_hp_siswa'         => 'required',
+            'alamat'              => 'required',
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $noPendaftaran = 'PPDB-' . date('Y') . '-' . strtoupper(substr(uniqid(), -5));
+
+        $this->ppdbModel->insert([
+            'no_pendaftaran'      => $noPendaftaran,
+            'nisn'                => $this->request->getPost('nisn'),
+            'nama_lengkap'        => $this->request->getPost('nama_lengkap'),
+            'jenis_kelamin'       => $this->request->getPost('jenis_kelamin'),
+            'tempat_lahir'        => $this->request->getPost('tempat_lahir'),
+            'tanggal_lahir'       => $this->request->getPost('tanggal_lahir'),
+            'asal_sekolah'        => $this->request->getPost('asal_sekolah'),
+            'id_jurusan_pilihan1' => $this->request->getPost('id_jurusan_pilihan1'),
+            'id_jurusan_pilihan2' => $this->request->getPost('id_jurusan_pilihan2') ?: null,
+            'no_hp_siswa'         => $this->request->getPost('no_hp_siswa'),
+            'nama_orang_tua'      => $this->request->getPost('nama_orang_tua'),
+            'no_hp_ortu'          => $this->request->getPost('no_hp_ortu'),
+            'alamat'              => $this->request->getPost('alamat'),
+            'tahun_ajaran'        => date('Y') . '/' . (date('Y') + 1),
+        ]);
+
+        return redirect()->to('/ppdb')->with('success', 'Pendaftaran berhasil! Nomor Pendaftaran Anda: <b>' . $noPendaftaran . '</b>');
+    }
+
+    // ==========================================
+    // 6. BERITA & PENGUMUMAN
     // ==========================================
 
     public function berita(): string
     {
-        $keyword = $this->request->getGet('q');
+        $keyword  = $this->request->getGet('q');
+        $kategori = $this->request->getGet('kategori');
 
         $this->beritaModel->where('status', 'Publish');
+
+        if (!empty($kategori)) {
+            $this->beritaModel->where('kategori', $kategori);
+        }
 
         if (!empty($keyword)) {
             $this->beritaModel->groupStart()
@@ -111,12 +423,15 @@ class Home extends BaseController
                 ->groupEnd();
         }
 
-        $beritaList = $this->beritaModel->orderBy('tanggal', 'DESC')->findAll();
+        $beritaList = $this->beritaModel->orderBy('tanggal', 'DESC')->paginate(9, 'berita');
 
         $data = array_merge($this->getNavData(), [
-            'title'   => 'Berita & Informasi - HMI Sulawesi Barat',
-            'berita'  => $beritaList,
-            'keyword' => $keyword,
+            'title'          => 'Berita & Artikel - SMK YPPP Wonomulyo',
+            'berita'         => $beritaList,
+            'beritaList'     => $beritaList,
+            'pager'          => $this->beritaModel->pager,
+            'keyword'        => $keyword,
+            'filterKategori' => $kategori,
         ]);
 
         return view('pages/berita', $data);
@@ -138,6 +453,11 @@ class Home extends BaseController
             throw PageNotFoundException::forPageNotFound('Berita tidak ditemukan.');
         }
 
+        // Tambah jumlah pembaca (views)
+        $this->beritaModel->update($berita['id_berita'], [
+            'views' => ($berita['views'] ?? 0) + 1,
+        ]);
+
         $beritaTerkini = $this->beritaModel
             ->where('status', 'Publish')
             ->where('id_berita !=', $berita['id_berita'])
@@ -145,7 +465,7 @@ class Home extends BaseController
             ->findAll(5);
 
         $data = array_merge($this->getNavData(), [
-            'title'         => $berita['judul'] . ' - Badko HMI Sulawesi Barat',
+            'title'         => $berita['judul'] . ' - SMK YPPP Wonomulyo',
             'berita'        => $berita,
             'beritaTerkini' => $beritaTerkini,
         ]);
@@ -153,569 +473,88 @@ class Home extends BaseController
         return view('pages/detail_berita', $data);
     }
 
-    // ==========================================
-    // METHOD HALAMAN OPINI PUBLIK
-    // ==========================================
-
-    public function opini(): string
+    public function pengumuman(): string
     {
         $keyword = $this->request->getGet('q');
 
-        $this->opiniModel->where('status', 'Publish');
+        $this->pengumumanModel->where('status', 'Publish');
 
         if (!empty($keyword)) {
-            $this->opiniModel->groupStart()
+            $this->pengumumanModel->groupStart()
                 ->like('judul', $keyword)
                 ->orLike('isi', $keyword)
-                ->orLike('penulis', $keyword)
                 ->groupEnd();
         }
 
-        $opiniList = $this->opiniModel->orderBy('tanggal', 'DESC')->paginate(9, 'opini');
+        $pengumumanList = $this->pengumumanModel->orderBy('tanggal', 'DESC')->paginate(10, 'pengumuman');
 
         $data = array_merge($this->getNavData(), [
-            'title'   => 'Artikel & Opini - HMI Sulawesi Barat',
-            'opini'   => $opiniList,
-            'pager'   => $this->opiniModel->pager,
-            'keyword' => $keyword,
+            'title'          => 'Pengumuman Sekolah - SMK YPPP Wonomulyo',
+            'pengumuman'     => $pengumumanList,
+            'pengumumanList' => $pengumumanList,
+            'pager'          => $this->pengumumanModel->pager,
+            'keyword'        => $keyword,
         ]);
 
-        return view('pages/opini', $data);
+        return view('pages/pengumuman', $data);
     }
 
-    public function detailOpini($param = null): string
+    public function detailPengumuman($param = null): string
     {
         if (!$param) {
-            throw PageNotFoundException::forPageNotFound('Artikel opini tidak ditemukan.');
+            throw PageNotFoundException::forPageNotFound('Pengumuman tidak ditemukan.');
         }
 
-        $pk    = $this->opiniModel->primaryKey;
-        $field = is_numeric($param) ? $pk : 'slug';
-
-        $opini = $this->opiniModel
+        $field      = is_numeric($param) ? 'id_pengumuman' : 'slug';
+        $pengumuman = $this->pengumumanModel
             ->where('status', 'Publish')
             ->where($field, $param)
             ->first();
 
-        if (!$opini) {
-            throw PageNotFoundException::forPageNotFound('Artikel opini tidak ditemukan.');
+        if (!$pengumuman) {
+            throw PageNotFoundException::forPageNotFound('Pengumuman tidak ditemukan.');
         }
-
-        if (array_key_exists('views', $opini)) {
-            $this->opiniModel->update($opini[$pk], [
-                'views' => ($opini['views'] ?? 0) + 1
-            ]);
-        }
-
-        $opiniTerkini = $this->opiniModel
-            ->where('status', 'Publish')
-            ->where("{$pk} !=", $opini[$pk])
-            ->orderBy('tanggal', 'DESC')
-            ->findAll(5);
 
         $data = array_merge($this->getNavData(), [
-            'title'        => $opini['judul'] . ' - HMI Sulawesi Barat',
-            'opini'        => $opini,
-            'opiniTerkini' => $opiniTerkini,
+            'title'      => $pengumuman['judul'] . ' - SMK YPPP Wonomulyo',
+            'pengumuman' => $pengumuman,
         ]);
 
-        return view('pages/detail_opini', $data);
+        return view('pages/detail_pengumuman', $data);
     }
 
     // ==========================================
-    // METHOD HALAMAN PROFIL PUBLIK
+    // 7. GALERI & UNDUHAN DOKUMEN
     // ==========================================
 
-    public function tentangKami(): string
+    public function galeri(): string
     {
-        $data = array_merge($this->getNavData(), [
-            'title'   => 'Tentang Kami - HMI Sulawesi Barat',
-            'tentang' => $this->tentangKamiModel->first(),
-        ]);
+        $tipe = $this->request->getGet('tipe');
 
-        return view('pages/profil/tentang_kami', $data);
-    }
-
-    public function visiMisi(): string
-    {
-        $data = array_merge($this->getNavData(), [
-            'title'     => 'Visi & Misi - HMI Sulawesi Barat',
-            'visi_misi' => $this->visiMisiModel->orderBy('id_visi', 'DESC')->first(),
-        ]);
-
-        return view('pages/profil/visi_misi', $data);
-    }
-
-    public function sejarah(): string
-    {
-        $data = array_merge($this->getNavData(), [
-            'title'   => 'Sejarah - HMI Sulawesi Barat',
-            'sejarah' => $this->sejarahModel->findAll(),
-        ]);
-
-        return view('pages/profil/sejarah', $data);
-    }
-
-    public function strukturOrganisasi(): string
-    {
-        $data = array_merge($this->getNavData(), [
-            'title'    => 'Struktur Organisasi - HMI Sulawesi Barat',
-            'struktur' => $this->strukturModel->orderBy('urutan', 'ASC')->orderBy('id_struktur', 'ASC')->findAll(),
-        ]);
-
-        return view('pages/profil/struktur_organisasi', $data);
-    }
-
-    public function programKerja(): string
-    {
-        $data = array_merge($this->getNavData(), [
-            'title'         => 'Program Kerja - HMI Sulawesi Barat',
-            'program_kerja' => $this->programModel->orderBy('tahun', 'DESC')->orderBy('id_program', 'DESC')->findAll(),
-        ]);
-
-        return view('pages/profil/program_kerja', $data);
-    }
-
-    public function aum(): string
-    {
-        $jenisFilter = $this->request->getGet('jenis');
-
-        if (!empty($jenisFilter)) {
-            $this->aumModel->where('jenis', $jenisFilter);
+        if (!empty($tipe)) {
+            $this->galeriModel->where('tipe', $tipe);
         }
 
-        $amalUsaha = $this->aumModel->orderBy('id_aum', 'DESC')->findAll();
+        $galeriList = $this->galeriModel->orderBy('tanggal', 'DESC')->paginate(12, 'galeri');
 
         $data = array_merge($this->getNavData(), [
-            'title'       => 'Amal Usaha Muhammadiyah (AUM) - PWM Sulawesi Barat',
-            'amalUsaha'   => $amalUsaha,
-            'filterJenis' => $jenisFilter,
+            'title'       => 'Galeri Kegiatan - SMK YPPP Wonomulyo',
+            'galeri'      => $galeriList,
+            'galeriList'  => $galeriList,
+            'galeri_list' => $galeriList,
+            'pager'       => $this->galeriModel->pager,
+            'filterTipe'  => $tipe,
         ]);
 
-        return view('pages/profil/aum', $data);
+        return view('pages/galeri', $data);
     }
-
-    // ==========================================
-    // METHOD HALAMAN DIREKTORI MAJELIS & LEMBAGA
-    // ==========================================
-
-    public function majelis(): string
-    {
-        $keyword = $this->request->getGet('q');
-        $jenis   = $this->request->getGet('jenis');
-
-        $this->majelisModel->where('status', 'aktif');
-
-        if (!empty($jenis)) {
-            $this->majelisModel->where('jenis', $jenis);
-        }
-
-        if (!empty($keyword)) {
-            $this->majelisModel->groupStart()
-                ->like('nama_majelis', $keyword)
-                ->orLike('deskripsi_singkat', $keyword)
-                ->orLike('nomor_sk', $keyword)
-                ->groupEnd();
-        }
-
-        $dataMajelis = $this->majelisModel->orderBy('nama_majelis', 'ASC')->findAll();
-
-        $data = array_merge($this->getNavData(), [
-            'title'       => 'Direktori Bidang & Lembaga - HMI Sulawesi Barat',
-            'majelis'     => $dataMajelis,
-            'keyword'     => $keyword,
-            'filterJenis' => $jenis,
-        ]);
-
-        return view('pages/majelis', $data);
-    }
-
-    public function detailMajelis($id = null): string
-    {
-        if (!$id) {
-            throw PageNotFoundException::forPageNotFound('Data Majelis/Lembaga tidak ditemukan.');
-        }
-
-        $majelis = $this->majelisModel->find($id);
-
-        if (!$majelis) {
-            throw PageNotFoundException::forPageNotFound('Data Majelis/Lembaga tidak ditemukan.');
-        }
-
-        $db = \Config\Database::connect();
-
-        $pimpinan = $db->table('majelis_pimpinan')
-            ->where('id_majelis', $id)
-            ->orderBy('urutan', 'ASC')
-            ->get()->getResultArray();
-
-        $pakar = $db->table('majelis_pakar')
-            ->where('id_majelis', $id)
-            ->orderBy('urutan', 'ASC')
-            ->get()->getResultArray();
-
-        $bidang = $db->table('majelis_bidang')
-            ->where('id_majelis', $id)
-            ->orderBy('urutan', 'ASC')
-            ->get()->getResultArray();
-
-        foreach ($bidang as &$b) {
-            $b['anggota'] = $db->table('majelis_anggota_bidang')
-                ->where('id_bidang', $b['id_bidang'])
-                ->orderBy('urutan', 'ASC')
-                ->get()->getResultArray();
-        }
-
-        $programKerja = $db->table('program_kerja')
-            ->where('id_majelis', $id)
-            ->get()->getResultArray();
-
-        $data = array_merge($this->getNavData(), [
-            'title'         => $majelis['nama_majelis'] . ' - HMI Sulawesi Barat',
-            'majelis'       => $majelis,
-            'pimpinan'      => $pimpinan,
-            'bidang'        => $bidang,
-            'program_kerja' => $programKerja,
-            'pakar'         => $pakar,
-        ]);
-
-        return view('pages/detail_majelis', $data);
-    }
-
-    // ==========================================
-    // METHOD HALAMAN USAHA & FASILITAS LAINNYA
-    // ==========================================
-
-    public function usahaLain(): string
-    {
-        $jenisFilter = $this->request->getGet('jenis');
-        $keyword     = $this->request->getGet('q');
-
-        if (!empty($jenisFilter)) {
-            $this->aumModel->where('jenis', $jenisFilter);
-        }
-
-        if (!empty($keyword)) {
-            $this->aumModel->groupStart()
-                ->like('nama_aum', $keyword)
-                ->orLike('pimpinan', $keyword)
-                ->orLike('alamat', $keyword)
-                ->groupEnd();
-        }
-
-        $listUsaha = $this->aumModel->orderBy('id_aum', 'DESC')->findAll();
-
-        $data = array_merge($this->getNavData(), [
-            'title'       => 'Direktori Usaha Lainnya & Fasilitas - HMI Sulawesi Barat',
-            'listUsaha'   => $listUsaha,
-            'filterJenis' => $jenisFilter,
-            'keyword'     => $keyword,
-        ]);
-
-        return view('pages/usaha_lain', $data);
-    }
-
-    public function detailUsaha($id = null): string
-    {
-        if (!$id) {
-            throw PageNotFoundException::forPageNotFound('Data Usaha / Fasilitas tidak ditemukan.');
-        }
-
-        $aum = $this->aumModel->find($id);
-
-        if (!$aum) {
-            throw PageNotFoundException::forPageNotFound('Data Usaha / Fasilitas tidak ditemukan.');
-        }
-
-        $usahaLainnya = $this->aumModel
-            ->where('id_aum !=', $aum['id_aum'])
-            ->orderBy('id_aum', 'DESC')
-            ->findAll(6);
-
-        $data = array_merge($this->getNavData(), [
-            'title'        => $aum['nama_aum'] . ' - HMI Sulawesi Barat',
-            'aum'          => $aum,
-            'usahaLainnya' => $usahaLainnya,
-        ]);
-
-        return view('pages/usaha_detail', $data);
-    }
-
-    public function ortom(): string
-    {
-        $data = array_merge($this->getNavData(), [
-            'title' => 'Organisasi Otonom (Ortom) - HMI Sulawesi Barat',
-            'ortom' => $this->ortomModel->findAll(),
-        ]);
-
-        return view('pages/profil/ortom', $data);
-    }
-
-    // ==========================================
-    // METHOD HALAMAN DIREKTORI SEKOLAH
-    // ==========================================
-
-    public function sekolah(): string
-    {
-        $keyword    = $this->request->getGet('q');
-        $jenjang    = $this->request->getGet('tingkat');
-        $kabupaten  = $this->request->getGet('kabupaten');
-        $akreditasi = $this->request->getGet('akreditasi');
-        $urutan     = $this->request->getGet('urutan') ?? 'nama';
-
-        $applyFilter = function ($model) use ($keyword, $jenjang, $kabupaten, $akreditasi) {
-            if (!empty($keyword)) {
-                $model->groupStart()
-                    ->like('nama_sekolah', $keyword)
-                    ->orLike('npsn', $keyword)
-                    ->orLike('alamat', $keyword)
-                    ->orLike('kepala_sekolah', $keyword)
-                    ->groupEnd();
-            }
-            if (!empty($jenjang)) {
-                $model->where('jenjang', $jenjang);
-            }
-            if (!empty($kabupaten)) {
-                $model->where('kabupaten_kota', $kabupaten);
-            }
-            if (!empty($akreditasi)) {
-                $model->where('akreditasi', $akreditasi);
-            }
-        };
-
-        $this->sekolahModel->resetQuery();
-        $applyFilter($this->sekolahModel);
-
-        if ($urutan === 'kabupaten') {
-            $this->sekolahModel->orderBy('kabupaten_kota', 'ASC')->orderBy('nama_sekolah', 'ASC');
-        } else {
-            $this->sekolahModel->orderBy('nama_sekolah', 'ASC');
-        }
-
-        $sekolahList   = $this->sekolahModel->paginate(12, 'sekolah');
-        $pager         = $this->sekolahModel->pager;
-        $totalFiltered = $pager->getTotal('sekolah');
-
-        $stats = $this->sekolahModel
-            ->select('
-                COUNT(*) as total_sekolah,
-                SUM(CASE WHEN akreditasi = "A" THEN 1 ELSE 0 END) as total_akre_a,
-                SUM(CASE WHEN akreditasi = "B" THEN 1 ELSE 0 END) as total_akre_b,
-                COUNT(DISTINCT CASE WHEN kabupaten_kota IS NOT NULL AND kabupaten_kota != "" AND kabupaten_kota != "-" THEN kabupaten_kota END) as total_kabupaten
-            ')
-            ->first();
-
-        $listJenjangMaster = ['MA', 'MI', 'MTS', 'SD', 'SLB', 'SMA', 'SMK', 'SMP'];
-        $statJenjang       = array_fill_keys($listJenjangMaster, 0);
-
-        $rawJenjang = $this->sekolahModel
-            ->select('jenjang, COUNT(*) as total')
-            ->where('jenjang IS NOT NULL')
-            ->where('jenjang !=', '')
-            ->groupBy('jenjang')
-            ->findAll();
-
-        foreach ($rawJenjang as $row) {
-            $jKey = strtoupper(trim($row['jenjang'] ?? ''));
-            if (array_key_exists($jKey, $statJenjang)) {
-                $statJenjang[$jKey] = (int)$row['total'];
-            }
-        }
-
-        $listKabupaten = $this->sekolahModel
-            ->select('kabupaten_kota, COUNT(*) as total')
-            ->where('kabupaten_kota !=', '')
-            ->where('kabupaten_kota IS NOT NULL')
-            ->where('kabupaten_kota !=', '-')
-            ->groupBy('kabupaten_kota')
-            ->orderBy('kabupaten_kota', 'ASC')
-            ->findAll();
-
-        $statKabupaten = $listKabupaten;
-        usort($statKabupaten, fn($a, $b) => $b['total'] <=> $a['total']);
-        $statKabupaten = array_slice($statKabupaten, 0, 6);
-
-        $data = array_merge($this->getNavData(), [
-            'title'          => 'Direktori Sekolah & Madrasah - PWM Sulawesi Barat',
-            'sekolahList'    => $sekolahList,
-            'pager'          => $pager,
-            'totalSekolah'   => (int)($stats['total_sekolah'] ?? 0),
-            'totalFiltered'  => $totalFiltered,
-            'totalKabupaten' => (int)($stats['total_kabupaten'] ?? 0),
-            'totalAkreA'     => (int)($stats['total_akre_a'] ?? 0),
-            'totalAkreB'     => (int)($stats['total_akre_b'] ?? 0),
-            'statJenjang'    => $statJenjang,
-            'statKabupaten'  => $statKabupaten,
-            'listKabupaten'  => $listKabupaten,
-            'keyword'        => $keyword,
-            'filterTingkat'  => $jenjang,
-            'filterKab'      => $kabupaten,
-            'filterAkre'     => $akreditasi,
-            'filterUrutan'   => $urutan,
-        ]);
-
-        return view('pages/sekolah', $data);
-    }
-
-    // ==========================================
-    // METHOD HALAMAN DIREKTORI KAMPUS
-    // ==========================================
-
-    public function kampus(): string
-    {
-        $bentuk  = $this->request->getGet('bentuk') ?? $this->request->getGet('jenis');
-        $keyword = $this->request->getGet('q');
-
-        if (!empty($bentuk)) {
-            $this->kampusModel->where('bentuk', $bentuk);
-        }
-
-        if (!empty($keyword)) {
-            $this->kampusModel->groupStart()
-                ->like('nama_kampus', $keyword)
-                ->orLike('singkatan', $keyword)
-                ->orLike('kabupaten_kota', $keyword)
-                ->orLike('rektor_ketua', $keyword)
-                ->orLike('alamat', $keyword)
-                ->groupEnd();
-        }
-
-        $kampusList = $this->kampusModel->orderBy('nama_kampus', 'ASC')->findAll();
-
-        $data = array_merge($this->getNavData(), [
-            'title'        => 'Direktori Perguruan Tinggi / Kampus - PWM Sulawesi Barat',
-            'kampusList'   => $kampusList,
-            'filterBentuk' => $bentuk,
-            'filterJenis'  => $bentuk,
-            'keyword'      => $keyword,
-        ]);
-
-        return view('pages/kampus', $data);
-    }
-
-    public function detailKampus($param = null): string
-    {
-        if (!$param) {
-            throw PageNotFoundException::forPageNotFound('Data Kampus tidak ditemukan.');
-        }
-
-        $field  = is_numeric($param) ? $this->kampusModel->primaryKey : 'slug';
-        $kampus = $this->kampusModel->where($field, $param)->first();
-
-        if (!$kampus) {
-            throw PageNotFoundException::forPageNotFound('Data Kampus tidak ditemukan.');
-        }
-
-        $pk = $this->kampusModel->primaryKey;
-
-        $kampusLainnya = $this->kampusModel
-            ->where("{$pk} !=", $kampus[$pk])
-            ->orderBy($pk, 'DESC')
-            ->findAll(6);
-
-        $data = array_merge($this->getNavData(), [
-            'title'         => $kampus['nama_kampus'] . ' - HMI Sulawesi Barat',
-            'kampus'        => $kampus,
-            'kampusLainnya' => $kampusLainnya,
-            'ptma_lainnya'  => $kampusLainnya,
-        ]);
-
-        return view('pages/detail_kampus', $data);
-    }
-
-    // ==========================================
-    // METHOD HALAMAN DIREKTORI PDM
-    // ==========================================
-
-    public function pdm(): string
-    {
-        $keyword = $this->request->getGet('q');
-
-        if (!empty($keyword)) {
-            $this->pdmModel->groupStart()
-                ->like('nama_pdm', $keyword)
-                ->orLike('pimpinan', $keyword)
-                ->orLike('alamat', $keyword)
-                ->groupEnd();
-        }
-
-        $pdmList = $this->pdmModel->orderBy('nama_pdm', 'ASC')->findAll();
-
-        $data = array_merge($this->getNavData(), [
-            'title'   => 'Direktori HMI Sulawesi Barat',
-            'pdmList' => $pdmList,
-            'keyword' => $keyword,
-        ]);
-
-        return view('pages/pdm', $data);
-    }
-
-    public function detailPdm($param = null): string
-    {
-        if (!$param) {
-            throw PageNotFoundException::forPageNotFound('Data PDM tidak ditemukan.');
-        }
-
-        $field = is_numeric($param) ? 'id_pdm' : 'slug';
-        $pdm   = $this->pdmModel->where($field, $param)->first();
-
-        if (!$pdm) {
-            $pk  = $this->pdmModel->primaryKey;
-            $pdm = $this->pdmModel->where(is_numeric($param) ? $pk : 'slug', $param)->first();
-        }
-
-        if (!$pdm) {
-            throw PageNotFoundException::forPageNotFound('Data PDM tidak ditemukan.');
-        }
-
-        $pdm['ketua_umum']    = $pdm['ketua_umum'] ?? $pdm['pimpinan'] ?? $pdm['ketua'] ?? $pdm['nama_pimpinan'] ?? '-';
-        $pdm['alamat_kantor'] = $pdm['alamat_kantor'] ?? $pdm['alamat'] ?? $pdm['lokasi'] ?? '-';
-        $pdm['telepon']       = $pdm['telepon'] ?? $pdm['no_telp'] ?? $pdm['hp'] ?? $pdm['kontak'] ?? '-';
-        $pdm['email']         = $pdm['email'] ?? $pdm['email_pdm'] ?? '-';
-
-        $idPdm = $pdm['id_pdm'] ?? $pdm['id'] ?? null;
-        $db    = \Config\Database::connect();
-
-        $pengurusQuery = $db->table('pengurus_pdm')->where('id_pdm', $idPdm);
-        if ($db->fieldExists('nama_pengurus', 'pengurus_pdm')) {
-            $pengurusQuery->select('*, nama_pengurus AS nama');
-        }
-        $pengurus = $pengurusQuery->get()->getResultArray();
-
-        $sejarahQuery = $db->table('sejarah_pdm')->where('id_pdm', $idPdm);
-        if ($db->fieldExists('tahun_kejadian', 'sejarah_pdm')) {
-            $sejarahQuery->select('*, tahun_kejadian AS tahun, deskripsi AS isi');
-            $sejarahQuery->orderBy('tahun_kejadian', 'ASC');
-        } elseif ($db->fieldExists('tahun', 'sejarah_pdm')) {
-            $sejarahQuery->orderBy('tahun', 'ASC');
-        }
-        $sejarah = $sejarahQuery->get()->getResultArray();
-
-        $websiteQuery = $db->table('website_pdm')->where('id_pdm', $idPdm);
-        if ($db->fieldExists('url_website', 'website_pdm')) {
-            $websiteQuery->select('*, url_website AS url');
-        }
-        $website = $websiteQuery->get()->getResultArray();
-
-        $data = array_merge($this->getNavData(), [
-            'title'    => $pdm['nama_pdm'] . ' - HMI Sulawesi Barat',
-            'pdm'      => $pdm,
-            'pengurus' => $pengurus,
-            'sejarah'  => $sejarah,
-            'website'  => $website,
-        ]);
-
-        return view('pages/detail_pdm', $data);
-    }
-
-    // ==========================================
-    // METHOD HALAMAN DOKUMEN & ARSIP
-    // ==========================================
 
     public function dokumenArsip(): string
     {
         $keyword  = $this->request->getGet('q');
         $kategori = $this->request->getGet('kategori');
+
+        $this->dokumenModel->where('akses', 'Publik');
 
         if (!empty($kategori)) {
             $this->dokumenModel->where('kategori', $kategori);
@@ -723,7 +562,8 @@ class Home extends BaseController
 
         if (!empty($keyword)) {
             $this->dokumenModel->groupStart()
-                ->like('nama_dokumen', $keyword)
+                ->like('judul', $keyword)
+                ->orLike('nomor_dokumen', $keyword)
                 ->orLike('kategori', $keyword)
                 ->groupEnd();
         }
@@ -731,13 +571,49 @@ class Home extends BaseController
         $dokumenList = $this->dokumenModel->orderBy('id_dokumen', 'DESC')->paginate(10, 'dokumen');
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Dokumen & Arsip - HMI Sulawesi Barat',
+            'title'          => 'Pusat Unduhan & Dokumen - SMK YPPP Wonomulyo',
             'dokumen'        => $dokumenList,
+            'dokumenList'    => $dokumenList,
             'pager'          => $this->dokumenModel->pager,
             'keyword'        => $keyword,
             'filterKategori' => $kategori,
         ]);
 
         return view('pages/dokumen_arsip', $data);
+    }
+
+    public function dokumen(): string
+    {
+        return $this->dokumenArsip();
+    }
+
+    public function downloadDokumen($id = null)
+    {
+        if (!$id) {
+            throw PageNotFoundException::forPageNotFound('Dokumen tidak ditemukan.');
+        }
+
+        $dokumen = $this->dokumenModel
+            ->where('akses', 'Publik')
+            ->find($id);
+
+        if (!$dokumen) {
+            throw PageNotFoundException::forPageNotFound('Dokumen tidak ditemukan atau bersifat internal.');
+        }
+
+        $namaFile = $dokumen['file_dokumen'] ?? $dokumen['nama_file'] ?? $dokumen['file'] ?? '';
+        $filePath = FCPATH . 'uploads/dokumen/' . $namaFile;
+
+        if (empty($namaFile) || !is_file($filePath)) {
+            return redirect()->back()->with('error', 'File fisik dokumen tidak ditemukan di server.');
+        }
+
+        if (array_key_exists('jumlah_unduh', $dokumen)) {
+            $this->dokumenModel->update($id, [
+                'jumlah_unduh' => ((int) $dokumen['jumlah_unduh']) + 1,
+            ]);
+        }
+
+        return $this->response->download($filePath, null);
     }
 }

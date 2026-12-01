@@ -1,350 +1,199 @@
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
-<div class="p-6 bg-slate-50 min-h-screen">
-    <!-- Header Page -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+
+<div x-data="{ modalTambah: false, modalEdit: false, editData: {} }">
+
+    <!-- Header Halaman -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800"><?= $title ?? 'Manajemen Dokumen Arsip'; ?></h1>
-            <p class="text-sm text-slate-500">Kelola dan arsipkan dokumen resmi PDM / PWM</p>
+            <h2 class="text-xl font-bold text-slate-800">Dokumen &amp; Arsip Sekolah</h2>
+            <p class="text-xs text-slate-500 mt-1">Kelola dokumen resmi, kalender pendidikan, panduan PPDB, dan arsip unduhan publik SMK YPPP Wonomulyo.</p>
         </div>
-        <button type="button" onclick="openModal('modalTambah')" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm transition-all duration-150">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Tambah Dokumen
+        <button @click="modalTambah = true" class="inline-flex items-center justify-center px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-sm transition">
+            + Upload Dokumen
         </button>
     </div>
 
-    <!-- Alert Flashdata -->
-    <?php if (session()->getFlashdata('sukses')) : ?>
-        <div class="mb-4 p-4 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between" role="alert">
-            <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                <span><?= session()->getFlashdata('sukses'); ?></span>
-            </div>
-            <button onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">&times;</button>
+    <!-- Flash Message -->
+    <?php if (session()->getFlashdata('success')) : ?>
+        <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-xs font-medium">
+            <?= session()->getFlashdata('success') ?>
         </div>
     <?php endif; ?>
 
-    <?php if (session()->getFlashdata('gagal')) : ?>
-        <div class="mb-4 p-4 text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-lg flex items-center justify-between" role="alert">
-            <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-                <span><?= session()->getFlashdata('gagal'); ?></span>
-            </div>
-            <button onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700">&times;</button>
-        </div>
-    <?php endif; ?>
-
-    <?php if (session()->getFlashdata('errors')) : ?>
-        <div class="mb-4 p-4 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">
-            <strong class="font-semibold block mb-1">Terjadi Kesalahan:</strong>
-            <ul class="list-disc list-inside space-y-1">
-                <?php foreach (session()->getFlashdata('errors') as $error) : ?>
-                    <li><?= esc($error); ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
-
-    <!-- Filter & Search Panel -->
-    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-6">
-      <form action="<?= base_url('admin/dokumen-arsip/simpan'); ?>" method="post" enctype="multipart/form-data">
-            <div class="lg:col-span-5">
-                <input type="text" name="q" placeholder="Cari judul, nomor, atau deskripsi..." value="<?= esc($keyword ?? ''); ?>" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-            </div>
-            <div class="lg:col-span-3">
-                <select name="kategori" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white transition">
-                    <option value="">-- Semua Kategori --</option>
-                    <option value="SK & Peraturan" <?= ($filterKategori ?? '') == 'SK & Peraturan' ? 'selected' : ''; ?>>SK & Peraturan</option>
-                    <option value="Surat Edaran" <?= ($filterKategori ?? '') == 'Surat Edaran' ? 'selected' : ''; ?>>Surat Edaran</option>
-                    <option value="Laporan" <?= ($filterKategori ?? '') == 'Laporan' ? 'selected' : ''; ?>>Laporan</option>
-                    <option value="Panduan & Pedoman" <?= ($filterKategori ?? '') == 'Panduan & Pedoman' ? 'selected' : ''; ?>>Panduan & Pedoman</option>
-                    <option value="Lainnya" <?= ($filterKategori ?? '') == 'Lainnya' ? 'selected' : ''; ?>>Lainnya</option>
-                </select>
-            </div>
-            <div class="lg:col-span-2">
-                <select name="akses" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white transition">
-                    <option value="">-- Semua Akses --</option>
-                    <option value="Publik" <?= ($filterAkses ?? '') == 'Publik' ? 'selected' : ''; ?>>Publik</option>
-                    <option value="Internal" <?= ($filterAkses ?? '') == 'Internal' ? 'selected' : ''; ?>>Internal</option>
-                    <option value="Rahasia" <?= ($filterAkses ?? '') == 'Rahasia' ? 'selected' : ''; ?>>Rahasia</option>
-                </select>
-            </div>
-            <div class="lg:col-span-2 flex gap-2">
-                <button type="submit" class="flex-1 bg-slate-700 hover:bg-slate-800 text-white font-medium text-sm py-2 px-3 rounded-lg transition text-center">Filter</button>
-                <a href="<?= base_url('admin/dokumen-arsip'); ?>" class="p-2 border border-slate-300 hover:bg-slate-100 text-slate-600 rounded-lg transition" title="Reset">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                </a>
-            </div>
-        </form>
-    </div>
-
-    <!-- Data Table -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- Tabel Data Dokumen -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-slate-100 text-slate-600 uppercase text-xs font-semibold tracking-wider border-b border-slate-200">
-                        <th class="py-3 px-4 w-12 text-center">No</th>
-                        <th class="py-3 px-4">Judul & Nomor Dokumen</th>
-                        <th class="py-3 px-4">Kategori</th>
-                        <th class="py-3 px-4">Tanggal Dokumen</th>
-                        <th class="py-3 px-4">Ukuran</th>
-                        <th class="py-3 px-4">Akses</th>
-                        <th class="py-3 px-4 text-center w-36">Aksi</th>
+                    <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        <th class="py-3.5 px-4">No</th>
+                        <th class="py-3.5 px-4">Judul Dokumen</th>
+                        <th class="py-3.5 px-4">Kategori</th>
+                        <th class="py-3.5 px-4">Tanggal Upload</th>
+                        <th class="py-3.5 px-4">File</th>
+                        <th class="py-3.5 px-4">Status</th>
+                        <th class="py-3.5 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 text-sm">
-                    <?php if (!empty($dokumen) && is_array($dokumen)) : ?>
-                        <?php $no = 1; foreach ($dokumen as $d) : ?>
-                            <tr class="hover:bg-slate-50 transition">
-                                <td class="py-3 px-4 text-center font-medium text-slate-400"><?= $no++; ?></td>
-                                <td class="py-3 px-4">
-                                    <div class="font-semibold text-slate-800"><?= esc($d['judul'] ?: '-'); ?></div>
-                                    <div class="text-xs text-slate-500 font-mono">#<?= esc($d['nomor_dokumen'] ?: '-'); ?></div>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                    <?php if (!empty($dokumenList)) : ?>
+                        <?php $no = 1;
+                        foreach ($dokumenList as $row) : ?>
+                            <?php
+                            $idDok    = $row['id_dokumen'] ?? $row['id'];
+                            $fileDok  = $row['file_dokumen'] ?? $row['nama_file'] ?? $row['file'] ?? '';
+                            $tglDok   = $row['tanggal'] ?? $row['created_at'] ?? '-';
+                            ?>
+                            <tr class="hover:bg-slate-50/70 transition">
+                                <td class="py-3 px-4 text-slate-500 text-xs"><?= $no++ ?></td>
+                                <td class="py-3 px-4 max-w-sm">
+                                    <p class="font-bold text-slate-800"><?= esc($row['judul']) ?></p>
+                                    <p class="text-xs text-slate-400 truncate"><?= esc($row['keterangan'] ?? $row['deskripsi'] ?? '-') ?></p>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium border border-slate-200"><?= esc($d['kategori'] ?: '-'); ?></span>
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700">
+                                        <?= esc($row['kategori'] ?? 'Dokumen Umum') ?>
+                                    </span>
                                 </td>
-                                <td class="py-3 px-4 text-slate-600">
-                                    <?= !empty($d['tanggal_upload']) ? date('d M Y', strtotime($d['tanggal_upload'])) : '-'; ?>
+                                <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">
+                                    <?= esc(substr((string)$tglDok, 0, 10)) ?>
                                 </td>
-                                <td class="py-3 px-4 text-slate-500 text-xs">
-                                    <?= esc($d['ukuran_file'] ?: '-'); ?>
-                                </td>
-                                <td class="py-3 px-4">
-                                    <?php 
-                                        $badgeAkses = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-                                        if (($d['akses'] ?? '') == 'Internal') $badgeAkses = 'bg-amber-100 text-amber-800 border-amber-200';
-                                        if (($d['akses'] ?? '') == 'Rahasia') $badgeAkses = 'bg-rose-100 text-rose-800 border-rose-200';
-                                    ?>
-                                    <span class="inline-block border text-xs px-2.5 py-0.5 rounded-full font-semibold <?= $badgeAkses; ?>"><?= esc($d['akses'] ?? 'Publik'); ?></span>
-                                </td>
-                                <td class="py-3 px-4 text-center">
-                                    <div class="inline-flex items-center gap-1">
-                                        <!-- Detail -->
-                                        <button type="button" onclick="openModal('modalDetail<?= $d['id_dokumen']; ?>')" class="p-1.5 text-sky-600 hover:bg-sky-50 rounded-lg transition" title="Detail">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                        </button>
-                                        <!-- Edit -->
-                                        <button type="button" onclick="openModal('modalEdit<?= $d['id_dokumen']; ?>')" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg transition" title="Edit">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                        </button>
-                                        <!-- Download -->
-                                        <a href="<?= base_url('admin/dokumen-arsip/download/' . $d['id_dokumen']); ?>" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition" title="Unduh">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <td class="py-3 px-4 text-xs">
+                                    <?php if (!empty($fileDok)) : ?>
+                                        <a href="<?= base_url('uploads/dokumen/' . $fileDok) ?>" target="_blank" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+                                            Unduh File
                                         </a>
-                                        <!-- Hapus -->
-                                        <a href="<?= base_url('admin/dokumen-arsip/hapus/' . $d['id_dokumen']); ?>" onclick="return confirm('Yakin ingin menghapus dokumen ini?')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                        </a>
-                                    </div>
+                                    <?php else : ?>
+                                        <span class="text-slate-400">-</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold <?= ($row['status'] ?? 'Publik') === 'Publik' || ($row['status'] ?? '') === 'Aktif' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' ?>">
+                                        <?= esc($row['status'] ?? 'Publik') ?>
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+                                    <button @click='editData = <?= htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8') ?>; modalEdit = true' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
+                                        Edit
+                                    </button>
+                                    <a href="<?= base_url('admin/dokumen_arsip/hapus/' . $idDok) ?>" onclick="return confirm('Yakin ingin menghapus dokumen arsip ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
+                                        Hapus
+                                    </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
                     <?php else : ?>
                         <tr>
-                            <td colspan="7" class="py-8 text-center text-slate-400">
-                                <svg class="w-12 h-12 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"/></svg>
-                                Belum ada data dokumen arsip.
-                            </td>
+                            <td colspan="7" class="py-8 text-center text-xs text-slate-400">Belum ada data dokumen atau arsip sekolah.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
     </div>
-</div>
 
-<!-- LOOP MODAL DETAIL & EDIT (Ditaruh diluar table agar struktur HTML valid) -->
-<?php if (!empty($dokumen) && is_array($dokumen)) : ?>
-    <?php foreach ($dokumen as $d) : ?>
-        <?php 
-            $badgeAkses = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-            if (($d['akses'] ?? '') == 'Internal') $badgeAkses = 'bg-amber-100 text-amber-800 border-amber-200';
-            if (($d['akses'] ?? '') == 'Rahasia') $badgeAkses = 'bg-rose-100 text-rose-800 border-rose-200';
-        ?>
+    <!-- MODAL TAMBAH DOKUMEN -->
+    <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div @click.away="modalTambah = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Upload Dokumen / Arsip Baru</h3>
+            <form action="<?= base_url('admin/dokumen_arsip/simpan') ?>" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <?= csrf_field() ?>
 
-        <!-- MODAL DETAIL -->
-        <div id="modalDetail<?= $d['id_dokumen']; ?>" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden transform transition-all">
-                <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="font-bold text-slate-800 text-lg">Detail Dokumen Arsip</h3>
-                    <button type="button" onclick="closeModal('modalDetail<?= $d['id_dokumen']; ?>')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-                </div>
-                <div class="p-5 space-y-4">
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                        <h4 class="font-bold text-slate-900 text-base mb-1"><?= esc($d['judul'] ?: '-'); ?></h4>
-                        <p class="text-xs text-slate-500 font-mono mb-2">Nomor: <?= esc($d['nomor_dokumen'] ?: '-'); ?></p>
-                        <span class="inline-block border text-xs px-2.5 py-0.5 rounded-full font-semibold <?= $badgeAkses; ?>"><?= esc($d['akses'] ?? 'Publik'); ?></span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 text-xs">
-                        <div>
-                            <span class="text-slate-400 font-semibold uppercase block mb-1">Kategori</span>
-                            <span class="text-slate-700 font-medium"><?= esc($d['kategori'] ?: '-'); ?></span>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 font-semibold uppercase block mb-1">Tanggal Dokumen</span>
-                            <span class="text-slate-700 font-medium"><?= !empty($d['tanggal_upload']) ? date('d F Y', strtotime($d['tanggal_upload'])) : '-'; ?></span>
-                        </div>
-                    </div>
-                    <div class="text-xs">
-                        <span class="text-slate-400 font-semibold uppercase block mb-1">Berkas File</span>
-                        <div class="flex items-center justify-between p-3 border border-slate-200 rounded-xl bg-white">
-                            <div class="truncate mr-2">
-                                <span class="font-semibold text-slate-700"><?= esc($d['nama_file'] ?: 'Tidak ada berkas terlampir'); ?></span>
-                                <?php if (!empty($d['ukuran_file'])) : ?>
-                                    <span class="text-slate-400"> (<?= esc($d['ukuran_file']); ?>)</span>
-                                <?php endif; ?>
-                            </div>
-                            <?php if (!empty($d['nama_file'])) : ?>
-                                <a href="<?= base_url('admin/dokumen-arsip/download/' . $d['id_dokumen']); ?>" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium whitespace-nowrap transition">Unduh / Lihat</a>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                    <div class="text-xs">
-                        <span class="text-slate-400 font-semibold uppercase block mb-1">Keterangan / Deskripsi</span>
-                        <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 text-slate-700 leading-relaxed">
-                            <?= nl2br(esc($d['deskripsi'] ?: 'Tidak ada keterangan tambahan.')); ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
-                    <button type="button" onclick="closeModal('modalDetail<?= $d['id_dokumen']; ?>')" class="px-4 py-2 bg-slate-800 text-white text-xs font-medium rounded-lg hover:bg-slate-900 transition">Tutup</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MODAL EDIT -->
-        <div id="modalEdit<?= $d['id_dokumen']; ?>" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden transform transition-all">
-                <form action="<?= base_url('admin/dokumen-arsip/update/' . $d['id_dokumen']); ?>" method="post" enctype="multipart/form-data">
-                    <?= csrf_field(); ?>
-                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                        <h3 class="font-bold text-slate-800 text-lg">Edit Dokumen Arsip</h3>
-                        <button type="button" onclick="closeModal('modalEdit<?= $d['id_dokumen']; ?>')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-                    </div>
-                    <div class="p-5 space-y-4 text-xs">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Judul Dokumen <span class="text-rose-500">*</span></label>
-                            <input type="text" name="judul_dokumen" value="<?= esc($d['judul']); ?>" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Nomor Dokumen</label>
-                            <input type="text" name="nomor_dokumen" value="<?= esc($d['nomor_dokumen']); ?>" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Kategori <span class="text-rose-500">*</span></label>
-                                <select name="kategori" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                                    <option value="SK & Peraturan" <?= $d['kategori'] == 'SK & Peraturan' ? 'selected' : ''; ?>>SK & Peraturan</option>
-                                    <option value="Surat Edaran" <?= $d['kategori'] == 'Surat Edaran' ? 'selected' : ''; ?>>Surat Edaran</option>
-                                    <option value="Laporan" <?= $d['kategori'] == 'Laporan' ? 'selected' : ''; ?>>Laporan</option>
-                                    <option value="Panduan & Pedoman" <?= $d['kategori'] == 'Panduan & Pedoman' ? 'selected' : ''; ?>>Panduan & Pedoman</option>
-                                    <option value="Lainnya" <?= $d['kategori'] == 'Lainnya' ? 'selected' : ''; ?>>Lainnya</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Tanggal Dokumen <span class="text-rose-500">*</span></label>
-                                <input type="date" name="tanggal_dokumen" value="<?= esc($d['tanggal_upload']); ?>" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Hak Akses</label>
-                            <select name="akses" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                                <option value="Publik" <?= ($d['akses'] ?? '') == 'Publik' ? 'selected' : ''; ?>>Publik</option>
-                                <option value="Internal" <?= ($d['akses'] ?? '') == 'Internal' ? 'selected' : ''; ?>>Internal</option>
-                                <option value="Rahasia" <?= ($d['akses'] ?? '') == 'Rahasia' ? 'selected' : ''; ?>>Rahasia</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Ganti Berkas File <span class="text-slate-400 font-normal">(Kosongkan jika tidak diubah)</span></label>
-                            <input type="file" name="file_dokumen" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                            <span class="text-slate-400 mt-1 block">File saat ini: <?= esc($d['nama_file'] ?: '-'); ?></span>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Keterangan / Deskripsi</label>
-                            <textarea name="keterangan" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"><?= esc($d['deskripsi']); ?></textarea>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-                        <button type="button" onclick="closeModal('modalEdit<?= $d['id_dokumen']; ?>')" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-100 transition">Batal</button>
-                        <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-medium transition">Simpan Perubahan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    <?php endforeach; ?>
-<?php endif; ?>
-
-<!-- MODAL TAMBAH DOKUMEN -->
-<div id="modalTambah" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden transform transition-all">
-        <form action="<?= base_url('admin/dokumen-arsip/simpan'); ?>" method="post" enctype="multipart/form-data">
-            <?= csrf_field(); ?>
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-bold text-slate-800 text-lg">Tambah Dokumen Arsip</h3>
-                <button type="button" onclick="closeModal('modalTambah')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            </div>
-            <div class="p-5 space-y-4 text-xs">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Judul Dokumen <span class="text-rose-500">*</span></label>
-                    <input type="text" name="judul_dokumen" placeholder="Masukkan judul dokumen" value="<?= old('judul_dokumen'); ?>" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Dokumen *</label>
+                    <input type="text" name="judul" required placeholder="Contoh: Kalender Pendidikan TA 2026/2027" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
                 </div>
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Nomor Dokumen</label>
-                    <input type="text" name="nomor_dokumen" placeholder="Contoh: 012/SK/PWM/2026" value="<?= old('nomor_dokumen'); ?>" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Kategori <span class="text-rose-500">*</span></label>
-                        <select name="kategori" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                            <option value="">-- Pilih --</option>
-                            <option value="SK & Peraturan" <?= old('kategori') == 'SK & Peraturan' ? 'selected' : ''; ?>>SK & Peraturan</option>
-                            <option value="Surat Edaran" <?= old('kategori') == 'Surat Edaran' ? 'selected' : ''; ?>>Surat Edaran</option>
-                            <option value="Laporan" <?= old('kategori') == 'Laporan' ? 'selected' : ''; ?>>Laporan</option>
-                            <option value="Panduan & Pedoman" <?= old('kategori') == 'Panduan & Pedoman' ? 'selected' : ''; ?>>Panduan & Pedoman</option>
-                            <option value="Lainnya" <?= old('kategori') == 'Lainnya' ? 'selected' : ''; ?>>Lainnya</option>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Arsip</label>
+                        <select name="kategori" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Akademik & Kurikulum">Akademik &amp; Kurikulum</option>
+                            <option value="Info & Brosur PPDB">Info &amp; Brosur PPDB</option>
+                            <option value="SK & Surat Edaran">SK &amp; Surat Edaran</option>
+                            <option value="Tata Tertib Siswa">Tata Tertib Siswa</option>
+                            <option value="Dokumen Umum" selected>Dokumen Umum</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Tanggal Dokumen <span class="text-rose-500">*</span></label>
-                        <input type="date" name="tanggal_dokumen" value="<?= old('tanggal_dokumen', date('Y-m-d')); ?>" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Status Akses</label>
+                        <select name="status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Publik" selected>Publik (Bisa Diunduh)</option>
+                            <option value="Internal">Internal (Arsip Admin)</option>
+                        </select>
                     </div>
                 </div>
+
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Hak Akses</label>
-                    <select name="akses" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                        <option value="Publik" <?= old('akses') == 'Publik' ? 'selected' : ''; ?>>Publik</option>
-                        <option value="Internal" <?= old('akses') == 'Internal' ? 'selected' : ''; ?>>Internal</option>
-                        <option value="Rahasia" <?= old('akses') == 'Rahasia' ? 'selected' : ''; ?>>Rahasia</option>
-                    </select>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Singkat</label>
+                    <textarea name="keterangan" rows="2" placeholder="Penjelasan singkat isi dokumen..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
                 </div>
+
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Berkas File <span class="text-rose-500">*</span></label>
-                    <input type="file" name="file_dokumen" required class="w-full px-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                    <span class="text-slate-400 mt-1 block">Format: PDF, DOC, DOCX, XLS, XLSX, ZIP, RAR (Maks 10MB)</span>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih File Dokumen (PDF, DOCX, XLSX, ZIP) *</label>
+                    <input type="file" name="file_dokumen" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                 </div>
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Keterangan / Deskripsi</label>
-                    <textarea name="keterangan" rows="3" placeholder="Tambahkan keterangan singkat..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"><?= old('keterangan'); ?></textarea>
+
+                <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+                    <button type="button" @click="modalTambah = false" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl">Simpan Dokumen</button>
                 </div>
-            </div>
-            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modalTambah')" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-100 transition">Batal</button>
-                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition">Simpan Dokumen</button>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
+
+    <!-- MODAL EDIT DOKUMEN -->
+    <div x-show="modalEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div @click.away="modalEdit = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Edit Data Dokumen</h3>
+            <form :action="'<?= base_url('admin/dokumen_arsip/update/') ?>' + (editData.id_dokumen || editData.id)" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <?= csrf_field() ?>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Dokumen *</label>
+                    <input type="text" name="judul" x-model="editData.judul" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Arsip</label>
+                        <select name="kategori" x-model="editData.kategori" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Akademik & Kurikulum">Akademik &amp; Kurikulum</option>
+                            <option value="Info & Brosur PPDB">Info &amp; Brosur PPDB</option>
+                            <option value="SK & Surat Edaran">SK &amp; Surat Edaran</option>
+                            <option value="Tata Tertib Siswa">Tata Tertib Siswa</option>
+                            <option value="Dokumen Umum">Dokumen Umum</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Status Akses</label>
+                        <select name="status" x-model="editData.status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Publik">Publik (Bisa Diunduh)</option>
+                            <option value="Internal">Internal (Arsip Admin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Singkat</label>
+                    <textarea name="keterangan" x-model="editData.keterangan" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ganti File Dokumen (Opsional)</label>
+                    <input type="file" name="file_dokumen" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar" class="block w-full text-xs text-slate-500">
+                </div>
+
+                <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+                    <button type="button" @click="modalEdit = false" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl">Update Dokumen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 </div>
 
-<script>
-    function openModal(id) {
-        document.getElementById(id).classList.remove('hidden');
-    }
-
-    function closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
-    }
-</script>
-<?= $this->endSection(); ?>
+<?= $this->endSection() ?>

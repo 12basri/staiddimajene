@@ -10,12 +10,15 @@ class BannerModel extends Model
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = ['judul', 'gambar', 'link', 'posisi', 'status'];
-
-    // Dates
-    protected $useTimestamps = true;
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
+    protected $allowedFields    = [
+        'judul',
+        'posisi',
+        'link',
+        'keterangan',
+        'gambar',
+        'status',
+    ];
+    protected $useTimestamps    = true;
+    protected $createdField     = 'created_at';
+    protected $updatedField     = 'updated_at';
 }

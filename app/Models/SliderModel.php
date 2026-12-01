@@ -12,18 +12,15 @@ class SliderModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-
-    // Sesuaikan nama field di bawah ini dengan kolom tabel database kamu
     protected $allowedFields    = [
         'judul',
         'deskripsi',
         'gambar',
         'link',
         'urutan',
-        'status'
+        'status',
     ];
 
-    // Dates
     protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';

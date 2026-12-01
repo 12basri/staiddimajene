@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'Dashboard Admin - PWM Sulbar' ?></title>
+    <title><?= $title ?? 'Dashboard Admin - SMK YPPP Wonomulyo' ?></title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,11 +25,14 @@
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        pwm: {
-                            sidebar: '#0c325c',
-                            sidebarHover: '#082545',
-                            emerald: '#057a62',
-                            red: '#d93838'
+                        smk: {
+                            navy: '#0f172a',
+                            sidebar: '#0f172a',
+                            sidebarHover: '#1e293b',
+                            blue: '#1d4ed8',
+                            lightblue: '#3b82f6',
+                            gold: '#f59e0b',
+                            red: '#dc2626'
                         }
                     }
                 }

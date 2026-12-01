@@ -7,108 +7,113 @@ use App\Models\BeritaModel;
 
 class Berita extends BaseController
 {
-    protected $beritaModel;
+    protected BeritaModel $beritaModel;
 
     public function __construct()
     {
         $this->beritaModel = new BeritaModel();
     }
 
-    // Tampil daftar berita
     public function index()
     {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
         $data = [
-            'title'      => 'Manajemen Berita',
-            'beritaList' => $this->beritaModel->orderBy('id_berita', 'DESC')->findAll()
+            'title'      => 'Berita & Artikel - SMK YPPP Wonomulyo',
+            'beritaList' => $this->beritaModel->orderBy('tanggal', 'DESC')->orderBy('id_berita', 'DESC')->findAll(),
         ];
 
         return view('admin/berita', $data);
     }
 
-    // Simpan berita baru
     public function simpan()
     {
-        $gambar = $this->request->getFile('gambar');
-        $namaGambar = 'default.jpg';
-
-        if ($gambar && $gambar->isValid() && !$gambar->hasMoved()) {
-            $namaGambar = $gambar->getRandomName();
-            // PERBAIKAN: Ubah path simpan ke public/uploads/berita/
-            $gambar->move(ROOTPATH . 'public/uploads/berita', $namaGambar);
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
         }
 
-        $this->beritaModel->save([
-            'judul'   => $this->request->getPost('judul'),
-            'slug'    => url_title($this->request->getPost('judul'), '-', true),
-            'isi'     => $this->request->getPost('isi'),
-            'penulis' => $this->request->getPost('penulis'),
-            'tanggal' => $this->request->getPost('tanggal'),
-            'status'  => $this->request->getPost('status'),
-            'gambar'  => $namaGambar,
-        ]);
+        $judul = $this->request->getPost('judul');
+        $slug  = url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
 
-        return redirect()->to(base_url('admin/berita'))->with('sukses', 'Berita berhasil ditambahkan.');
+        $dataSimpan = [
+            'judul'    => $judul,
+            'slug'     => $slug,
+            'kategori' => $this->request->getPost('kategori') ?? 'Berita Sekolah',
+            'isi'      => $this->request->getPost('isi'),
+            'tanggal'  => $this->request->getPost('tanggal') ?: date('Y-m-d'),
+            'penulis'  => session()->get('nama_lengkap') ?? 'Admin',
+            'status'   => $this->request->getPost('status') ?? 'Publish',
+        ];
+
+        $fileGambar = $this->request->getFile('gambar');
+        if ($fileGambar && $fileGambar->isValid() && !$fileGambar->hasMoved()) {
+            $namaGambar = $fileGambar->getRandomName();
+            $fileGambar->move('uploads/berita', $namaGambar);
+            $dataSimpan['gambar'] = $namaGambar;
+        }
+
+        $this->beritaModel->insert($dataSimpan);
+
+        return redirect()->to('/admin/berita')->with('success', 'Berita baru berhasil diterbitkan.');
     }
 
-    // Update berita
     public function update($id)
     {
-        $beritaLama = $this->beritaModel->find($id);
-
-        if (!$beritaLama) {
-            return redirect()->to(base_url('admin/berita'))->with('errors', ['Berita tidak ditemukan.']);
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
         }
 
-        $gambar = $this->request->getFile('gambar');
-        $namaGambar = $beritaLama['gambar']; // Default menggunakan gambar lama
+        $berita = $this->beritaModel->find($id);
+        if (!$berita) {
+            return redirect()->to('/admin/berita')->with('error', 'Data berita tidak ditemukan.');
+        }
 
-        // Cek apakah user mengunggah gambar baru
-        if ($gambar && $gambar->isValid() && !$gambar->hasMoved()) {
-            $namaGambar = $gambar->getRandomName();
-            // PERBAIKAN: Ubah path simpan ke public/uploads/berita/
-            $gambar->move(ROOTPATH . 'public/uploads/berita', $namaGambar);
+        $judul = $this->request->getPost('judul');
+        $slug  = ($berita['judul'] === $judul)
+            ? $berita['slug']
+            : url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
 
-            // Hapus gambar lama dari server jika ada dan bukan default.jpg
-            if (!empty($beritaLama['gambar']) && $beritaLama['gambar'] !== 'default.jpg') {
-                // PERBAIKAN: Ubah path hapus ke public/uploads/berita/
-                $path = ROOTPATH . 'public/uploads/berita/' . $beritaLama['gambar'];
-                if (file_exists($path)) {
-                    unlink($path);
-                }
+        $dataUpdate = [
+            'judul'    => $judul,
+            'slug'     => $slug,
+            'kategori' => $this->request->getPost('kategori') ?? 'Berita Sekolah',
+            'isi'      => $this->request->getPost('isi'),
+            'tanggal'  => $this->request->getPost('tanggal') ?: $berita['tanggal'],
+            'status'   => $this->request->getPost('status') ?? 'Publish',
+        ];
+
+        $fileGambar = $this->request->getFile('gambar');
+        if ($fileGambar && $fileGambar->isValid() && !$fileGambar->hasMoved()) {
+            $namaGambar = $fileGambar->getRandomName();
+            $fileGambar->move('uploads/berita', $namaGambar);
+            $dataUpdate['gambar'] = $namaGambar;
+
+            if (!empty($berita['gambar']) && file_exists('uploads/berita/' . $berita['gambar'])) {
+                @unlink('uploads/berita/' . $berita['gambar']);
             }
         }
 
-        // Update data ke database
-        $this->beritaModel->update($id, [
-            'judul'   => $this->request->getPost('judul'),
-            'slug'    => url_title($this->request->getPost('judul'), '-', true),
-            'isi'     => $this->request->getPost('isi'),
-            'penulis' => $this->request->getPost('penulis'),
-            'tanggal' => $this->request->getPost('tanggal'),
-            'status'  => $this->request->getPost('status'),
-            'gambar'  => $namaGambar,
-        ]);
+        $this->beritaModel->update($id, $dataUpdate);
 
-        return redirect()->to(base_url('admin/berita'))->with('sukses', 'Berita berhasil diperbarui.');
+        return redirect()->to('/admin/berita')->with('success', 'Berita berhasil diperbarui.');
     }
 
-    // Hapus berita
     public function hapus($id)
     {
-        $berita = $this->beritaModel->find($id);
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
 
+        $berita = $this->beritaModel->find($id);
         if ($berita) {
-            // Hapus gambar fisik jika bukan default.jpg
-            if (!empty($berita['gambar']) && $berita['gambar'] !== 'default.jpg') {
-                // PERBAIKAN: Ubah path hapus ke public/uploads/berita/
-                $path = ROOTPATH . 'public/uploads/berita/' . $berita['gambar'];
-                if (file_exists($path)) {
-                    unlink($path);
-                }
+            if (!empty($berita['gambar']) && file_exists('uploads/berita/' . $berita['gambar'])) {
+                @unlink('uploads/berita/' . $berita['gambar']);
             }
             $this->beritaModel->delete($id);
         }
 
-        return redirect()->to(base_url('admin/berita'))->with('sukses', 'Berita berhasil dihapus.');
+        return redirect()->to('/admin/berita')->with('success', 'Berita berhasil dihapus.');
     }
 }

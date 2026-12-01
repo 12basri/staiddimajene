@@ -1,61 +1,32 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'Pimpinan Wilayah' ?></title>
+    <title><?= esc($title ?? 'SMK YPPP Wonomulyo') ?></title>
 
-    <!-- Render Section Head dari View (Detail Berita) -->
-    <?= $this->renderSection('head') ?>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Fallback Open Graph jika section head di view kosong -->
-    <?php if (isset($berita) && !empty($berita['gambar'])): ?>
-        <?php 
-            $imgUrl = base_url('uploads/berita/' . $berita['gambar']);
-            $desc   = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
-        ?>
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="PWM Sulawesi Barat" />
-        <meta property="og:title" content="<?= esc($berita['judul']) ?>" />
-        <meta property="og:description" content="<?= esc($desc) ?>" />
-        <meta property="og:image" content="<?= $imgUrl ?>" />
-        <meta property="og:image:secure_url" content="<?= $imgUrl ?>" />
-        <meta property="og:url" content="<?= current_url() ?>" />
-    <?php endif; ?>
-
-    <!-- Google Fonts: El Messiri -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
-
-    <!-- CDN Alpine.js & Plugin Collapse -->
+    <!-- Alpine.js + Plugin Collapse -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- Tailwind CSS / Asset CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <?= $this->renderSection('head') ?>
 </head>
 
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- Panggilan Header / Navbar -->
+    <!-- Header & Navigasi -->
     <?= $this->include('pages/layout/header') ?>
 
-    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6">
+    <!-- Konten Utama Halaman (Wajib w-full agar section di dalamnya bisa mx-auto) -->
+    <main class="flex-1 w-full">
+        <?= $this->renderSection('content') ?>
+    </main>
 
-        <!-- Panggilan Sidebar (Opsional jika halaman menggunakan sidebar) -->
-        <?php if (file_exists(APPPATH . 'views/pages/layout/sidebar.php')) : ?>
-            <?= $this->include('pages/layout/sidebar') ?>
-        <?php endif; ?>
-
-        <!-- Main Content Area -->
-        <main class="flex-1 w-full">
-            <?= $this->renderSection('content') ?>
-        </main>
-    </div>
-
-    <!-- Panggilan Footer -->
+    <!-- Footer -->
     <?= $this->include('pages/layout/footer') ?>
 
 </body>

@@ -6,7 +6,7 @@
     <div class="max-w-5xl mx-auto">
         <a href="<?= base_url('pdm') ?>" class="inline-flex items-center gap-2 text-xs font-medium text-emerald-600 hover:text-emerald-700 mb-4 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
-            <span>Kembali ke Direktori PDM</span>
+            <span>Kembali ke Direktori HMI</span>
         </a>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800"><?= esc($pdm['nama_pdm'] ?? '-') ?></h1>
     </div>
@@ -29,7 +29,7 @@
             </div>
         </div>
         <div>
-            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Hubungi PDM</h3>
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Hubungi HMI</h3>
             <div class="space-y-3 text-sm text-slate-700">
                 <p class="flex items-center gap-3">
                     <i class="fa-solid fa-phone text-emerald-600"></i>
