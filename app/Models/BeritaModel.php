@@ -10,17 +10,22 @@ class BeritaModel extends Model
     protected $primaryKey       = 'id_berita';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $useTimestamps    = true;
-    protected $createdField     = 'created_at';
-    protected $updatedField     = ''; // Set kosong jika tidak ada kolom updated_at
-
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
     protected $allowedFields    = [
         'judul',
         'slug',
+        'kategori',
         'isi',
         'gambar',
         'penulis',
         'tanggal',
-        'status'
+        'views',
+        'status',
     ];
+
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = '';
 }

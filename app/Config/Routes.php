@@ -59,6 +59,7 @@ $routes->post('login/process', 'Auth::process');
 $routes->get('logout', 'Auth::logout');
 $routes->get('dashboard', 'Dashboard::index');
 
+
 // ==========================================
 // 2. ROUTE ADMIN (Panel Kontrol Admin)
 // ==========================================
@@ -189,10 +190,23 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->add('hapus/(:num)', 'Banner::hapus/$1');
     });
 
-    // --- PUSAT UNDUHAN & DOKUMEN ARSIP ---
+    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Tanda Strip) ---
     $routes->group('dokumen-arsip', function ($routes) {
         $routes->get('/', 'DokumenArsip::index');
+        $routes->get('tambah', 'DokumenArsip::tambah');
         $routes->post('simpan', 'DokumenArsip::simpan');
+        $routes->get('edit/(:num)', 'DokumenArsip::edit/$1');
+        $routes->post('update/(:num)', 'DokumenArsip::update/$1');
+        $routes->add('hapus/(:num)', 'DokumenArsip::hapus/$1');
+        $routes->get('download/(:num)', 'DokumenArsip::download/$1');
+    });
+
+    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Alias Underscore) ---
+    $routes->group('dokumen_arsip', function ($routes) {
+        $routes->get('/', 'DokumenArsip::index');
+        $routes->get('tambah', 'DokumenArsip::tambah');
+        $routes->post('simpan', 'DokumenArsip::simpan');
+        $routes->get('edit/(:num)', 'DokumenArsip::edit/$1');
         $routes->post('update/(:num)', 'DokumenArsip::update/$1');
         $routes->add('hapus/(:num)', 'DokumenArsip::hapus/$1');
         $routes->get('download/(:num)', 'DokumenArsip::download/$1');
@@ -207,4 +221,21 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->post('update/(:num)', 'Users::update/$1');
         $routes->add('hapus/(:num)', 'Users::hapus/$1');
     });
+});
+
+
+// ==========================================
+// 3. ROUTE HUMAS / REDAKSI (Kontribusi Berita)
+// ==========================================
+$routes->get('dasboard-humas', '\App\Controllers\Humas\Dashboard::index');
+$routes->get('dashboard-humas', '\App\Controllers\Humas\Dashboard::index');
+
+$routes->group('humas', ['namespace' => 'App\Controllers\Humas'], function ($routes) {
+    $routes->get('dashboard', 'Dashboard::index');
+
+    // Manajemen Berita khusus Humas
+    $routes->get('berita', 'Berita::index');
+    $routes->post('berita/simpan', 'Berita::simpan');
+    $routes->post('berita/update/(:num)', 'Berita::update/$1');
+    $routes->add('berita/hapus/(:num)', 'Berita::hapus/$1');
 });

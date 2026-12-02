@@ -145,7 +145,7 @@ try {
         </div>
     <?php else : ?>
         <div class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center">
-            <p class="text-sm text-slate-500">Data kompetensi keahlian (jurusan) belum tersedia.</p>
+            <p class="text-sm text-slate-500">Data Program keahlian kompetensi (jurusan) belum tersedia.</p>
         </div>
     <?php endif; ?>
 
@@ -153,10 +153,10 @@ try {
     <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-8 text-white shadow-lg border border-blue-900/50 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-1.5 text-center md:text-left">
             <h3 class="text-lg sm:text-xl font-extrabold">Sudah Menentukan Pilihan Jurusanmu?</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Segera daftarkan diri Anda pada Penerimaan Peserta Didik Baru (PPDB) SMK YPPP Wonomulyo.</p>
+            <p class="text-xs sm:text-sm text-slate-300">Segera daftarkan diri Anda pada Sistem Penerimaan Murid Baru (SPMB) SMK YPPP Wonomulyo.</p>
         </div>
         <a href="<?= base_url('ppdb') ?>" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition shrink-0">
-            Menuju Halaman PPDB &rarr;
+            Menuju Halaman Sistem Penerimaan Murid Baru &rarr;
         </a>
     </div>
 

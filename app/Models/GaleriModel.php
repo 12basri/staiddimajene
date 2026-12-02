@@ -10,16 +10,18 @@ class GaleriModel extends Model
     protected $primaryKey       = 'id_galeri';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
     protected $allowedFields    = [
         'judul',
-        'kategori',
         'tipe',
-        'file_media',
-        'link_video',
+        'file_atau_url',
         'keterangan',
         'tanggal',
     ];
-    protected $useTimestamps    = true;
-    protected $createdField     = 'created_at';
-    protected $updatedField     = 'updated_at';
+
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = '';
 }

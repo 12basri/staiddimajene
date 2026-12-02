@@ -105,7 +105,6 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
             <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base space-y-4 text-justify">
                 <?php
                 $isiBerita = $berita['isi'] ?? '';
-                // Tampilkan HTML jika disimpan melalui rich text editor, atau nl2br jika teks biasa
                 echo ($isiBerita !== strip_tags($isiBerita)) ? $isiBerita : nl2br(esc($isiBerita));
                 ?>
             </div>
@@ -119,23 +118,62 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     Kembali ke Daftar Berita
                 </a>
 
-                <!-- Tombol Bagikan -->
+                <!-- Tombol Bagikan Sosial Media dengan Ikon -->
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-semibold text-slate-400 mr-1">Bagikan:</span>
+
+                    <!-- WhatsApp -->
                     <a href="https://api.whatsapp.com/send?text=<?= urlencode($berita['judul'] . ' - ' . current_url()) ?>"
-                        target="_blank" rel="noopener noreferrer"
-                        class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold transition">
-                        WhatsApp
+                        target="_blank" rel="noopener noreferrer" title="Bagikan ke WhatsApp"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z" />
+                        </svg>
+                        <span>WhatsApp</span>
                     </a>
+
+                    <!-- Facebook -->
                     <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode(current_url()) ?>"
-                        target="_blank" rel="noopener noreferrer"
-                        class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-700 text-blue-700 hover:text-white text-xs font-bold transition">
-                        Facebook
+                        target="_blank" rel="noopener noreferrer" title="Bagikan ke Facebook"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-700 text-blue-700 hover:text-white text-xs font-bold transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+                        </svg>
+                        <span>Facebook</span>
                     </a>
+
+                    <!-- X / Twitter -->
+                    <a href="https://twitter.com/intent/tweet?text=<?= urlencode($berita['judul']) ?>&url=<?= urlencode(current_url()) ?>"
+                        target="_blank" rel="noopener noreferrer" title="Bagikan ke X (Twitter)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                        <span>X</span>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/share/url?url=<?= urlencode(current_url()) ?>&text=<?= urlencode($berita['judul']) ?>"
+                        target="_blank" rel="noopener noreferrer" title="Bagikan ke Telegram"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white text-xs font-bold transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                        </svg>
+                        <span>Telegram</span>
+                    </a>
+
+                    <!-- Salin Link -->
                     <button type="button"
                         @click="navigator.clipboard.writeText('<?= current_url() ?>'); copied = true; setTimeout(() => copied = false, 2000)"
-                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-slate-950 text-xs font-bold transition">
-                        <span x-text="copied ? 'Tautan Disalin!' : 'Salin Link'"></span>
+                        title="Salin Tautan"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-slate-950 text-xs font-bold transition">
+                        <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                        <svg x-show="copied" x-cloak class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span x-text="copied ? 'Tersalin!' : 'Salin Link'"></span>
                     </button>
                 </div>
             </div>
@@ -193,10 +231,10 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
             <!-- Kartu Info PPDB Singkat di Sidebar -->
             <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-6 text-white shadow-lg border border-blue-900/50 space-y-3">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
-                    PPDB Online
+                    SPMB Online
                 </span>
                 <h3 class="text-base font-extrabold leading-snug">
-                    Penerimaan Peserta Didik Baru SMK YPPP Wonomulyo
+                    Sistem Penerimaan Murid Baru SMK YPPP Wonomulyo
                 </h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
                     Daftarkan diri Anda secara online untuk bergabung bersama pilihan kompetensi keahlian unggulan kami.

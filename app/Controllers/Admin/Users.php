@@ -41,11 +41,12 @@ class Users extends BaseController
         }
 
         $dataSimpan = [
-            'nama_lengkap' => $this->request->getPost('nama_lengkap'),
+            'nama_lengkap' => trim((string) $this->request->getPost('nama_lengkap')),
             'username'     => $username,
-            'email'        => $this->request->getPost('email'),
+            'email'        => trim((string) $this->request->getPost('email')) ?: null,
+            'no_hp'        => trim((string) $this->request->getPost('no_hp')) ?: null,
             'password'     => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
-            'role'         => $this->request->getPost('role') ?? 'Admin',
+            'level'        => $this->request->getPost('level') ?? $this->request->getPost('role') ?? 'Admin',
             'status'       => $this->request->getPost('status') ?? 'Aktif',
         ];
 
@@ -65,16 +66,23 @@ class Users extends BaseController
             return redirect()->to('/admin/users')->with('error', 'Data pengguna tidak ditemukan.');
         }
 
+        $username = trim((string) $this->request->getPost('username'));
+        $cekUser  = $this->userModel->where('username', $username)->where('id !=', $id)->first();
+        if ($cekUser) {
+            return redirect()->to('/admin/users')->with('error', 'Username sudah digunakan oleh pengguna lain.');
+        }
+
         $dataUpdate = [
-            'nama_lengkap' => $this->request->getPost('nama_lengkap'),
-            'username'     => trim((string) $this->request->getPost('username')),
-            'email'        => $this->request->getPost('email'),
-            'role'         => $this->request->getPost('role') ?? 'Admin',
+            'nama_lengkap' => trim((string) $this->request->getPost('nama_lengkap')),
+            'username'     => $username,
+            'email'        => trim((string) $this->request->getPost('email')) ?: null,
+            'no_hp'        => trim((string) $this->request->getPost('no_hp')) ?: null,
+            'level'        => $this->request->getPost('level') ?? $this->request->getPost('role') ?? 'Admin',
             'status'       => $this->request->getPost('status') ?? 'Aktif',
         ];
 
         $passwordBaru = (string) $this->request->getPost('password');
-        if (!empty($passwordBaru)) {
+        if ($passwordBaru !== '') {
             $dataUpdate['password'] = password_hash($passwordBaru, PASSWORD_DEFAULT);
         }
 

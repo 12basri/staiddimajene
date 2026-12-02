@@ -10,15 +10,20 @@ class PengumumanModel extends Model
     protected $primaryKey       = 'id_pengumuman';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
     protected $allowedFields    = [
         'judul',
         'slug',
         'isi',
-        'tanggal',
         'file_lampiran',
+        'penulis',
+        'tanggal',
         'status',
     ];
-    protected $useTimestamps    = true;
-    protected $createdField     = 'created_at';
-    protected $updatedField     = 'updated_at';
+
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = '';
 }

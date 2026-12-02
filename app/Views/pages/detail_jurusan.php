@@ -165,7 +165,7 @@ $kompetensi    = $jurusan['kompetensi'] ?? $jurusan['materi_unggulan'] ?? '';
             <!-- Kartu CTA Pendaftaran PPDB -->
             <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-6 text-white shadow-lg border border-blue-900/50 space-y-4">
                 <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                    PPDB Online
+                    SPMB Online
                 </span>
                 <h3 class="text-lg font-extrabold leading-snug">
                     Tertarik Bergabung di Jurusan <?= esc($kodeJurusan) ?>?
@@ -174,7 +174,7 @@ $kompetensi    = $jurusan['kompetensi'] ?? $jurusan['materi_unggulan'] ?? '';
                     Daftarkan diri Anda secara daring dan pilih <strong><?= esc($namaJurusan) ?></strong> sebagai kompetensi keahlian pilihan Anda.
                 </p>
                 <a href="<?= base_url('ppdb') ?>" class="block w-full text-center py-3 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
-                    Daftar PPDB Sekarang &rarr;
+                    Daftar SPMB Sekarang &rarr;
                 </a>
             </div>
 

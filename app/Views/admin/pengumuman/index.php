@@ -31,10 +31,16 @@
     modalEdit: false,
     editData: {},
     bukaEdit(row) {
-        this.editData = row;
+        this.editData = {
+            id_pengumuman: row.id_pengumuman,
+            judul: row.judul || '',
+            tanggal: row.tanggal || row.tanggal_publish || '',
+            status: (row.status === 'Publish' || row.status === 'Aktif') ? 'Publish' : 'Draft',
+            isi: row.isi || ''
+        };
         this.modalEdit = true;
         this.$nextTick(() => {
-            $('#editorEditPengumuman').summernote('code', row.isi || '');
+            $('#editorEditPengumuman').summernote('code', this.editData.isi);
         });
     }
 }">
@@ -57,6 +63,12 @@
         </div>
     <?php endif; ?>
 
+    <?php if (session()->getFlashdata('error')) : ?>
+        <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs font-medium">
+            <?= session()->getFlashdata('error') ?>
+        </div>
+    <?php endif; ?>
+
     <!-- Tabel Daftar Pengumuman -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
@@ -65,7 +77,7 @@
                     <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         <th class="py-3.5 px-4">No</th>
                         <th class="py-3.5 px-4">Judul Pengumuman</th>
-                        <th class="py-3.5 px-4">Tanggal Publish</th>
+                        <th class="py-3.5 px-4">Tanggal</th>
                         <th class="py-3.5 px-4">Lampiran</th>
                         <th class="py-3.5 px-4">Status</th>
                         <th class="py-3.5 px-4 text-right">Aksi</th>
@@ -75,14 +87,19 @@
                     <?php if (!empty($pengumumanList)) : ?>
                         <?php $no = 1;
                         foreach ($pengumumanList as $row) : ?>
+                            <?php
+                            $tglPengumuman = $row['tanggal'] ?? $row['tanggal_publish'] ?? '';
+                            $statusRaw     = $row['status'] ?? 'Publish';
+                            $isPublish     = in_array($statusRaw, ['Publish', 'Aktif'], true);
+                            ?>
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 px-4 text-slate-500 text-xs"><?= $no++ ?></td>
                                 <td class="py-3 px-4 max-w-md">
-                                    <p class="font-bold text-slate-800"><?= esc($row['judul']) ?></p>
+                                    <p class="font-bold text-slate-800"><?= esc($row['judul'] ?? '-') ?></p>
                                     <p class="text-xs text-slate-400 line-clamp-1"><?= esc(strip_tags($row['isi'] ?? '')) ?></p>
                                 </td>
                                 <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">
-                                    <?= esc($row['tanggal_publish']) ?>
+                                    <?= !empty($tglPengumuman) ? esc(date('d M Y', strtotime($tglPengumuman))) : '-' ?>
                                 </td>
                                 <td class="py-3 px-4 text-xs">
                                     <?php if (!empty($row['file_lampiran'])) : ?>
@@ -94,15 +111,15 @@
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold <?= ($row['status'] ?? '') === 'Aktif' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' ?>">
-                                        <?= esc($row['status']) ?>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold <?= $isPublish ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' ?>">
+                                        <?= esc($statusRaw) ?>
                                     </span>
                                 </td>
                                 <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
                                     <button @click='bukaEdit(<?= htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8') ?>)' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
                                         Edit
                                     </button>
-                                    <a href="<?= base_url('admin/pengumuman/hapus/' . $row['id_pengumuman']) ?>" onclick="return confirm('Yakin ingin menghapus pengumuman ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
+                                    <a href="<?= base_url('admin/pengumuman/hapus/' . ($row['id_pengumuman'] ?? '')) ?>" onclick="return confirm('Yakin ingin menghapus pengumuman ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
                                         Hapus
                                     </a>
                                 </td>
@@ -137,13 +154,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Publish</label>
-                        <input type="date" name="tanggal_publish" value="<?= date('Y-m-d') ?>" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <input type="date" name="tanggal" value="<?= date('Y-m-d') ?>" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
                         <select name="status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <option value="Aktif" selected>Aktif</option>
-                            <option value="Arsip">Arsip</option>
+                            <option value="Publish" selected>Publish</option>
+                            <option value="Draft">Draft</option>
                         </select>
                     </div>
                 </div>
@@ -185,13 +202,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Publish</label>
-                        <input type="date" name="tanggal_publish" x-model="editData.tanggal_publish" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <input type="date" name="tanggal" x-model="editData.tanggal" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
                         <select name="status" x-model="editData.status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <option value="Aktif">Aktif</option>
-                            <option value="Arsip">Arsip</option>
+                            <option value="Publish">Publish</option>
+                            <option value="Draft">Draft</option>
                         </select>
                     </div>
                 </div>

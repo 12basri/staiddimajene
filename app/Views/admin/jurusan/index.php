@@ -2,7 +2,50 @@
 
 <?= $this->section('content') ?>
 
-<div x-data="{ modalTambah: false, modalEdit: false, editData: {} }">
+<!-- Summernote Lite CSS & JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+
+<style>
+    .note-editor.note-frame {
+        border-radius: 0.75rem;
+        border-color: #e2e8f0;
+        overflow: hidden;
+    }
+
+    .note-toolbar {
+        background-color: #f8fafc !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .note-editable {
+        background-color: #ffffff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+    }
+</style>
+
+<div x-data="{
+    modalTambah: false,
+    modalEdit: false,
+    editData: {},
+    bukaTambah() {
+        this.modalTambah = true;
+        this.$nextTick(() => {
+            $('#editorTambahDeskripsi').summernote('reset');
+            $('#editorTambahProspek').summernote('reset');
+        });
+    },
+    bukaEdit(row) {
+        this.editData = row;
+        this.modalEdit = true;
+        this.$nextTick(() => {
+            $('#editorEditDeskripsi').summernote('code', row.deskripsi || '');
+            $('#editorEditProspek').summernote('code', row.prospek_kerja || '');
+        });
+    }
+}">
 
     <!-- Header Halaman -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
@@ -10,7 +53,7 @@
             <h2 class="text-xl font-bold text-slate-800">Kompetensi Keahlian (Jurusan)</h2>
             <p class="text-xs text-slate-500 mt-1">Kelola program studi / jurusan yang tersedia di SMK YPPP Wonomulyo.</p>
         </div>
-        <button @click="modalTambah = true" class="inline-flex items-center justify-center px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-sm transition">
+        <button @click="bukaTambah()" class="inline-flex items-center justify-center px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-sm transition">
             + Tambah Jurusan
         </button>
     </div>
@@ -59,7 +102,7 @@
                                 </td>
                                 <td class="py-3 px-4">
                                     <p class="font-bold text-slate-800"><?= esc($row['nama_jurusan']) ?></p>
-                                    <p class="text-xs text-slate-400 truncate max-w-xs"><?= esc($row['deskripsi'] ?: '-') ?></p>
+                                    <p class="text-xs text-slate-400 truncate max-w-xs"><?= esc(strip_tags($row['deskripsi'] ?? '') ?: '-') ?></p>
                                 </td>
                                 <td class="py-3 px-4 text-xs text-slate-600 font-medium"><?= esc($row['ketua_jurusan'] ?: '-') ?></td>
                                 <td class="py-3 px-4">
@@ -67,8 +110,8 @@
                                         <?= esc($row['status']) ?>
                                     </span>
                                 </td>
-                                <td class="py-3 px-4 text-right space-x-2">
-                                    <button @click='editData = <?= json_encode($row) ?>; modalEdit = true' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
+                                <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+                                    <button @click='bukaEdit(<?= htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8') ?>)' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
                                         Edit
                                     </button>
                                     <a href="<?= base_url('admin/jurusan/hapus/' . $row['id_jurusan']) ?>" onclick="return confirm('Yakin ingin menghapus jurusan ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
@@ -89,8 +132,11 @@
 
     <!-- MODAL TAMBAH JURUSAN -->
     <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div @click.away="modalTambah = false" class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Tambah Kompetensi Keahlian</h3>
+        <div @click.away="modalTambah = false" class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-base font-bold text-slate-800">Tambah Kompetensi Keahlian</h3>
+                <button @click="modalTambah = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
             <form action="<?= base_url('admin/jurusan/simpan') ?>" method="POST" enctype="multipart/form-data" class="space-y-4">
                 <?= csrf_field() ?>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -118,11 +164,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Jurusan</label>
-                    <textarea name="deskripsi" rows="3" placeholder="Penjelasan singkat tentang kompetensi keahlian ini..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                    <textarea id="editorTambahDeskripsi" name="deskripsi"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Prospek Kerja Lulusan</label>
-                    <textarea name="prospek_kerja" rows="2" placeholder="Contoh: Network Engineer, IT Support, Web Developer..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                    <textarea id="editorTambahProspek" name="prospek_kerja"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Foto / Banner Jurusan</label>
@@ -138,8 +184,11 @@
 
     <!-- MODAL EDIT JURUSAN -->
     <div x-show="modalEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div @click.away="modalEdit = false" class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Edit Kompetensi Keahlian</h3>
+        <div @click.away="modalEdit = false" class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-base font-bold text-slate-800">Edit Kompetensi Keahlian</h3>
+                <button @click="modalEdit = false" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
             <form :action="'<?= base_url('admin/jurusan/update/') ?>' + editData.id_jurusan" method="POST" enctype="multipart/form-data" class="space-y-4">
                 <?= csrf_field() ?>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -167,11 +216,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Jurusan</label>
-                    <textarea name="deskripsi" x-model="editData.deskripsi" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                    <textarea id="editorEditDeskripsi" name="deskripsi"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Prospek Kerja Lulusan</label>
-                    <textarea name="prospek_kerja" x-model="editData.prospek_kerja" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                    <textarea id="editorEditProspek" name="prospek_kerja"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Ganti Foto / Banner Jurusan (Opsional)</label>
@@ -186,5 +235,30 @@
     </div>
 
 </div>
+
+<script>
+    $(document).ready(function() {
+        const toolbarJurusan = [
+            ['style', ['style']],
+            ['font', ['bold', 'underline', 'italic', 'clear']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['view', ['codeview']]
+        ];
+
+        $('#editorTambahDeskripsi, #editorEditDeskripsi').summernote({
+            placeholder: 'Tuliskan deskripsi kompetensi keahlian di sini...',
+            tabsize: 2,
+            height: 160,
+            toolbar: toolbarJurusan
+        });
+
+        $('#editorTambahProspek, #editorEditProspek').summernote({
+            placeholder: 'Tuliskan daftar prospek kerja lulusan (gunakan tombol penomoran / poin di atas)...',
+            tabsize: 2,
+            height: 150,
+            toolbar: toolbarJurusan
+        });
+    });
+</script>
 
 <?= $this->endSection() ?>

@@ -2,7 +2,24 @@
 
 <?= $this->section('content') ?>
 
-<div x-data="{ modalTambah: false, modalEdit: false, editData: {} }">
+<div x-data="{
+    modalTambah: false,
+    modalEdit: false,
+    editData: {},
+    bukaEdit(row) {
+        this.editData = {
+            id_mitra: row.id_mitra || row.id || '',
+            nama_perusahaan: row.nama_perusahaan || '',
+            bidang_usaha: row.bidang_usaha || '',
+            jenis_kerjasama: row.jenis_kerjasama || 'Prakerin & Rekrutmen',
+            tahun_mou: row.tahun_mou || '',
+            status: row.status || 'Aktif',
+            website: row.website || '',
+            alamat: row.alamat || row.kota || ''
+        };
+        this.modalEdit = true;
+    }
+}">
 
     <!-- Header Halaman -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
@@ -19,6 +36,12 @@
     <?php if (session()->getFlashdata('success')) : ?>
         <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-xs font-medium">
             <?= session()->getFlashdata('success') ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')) : ?>
+        <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs font-medium">
+            <?= session()->getFlashdata('error') ?>
         </div>
     <?php endif; ?>
 
@@ -41,38 +64,42 @@
                     <?php if (!empty($mitraList)) : ?>
                         <?php $no = 1;
                         foreach ($mitraList as $row) : ?>
+                            <?php
+                            $idMitra = $row['id_mitra'] ?? $row['id'] ?? '';
+                            $status  = $row['status'] ?? 'Aktif';
+                            ?>
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 px-4 text-slate-500 text-xs"><?= $no++ ?></td>
                                 <td class="py-3 px-4">
                                     <div class="w-14 h-10 rounded-lg bg-slate-50 border border-slate-200 p-1 overflow-hidden flex items-center justify-center">
                                         <?php if (!empty($row['logo'])) : ?>
-                                            <img src="<?= base_url('uploads/mitra/' . $row['logo']) ?>" alt="<?= esc($row['nama_perusahaan']) ?>" class="w-full h-full object-contain">
+                                            <img src="<?= base_url('uploads/mitra/' . $row['logo']) ?>" alt="<?= esc($row['nama_perusahaan'] ?? '') ?>" class="w-full h-full object-contain">
                                         <?php else : ?>
                                             <span class="text-[10px] text-slate-400">No Logo</span>
                                         <?php endif; ?>
                                     </div>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <p class="font-bold text-slate-800"><?= esc($row['nama_perusahaan']) ?></p>
-                                    <p class="text-xs text-slate-400 truncate max-w-xs"><?= esc($row['alamat'] ?: '-') ?></p>
+                                    <p class="font-bold text-slate-800"><?= esc($row['nama_perusahaan'] ?? '-') ?></p>
+                                    <p class="text-xs text-slate-400 truncate max-w-xs"><?= esc($row['alamat'] ?? $row['kota'] ?? '-') ?></p>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <p class="text-xs font-semibold text-slate-700"><?= esc($row['bidang_usaha'] ?: '-') ?></p>
+                                    <p class="text-xs font-semibold text-slate-700"><?= esc($row['bidang_usaha'] ?? '-') ?></p>
                                     <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-50 text-blue-700">
-                                        <?= esc($row['jenis_kerjasama'] ?: 'Kerjasama Industri') ?>
+                                        <?= esc($row['jenis_kerjasama'] ?? 'Kerjasama Industri') ?>
                                     </span>
                                 </td>
-                                <td class="py-3 px-4 text-xs font-bold text-slate-600"><?= esc($row['tahun_mou'] ?: '-') ?></td>
+                                <td class="py-3 px-4 text-xs font-bold text-slate-600"><?= esc($row['tahun_mou'] ?? '-') ?></td>
                                 <td class="py-3 px-4">
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold <?= $row['status'] === 'Aktif' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' ?>">
-                                        <?= esc($row['status']) ?>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold <?= $status === 'Aktif' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' ?>">
+                                        <?= esc($status) ?>
                                     </span>
                                 </td>
                                 <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-                                    <button @click='editData = <?= json_encode($row) ?>; modalEdit = true' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
+                                    <button @click='bukaEdit(<?= htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8') ?>)' class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">
                                         Edit
                                     </button>
-                                    <a href="<?= base_url('admin/mitra/hapus/' . $row['id_mitra']) ?>" onclick="return confirm('Yakin ingin menghapus data mitra industri ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
+                                    <a href="<?= base_url('admin/mitra/hapus/' . $idMitra) ?>" onclick="return confirm('Yakin ingin menghapus data mitra industri ini?')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
                                         Hapus
                                     </a>
                                 </td>
@@ -90,7 +117,7 @@
 
     <!-- MODAL TAMBAH MITRA -->
     <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div @click.away="modalTambah = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+        <div @click.away="modalTambah = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Tambah Mitra Industri Baru</h3>
             <form action="<?= base_url('admin/mitra/simpan') ?>" method="POST" enctype="multipart/form-data" class="space-y-4">
                 <?= csrf_field() ?>
@@ -148,7 +175,7 @@
 
     <!-- MODAL EDIT MITRA -->
     <div x-show="modalEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div @click.away="modalEdit = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+        <div @click.away="modalEdit = false" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Edit Data Mitra Industri</h3>
             <form :action="'<?= base_url('admin/mitra/update/') ?>' + editData.id_mitra" method="POST" enctype="multipart/form-data" class="space-y-4">
                 <?= csrf_field() ?>

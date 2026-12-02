@@ -63,6 +63,27 @@ $isInfo    = in_array($seg1, ['berita', 'pengumuman', 'ekstrakurikuler', 'presta
     [x-cloak] {
         display: none !important;
     }
+
+    /* Animasi Duplikasi Logo Berjalan (Seamless Running Logo) */
+    @keyframes logoMarqueeRun {
+        0% {
+            transform: translateX(0%);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .logo-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: logoMarqueeRun 26s linear infinite;
+    }
+
+    .brand-banner-wrapper:hover .logo-marquee-track {
+        animation-play-state: paused;
+    }
 </style>
 
 <!-- HEADER UTAMA (WRAPPER ALPINE JS STATE) -->
@@ -117,9 +138,32 @@ $isInfo    = in_array($seg1, ['berita', 'pengumuman', 'ekstrakurikuler', 'presta
         </div>
     </div>
 
-    <!-- 2. BANNER BRAND UTAMA (GRADIENT SLATE-NAVY-BLUE & AMBER) -->
-    <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 text-white py-3 sm:py-4 px-4 sm:px-6 lg:px-8 border-b border-blue-900/50">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <!-- 2. BANNER BRAND UTAMA (GRADIENT SLATE-NAVY-BLUE & AMBER + DUPLIKASI LOGO BERJALAN) -->
+    <div class="brand-banner-wrapper relative overflow-hidden bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 text-white py-3 sm:py-4 px-4 sm:px-6 lg:px-8 border-b border-blue-900/50">
+
+        <!-- DUPLIKASI LOGO BERJALAN DI LATAR BELAKANG BANNER -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center overflow-hidden opacity-[0.14]">
+            <div class="logo-marquee-track items-center">
+                <?php for ($trackGroup = 0; $trackGroup < 2; $trackGroup++) : ?>
+                    <div class="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14 shrink-0">
+                        <?php for ($dup = 0; $dup < 8; $dup++) : ?>
+                            <div class="flex items-center gap-3 shrink-0">
+                                <img src="<?= esc($logoSekolah) ?>"
+                                    alt=""
+                                    onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SMK&background=f59e0b&color=0f172a&bold=true';"
+                                    class="w-10 h-10 sm:w-12 sm:h-12 object-contain grayscale contrast-125">
+                                <span class="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-300/80 whitespace-nowrap">
+                                    <?= esc($namaSekolah) ?>
+                                </span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400/70"></span>
+                            </div>
+                        <?php endfor; ?>
+                    </div>
+                <?php endfor; ?>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-4">
             <a href="<?= base_url('/') ?>" class="flex items-center space-x-3.5 sm:space-x-4">
                 <img src="<?= esc($logoSekolah) ?>"
                     alt="Logo <?= esc($namaSekolah) ?>"
@@ -324,7 +368,7 @@ $isInfo    = in_array($seg1, ['berita', 'pengumuman', 'ekstrakurikuler', 'presta
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                             </svg>
-                            <span>PPDB</span>
+                            <span>SPMB</span>
                         </a>
 
                         <a href="<?= base_url('login') ?>" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-lg transition shadow-sm">
