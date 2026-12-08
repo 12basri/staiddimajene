@@ -11,36 +11,47 @@ use CodeIgniter\Router\RouteCollection;
 // ==========================================
 $routes->get('/', 'Home::index');
 
-// Profil Sekolah Publik
+// Profil Kampus Publik
 $routes->group('profil', function ($routes) {
     $routes->get('/', 'Home::profil');
     $routes->get('tentang-kami', 'Home::profil');
     $routes->get('visi-misi', 'Home::visiMisi');
-    $routes->get('gtk', 'Home::gtk');
+    $routes->get('pejabat', 'Home::strukturPejabat');
+    $routes->get('struktur-pejabat', 'Home::strukturPejabat');
+    $routes->get('dosen', 'Home::dosen');
+    $routes->get('lembaga', 'Home::lembaga');
     $routes->get('fasilitas', 'Home::fasilitas');
 });
-$routes->get('gtk', 'Home::gtk');
+$routes->get('pejabat', 'Home::strukturPejabat');
+$routes->get('struktur-pejabat', 'Home::strukturPejabat');
+$routes->get('dosen', 'Home::dosen');
+$routes->get('lembaga', 'Home::lembaga');
 $routes->get('fasilitas', 'Home::fasilitas');
 
-// Kompetensi Keahlian (Jurusan)
-$routes->get('jurusan', 'Home::jurusan');
-$routes->get('jurusan/detail/(:segment)', 'Home::detailJurusan/$1');
-$routes->get('jurusan/(:segment)', 'Home::detailJurusan/$1');
+// Program Studi
+$routes->get('prodi', 'Home::prodi');
+$routes->get('prodi/detail/(:segment)', 'Home::detailProdi/$1');
+$routes->get('prodi/(:segment)', 'Home::detailProdi/$1');
 
-// Kesiswaan & DUDI (Ekstrakurikuler, Prestasi, Mitra Industri)
-$routes->get('ekstrakurikuler', 'Home::ekstrakurikuler');
+// Kemahasiswaan & Kerja Sama (ORMAWA/UKM, Prestasi Mahasiswa, Mitra Kerja Sama)
+$routes->get('ukm', 'Home::ukm');
+$routes->get('ormawa', 'Home::ukm');
 $routes->get('prestasi', 'Home::prestasi');
-$routes->get('mitra', 'Home::mitraIndustri');
-$routes->get('mitra-industri', 'Home::mitraIndustri');
+$routes->get('mitra', 'Home::mitraKerjasama');
+$routes->get('mitra-kerjasama', 'Home::mitraKerjasama');
 
-// PPDB Online (Penerimaan Peserta Didik Baru)
-$routes->get('ppdb', 'Home::ppdb');
-$routes->post('ppdb/daftar', 'Home::daftarPpdb');
+// PMB Online (Penerimaan Mahasiswa Baru)
+$routes->get('pmb', 'Home::pmb');
+$routes->post('pmb/daftar', 'Home::daftarPmb');
 
-// Berita & Pengumuman Publik
+// Berita, Opini & Pengumuman Publik
 $routes->get('berita', 'Home::berita');
 $routes->get('berita/detail/(:segment)', 'Home::detailBerita/$1');
 $routes->get('berita/(:segment)', 'Home::detailBerita/$1');
+
+$routes->get('opini', 'Home::opini');
+$routes->get('opini/detail/(:segment)', 'Home::detailOpini/$1');
+$routes->get('opini/(:segment)', 'Home::detailOpini/$1');
 
 $routes->get('pengumuman', 'Home::pengumuman');
 $routes->get('pengumuman/detail/(:segment)', 'Home::detailPengumuman/$1');
@@ -66,9 +77,10 @@ $routes->get('dashboard', 'Dashboard::index');
 $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($routes) {
 
     // Dashboard Admin
+    $routes->get('/', '\App\Controllers\Dashboard::index');
     $routes->get('dashboard', '\App\Controllers\Dashboard::index');
 
-    // --- PROFIL SEKOLAH (Identitas, Visi Misi, GTK, Fasilitas) ---
+    // --- PROFIL KAMPUS (Identitas, Visi Misi, Dosen & Tendik, Lembaga/Unit, Fasilitas) ---
     $routes->group('profil', function ($routes) {
         $routes->get('identitas', 'Profil::identitas');
         $routes->post('identitas/update', 'Profil::updateIdentitas');
@@ -76,12 +88,27 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->get('visi-misi', 'Profil::visiMisi');
         $routes->post('visi-misi/update', 'Profil::updateVisiMisi');
 
-        $routes->get('gtk', 'Gtk::index');
-        $routes->get('gtk/tambah', 'Gtk::tambah');
-        $routes->post('gtk/simpan', 'Gtk::simpan');
-        $routes->get('gtk/edit/(:num)', 'Gtk::edit/$1');
-        $routes->post('gtk/update/(:num)', 'Gtk::update/$1');
-        $routes->add('gtk/hapus/(:num)', 'Gtk::hapus/$1');
+        // Alias Struktur Pejabat di bawah /admin/profil/pejabat
+        $routes->get('pejabat', 'StrukturPejabat::index');
+        $routes->get('pejabat/tambah', 'StrukturPejabat::tambah');
+        $routes->post('pejabat/simpan', 'StrukturPejabat::simpan');
+        $routes->get('pejabat/edit/(:num)', 'StrukturPejabat::edit/$1');
+        $routes->post('pejabat/update/(:num)', 'StrukturPejabat::update/$1');
+        $routes->add('pejabat/hapus/(:num)', 'StrukturPejabat::hapus/$1');
+
+        $routes->get('dosen', 'Dosen::index');
+        $routes->get('dosen/tambah', 'Dosen::tambah');
+        $routes->post('dosen/simpan', 'Dosen::simpan');
+        $routes->get('dosen/edit/(:num)', 'Dosen::edit/$1');
+        $routes->post('dosen/update/(:num)', 'Dosen::update/$1');
+        $routes->add('dosen/hapus/(:num)', 'Dosen::hapus/$1');
+
+        $routes->get('lembaga', 'Lembaga::index');
+        $routes->get('lembaga/tambah', 'Lembaga::tambah');
+        $routes->post('lembaga/simpan', 'Lembaga::simpan');
+        $routes->get('lembaga/edit/(:num)', 'Lembaga::edit/$1');
+        $routes->post('lembaga/update/(:num)', 'Lembaga::update/$1');
+        $routes->add('lembaga/hapus/(:num)', 'Lembaga::hapus/$1');
 
         $routes->get('fasilitas', 'Fasilitas::index');
         $routes->get('fasilitas/tambah', 'Fasilitas::tambah');
@@ -91,36 +118,46 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->add('fasilitas/hapus/(:num)', 'Fasilitas::hapus/$1');
     });
 
-    // --- KOMPETENSI KEAHLIAN (JURUSAN) ---
-    $routes->group('jurusan', function ($routes) {
-        $routes->get('/', 'Jurusan::index');
-        $routes->get('tambah', 'Jurusan::tambah');
-        $routes->post('simpan', 'Jurusan::simpan');
-        $routes->get('edit/(:num)', 'Jurusan::edit/$1');
-        $routes->post('update/(:num)', 'Jurusan::update/$1');
-        $routes->add('hapus/(:num)', 'Jurusan::hapus/$1');
+    // --- STRUKTUR PEJABAT KAMPUS (/admin/pejabat) ---
+    $routes->group('pejabat', function ($routes) {
+        $routes->get('/', 'StrukturPejabat::index');
+        $routes->get('tambah', 'StrukturPejabat::tambah');
+        $routes->post('simpan', 'StrukturPejabat::simpan');
+        $routes->get('edit/(:num)', 'StrukturPejabat::edit/$1');
+        $routes->post('update/(:num)', 'StrukturPejabat::update/$1');
+        $routes->add('hapus/(:num)', 'StrukturPejabat::hapus/$1');
     });
 
-    // --- DATA PPDB ---
-    $routes->group('ppdb', function ($routes) {
-        $routes->get('/', 'Ppdb::index');
-        $routes->get('detail/(:num)', 'Ppdb::detail/$1');
-        $routes->post('verifikasi/(:num)', 'Ppdb::verifikasi/$1');
-        $routes->get('export', 'Ppdb::export');
-        $routes->add('hapus/(:num)', 'Ppdb::hapus/$1');
+    // --- PROGRAM STUDI ---
+    $routes->group('prodi', function ($routes) {
+        $routes->get('/', 'Prodi::index');
+        $routes->get('tambah', 'Prodi::tambah');
+        $routes->post('simpan', 'Prodi::simpan');
+        $routes->get('edit/(:num)', 'Prodi::edit/$1');
+        $routes->post('update/(:num)', 'Prodi::update/$1');
+        $routes->add('hapus/(:num)', 'Prodi::hapus/$1');
     });
 
-    // --- EKSTRAKURIKULER ---
-    $routes->group('ekskul', function ($routes) {
-        $routes->get('/', 'Ekstrakurikuler::index');
-        $routes->get('tambah', 'Ekstrakurikuler::tambah');
-        $routes->post('simpan', 'Ekstrakurikuler::simpan');
-        $routes->get('edit/(:num)', 'Ekstrakurikuler::edit/$1');
-        $routes->post('update/(:num)', 'Ekstrakurikuler::update/$1');
-        $routes->add('hapus/(:num)', 'Ekstrakurikuler::hapus/$1');
+    // --- DATA PMB ---
+    $routes->group('pmb', function ($routes) {
+        $routes->get('/', 'Pmb::index');
+        $routes->get('detail/(:num)', 'Pmb::detail/$1');
+        $routes->post('verifikasi/(:num)', 'Pmb::verifikasi/$1');
+        $routes->get('export', 'Pmb::export');
+        $routes->add('hapus/(:num)', 'Pmb::hapus/$1');
     });
 
-    // --- PRESTASI SISWA & SEKOLAH ---
+    // --- ORMAWA & UKM ---
+    $routes->group('ukm', function ($routes) {
+        $routes->get('/', 'Ukm::index');
+        $routes->get('tambah', 'Ukm::tambah');
+        $routes->post('simpan', 'Ukm::simpan');
+        $routes->get('edit/(:num)', 'Ukm::edit/$1');
+        $routes->post('update/(:num)', 'Ukm::update/$1');
+        $routes->add('hapus/(:num)', 'Ukm::hapus/$1');
+    });
+
+    // --- PRESTASI MAHASISWA, DOSEN & KAMPUS ---
     $routes->group('prestasi', function ($routes) {
         $routes->get('/', 'Prestasi::index');
         $routes->get('tambah', 'Prestasi::tambah');
@@ -130,14 +167,14 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->add('hapus/(:num)', 'Prestasi::hapus/$1');
     });
 
-    // --- MITRA INDUSTRI & BKK ---
+    // --- MITRA KERJA SAMA ---
     $routes->group('mitra', function ($routes) {
-        $routes->get('/', 'MitraIndustri::index');
-        $routes->get('tambah', 'MitraIndustri::tambah');
-        $routes->post('simpan', 'MitraIndustri::simpan');
-        $routes->get('edit/(:num)', 'MitraIndustri::edit/$1');
-        $routes->post('update/(:num)', 'MitraIndustri::update/$1');
-        $routes->add('hapus/(:num)', 'MitraIndustri::hapus/$1');
+        $routes->get('/', 'MitraKerjasama::index');
+        $routes->get('tambah', 'MitraKerjasama::tambah');
+        $routes->post('simpan', 'MitraKerjasama::simpan');
+        $routes->get('edit/(:num)', 'MitraKerjasama::edit/$1');
+        $routes->post('update/(:num)', 'MitraKerjasama::update/$1');
+        $routes->add('hapus/(:num)', 'MitraKerjasama::hapus/$1');
     });
 
     // --- BERITA & ARTIKEL ---
@@ -148,6 +185,16 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->get('edit/(:num)', 'Berita::edit/$1');
         $routes->post('update/(:num)', 'Berita::update/$1');
         $routes->add('hapus/(:num)', 'Berita::hapus/$1');
+    });
+
+    // --- OPINI & ARTIKEL ILMIAH ---
+    $routes->group('opini', function ($routes) {
+        $routes->get('/', 'Opini::index');
+        $routes->get('tambah', 'Opini::tambah');
+        $routes->post('simpan', 'Opini::simpan');
+        $routes->get('edit/(:num)', 'Opini::edit/$1');
+        $routes->post('update/(:num)', 'Opini::update/$1');
+        $routes->add('hapus/(:num)', 'Opini::hapus/$1');
     });
 
     // --- PENGUMUMAN ---
@@ -190,7 +237,18 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->add('hapus/(:num)', 'Banner::hapus/$1');
     });
 
-    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Tanda Strip) ---
+    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Alias Pendek: admin/dokumen) ---
+    $routes->group('dokumen', function ($routes) {
+        $routes->get('/', 'DokumenArsip::index');
+        $routes->get('tambah', 'DokumenArsip::tambah');
+        $routes->post('simpan', 'DokumenArsip::simpan');
+        $routes->get('edit/(:num)', 'DokumenArsip::edit/$1');
+        $routes->post('update/(:num)', 'DokumenArsip::update/$1');
+        $routes->add('hapus/(:num)', 'DokumenArsip::hapus/$1');
+        $routes->get('download/(:num)', 'DokumenArsip::download/$1');
+    });
+
+    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Tanda Strip: admin/dokumen-arsip) ---
     $routes->group('dokumen-arsip', function ($routes) {
         $routes->get('/', 'DokumenArsip::index');
         $routes->get('tambah', 'DokumenArsip::tambah');
@@ -201,7 +259,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->get('download/(:num)', 'DokumenArsip::download/$1');
     });
 
-    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Alias Underscore) ---
+    // --- PUSAT UNDUHAN & DOKUMEN ARSIP (Alias Underscore: admin/dokumen_arsip) ---
     $routes->group('dokumen_arsip', function ($routes) {
         $routes->get('/', 'DokumenArsip::index');
         $routes->get('tambah', 'DokumenArsip::tambah');
@@ -212,8 +270,17 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
         $routes->get('download/(:num)', 'DokumenArsip::download/$1');
     });
 
-    // --- MANAJEMEN PENGGUNA (USERS) ---
+    // --- MANAJEMEN PENGGUNA (admin/users & alias admin/pengguna) ---
     $routes->group('users', function ($routes) {
+        $routes->get('/', 'Users::index');
+        $routes->get('tambah', 'Users::tambah');
+        $routes->post('simpan', 'Users::simpan');
+        $routes->get('edit/(:num)', 'Users::edit/$1');
+        $routes->post('update/(:num)', 'Users::update/$1');
+        $routes->add('hapus/(:num)', 'Users::hapus/$1');
+    });
+
+    $routes->group('pengguna', function ($routes) {
         $routes->get('/', 'Users::index');
         $routes->get('tambah', 'Users::tambah');
         $routes->post('simpan', 'Users::simpan');
@@ -231,11 +298,14 @@ $routes->get('dasboard-humas', '\App\Controllers\Humas\Dashboard::index');
 $routes->get('dashboard-humas', '\App\Controllers\Humas\Dashboard::index');
 
 $routes->group('humas', ['namespace' => 'App\Controllers\Humas'], function ($routes) {
+    $routes->get('/', 'Dashboard::index');
     $routes->get('dashboard', 'Dashboard::index');
 
     // Manajemen Berita khusus Humas
     $routes->get('berita', 'Berita::index');
+    $routes->get('berita/tambah', 'Berita::tambah');
     $routes->post('berita/simpan', 'Berita::simpan');
+    $routes->get('berita/edit/(:num)', 'Berita::edit/$1');
     $routes->post('berita/update/(:num)', 'Berita::update/$1');
     $routes->add('berita/hapus/(:num)', 'Berita::hapus/$1');
 });

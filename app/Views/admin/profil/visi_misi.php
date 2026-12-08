@@ -5,8 +5,8 @@
 <!-- Header Halaman -->
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
     <div>
-        <h2 class="text-xl font-bold text-slate-800">Visi, Misi &amp; Tujuan Sekolah</h2>
-        <p class="text-xs text-slate-500 mt-1">Kelola pernyataan visi, misi, dan tujuan pendidikan SMK YPPP Wonomulyo.</p>
+        <h2 class="text-xl font-bold text-slate-800">Visi, Misi &amp; Tujuan Kampus</h2>
+        <p class="text-xs text-slate-500 mt-1">Kelola pernyataan visi, misi, dan tujuan pendidikan tinggi STAI DDI Majene.</p>
     </div>
 </div>
 
@@ -26,30 +26,30 @@
 
         <!-- Input Visi -->
         <div>
-            <label for="visi" class="block text-xs font-bold text-slate-700 mb-1.5">Visi Sekolah</label>
-            <textarea name="visi" id="visi" rows="3" required placeholder="Tuliskan visi SMK YPPP Wonomulyo..."
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-blue-600 focus:outline-none"><?= esc($visi_misi['visi'] ?? '') ?></textarea>
+            <label for="visi" class="block text-xs font-bold text-slate-700 mb-1.5">Visi Kampus</label>
+            <textarea name="visi" id="visi" rows="3" required placeholder="Tuliskan visi STAI DDI Majene..."
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-600 focus:outline-none"><?= esc($visi_misi['visi'] ?? '') ?></textarea>
         </div>
 
         <!-- Input Misi -->
         <div>
-            <label for="misi" class="block text-xs font-bold text-slate-700 mb-1.5">Misi Sekolah</label>
-            <textarea name="misi" id="misi" rows="6" required placeholder="Tuliskan poin-poin misi SMK YPPP Wonomulyo..."
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-blue-600 focus:outline-none"><?= esc($visi_misi['misi'] ?? '') ?></textarea>
+            <label for="misi" class="block text-xs font-bold text-slate-700 mb-1.5">Misi Kampus</label>
+            <textarea name="misi" id="misi" rows="6" required placeholder="Tuliskan poin-poin misi STAI DDI Majene..."
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-600 focus:outline-none"><?= esc($visi_misi['misi'] ?? '') ?></textarea>
             <p class="text-[11px] text-slate-400 mt-1">Gunakan baris baru (Enter) untuk memisahkan setiap poin misi.</p>
         </div>
 
         <!-- Input Tujuan -->
         <div>
-            <label for="tujuan" class="block text-xs font-bold text-slate-700 mb-1.5">Tujuan Sekolah</label>
-            <textarea name="tujuan" id="tujuan" rows="6" placeholder="Tuliskan tujuan pendidikan SMK YPPP Wonomulyo..."
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-blue-600 focus:outline-none"><?= esc($visi_misi['tujuan'] ?? '') ?></textarea>
+            <label for="tujuan" class="block text-xs font-bold text-slate-700 mb-1.5">Tujuan Kampus</label>
+            <textarea name="tujuan" id="tujuan" rows="6" placeholder="Tuliskan tujuan pendidikan tinggi STAI DDI Majene..."
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-600 focus:outline-none"><?= esc($visi_misi['tujuan'] ?? '') ?></textarea>
             <p class="text-[11px] text-slate-400 mt-1">Gunakan baris baru (Enter) untuk memisahkan setiap poin tujuan.</p>
         </div>
 
         <!-- Tombol Simpan -->
         <div class="pt-2 flex justify-end">
-            <button type="submit" class="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-md transition">
+            <button type="submit" class="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-md transition">
                 Simpan Visi, Misi &amp; Tujuan
             </button>
         </div>

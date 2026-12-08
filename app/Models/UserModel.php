@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class UserModel extends Model
 {
     protected $table            = 'users';
-    protected $primaryKey       = 'id';
+    protected $primaryKey       = 'id_user';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
@@ -15,12 +15,12 @@ class UserModel extends Model
     protected $allowedFields    = [
         'nama_lengkap',
         'username',
-        'password',
         'email',
-        'no_hp',
-        'level',
+        'password',
+        'role',
         'foto',
         'status',
+        'last_login',
     ];
 
     protected $useTimestamps = true;

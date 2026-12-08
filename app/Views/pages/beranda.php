@@ -127,7 +127,7 @@
 
 <!-- ================= 1. HERO SLIDER UTAMA (FULL-BLEED 100% LEBAR LAYAR) ================= -->
 <?php if (!empty($sliders)) : ?>
-    <div id="heroSectionWrapper" class="relative w-full overflow-hidden bg-slate-950 group border-b border-blue-900/40">
+    <div id="heroSectionWrapper" class="relative w-full overflow-hidden bg-emerald-950 group border-b border-emerald-900/40">
 
         <!-- Container Slide -->
         <div id="heroSlider" class="flex transition-transform duration-700 ease-out w-full">
@@ -139,15 +139,15 @@
                 ?>
 
                 <div class="hero-slide-item <?= $idx === 0 ? 'is-active' : '' ?> w-full flex-shrink-0 relative">
-                    <div class="relative w-full h-[45vh] sm:h-[60vh] md:h-[72vh] lg:h-[82vh] bg-slate-900 flex items-center justify-center overflow-hidden">
+                    <div class="relative w-full h-[45vh] sm:h-[60vh] md:h-[72vh] lg:h-[82vh] bg-emerald-950 flex items-center justify-center overflow-hidden">
                         <img src="<?= $imgSlide ?>"
-                            alt="<?= esc($slide['judul'] ?? 'SMK YPPP Wonomulyo') ?>"
+                            alt="<?= esc($slide['judul'] ?? 'STAI DDI Majene') ?>"
                             onclick="openPreview('<?= $imgSlide ?>', '<?= esc($slide['judul'] ?? '') ?>')"
                             class="hero-bg-img w-full h-full object-cover object-center cursor-pointer"
-                            onerror="this.onerror=null; this.src='https://placehold.co/1920x800/0f172a/f59e0b?text=SMK+YPPP+WONOMULYO';">
+                            onerror="this.onerror=null; this.src='https://placehold.co/1920x800/022c22/f59e0b?text=STAI+DDI+MAJENE';">
 
-                        <!-- Gradient Overlay Slate-Navy -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/15 pointer-events-none"></div>
+                        <!-- Gradient Overlay Emerald-Dark -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/45 to-emerald-950/15 pointer-events-none"></div>
                     </div>
 
                     <!-- Konten Judul, Subjudul & Tombol CTA -->
@@ -157,7 +157,7 @@
                                 <div class="max-w-3xl pointer-events-auto">
                                     <span class="hero-anim hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3 backdrop-blur-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                                        SMK YPPP Wonomulyo
+                                        STAI DDI Majene
                                     </span>
 
                                     <?php if (!empty($slide['judul'])) : ?>
@@ -167,14 +167,14 @@
                                     <?php endif; ?>
 
                                     <?php if (!empty($slide['subjudul'])) : ?>
-                                        <p class="hero-anim hero-delay-3 text-slate-200 text-xs sm:text-base max-w-2xl mb-5 line-clamp-2 leading-relaxed">
+                                        <p class="hero-anim hero-delay-3 text-emerald-100/90 text-xs sm:text-base max-w-2xl mb-5 line-clamp-2 leading-relaxed">
                                             <?= esc($slide['subjudul']) ?>
                                         </p>
                                     <?php endif; ?>
 
                                     <?php if (!empty($linkSlide)) : ?>
                                         <div class="hero-anim hero-delay-4">
-                                            <a href="<?= esc($linkSlide) ?>" class="btn-shimmer inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition-all duration-300 shadow-xl hover:scale-105 hover:shadow-amber-500/25 group/btn">
+                                            <a href="<?= esc($linkSlide) ?>" class="btn-shimmer inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm rounded-xl transition-all duration-300 shadow-xl hover:scale-105 hover:shadow-amber-500/25 group/btn">
                                                 <span><?= esc($btnText) ?></span>
                                                 <svg class="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -194,20 +194,20 @@
         <canvas id="spiderWebCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-90"></canvas>
 
         <!-- Tombol Navigasi Kiri & Kanan -->
-        <button onclick="moveHeroSlide(-1)" aria-label="Slide Sebelumnya" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full bg-slate-950/50 hover:bg-amber-500 hover:text-slate-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 backdrop-blur-md z-30 border border-white/15 shadow-xl">
+        <button onclick="moveHeroSlide(-1)" aria-label="Slide Sebelumnya" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full bg-emerald-950/60 hover:bg-amber-500 hover:text-emerald-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 backdrop-blur-md z-30 border border-white/15 shadow-xl">
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
             </svg>
         </button>
 
-        <button onclick="moveHeroSlide(1)" aria-label="Slide Selanjutnya" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full bg-slate-950/50 hover:bg-amber-500 hover:text-slate-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 backdrop-blur-md z-30 border border-white/15 shadow-xl">
+        <button onclick="moveHeroSlide(1)" aria-label="Slide Selanjutnya" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full bg-emerald-950/60 hover:bg-amber-500 hover:text-emerald-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 backdrop-blur-md z-30 border border-white/15 shadow-xl">
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
             </svg>
         </button>
 
         <!-- Indikator Dots Bawah -->
-        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-30 bg-slate-950/55 px-4 py-2 rounded-full backdrop-blur-md border border-white/10">
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-30 bg-emerald-950/65 px-4 py-2 rounded-full backdrop-blur-md border border-white/10">
             <?php foreach ($sliders as $index => $slide) : ?>
                 <button onclick="goToHeroSlide(<?= $index ?>)" aria-label="Ke Slide <?= $index + 1 ?>" class="hero-dot-indicator w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-amber-400 transition-all duration-300"></button>
             <?php endforeach; ?>
@@ -215,7 +215,7 @@
     </div>
 <?php endif; ?>
 
-<!-- ================= RUNNING TEXT / TEKS BERJALAN (INFO & PENGUMUMAN SEKOLAH) ================= -->
+<!-- ================= RUNNING TEXT / TEKS BERJALAN (INFO & PENGUMUMAN KAMPUS) ================= -->
 <?php
 $runningItems = [];
 
@@ -223,7 +223,7 @@ if (!empty($pengumuman) && is_array($pengumuman)) {
     foreach (array_slice($pengumuman, 0, 5) as $pItem) {
         $runningItems[] = [
             'label' => 'PENGUMUMAN',
-            'badge' => 'bg-amber-500 text-slate-950',
+            'badge' => 'bg-amber-500 text-emerald-950',
             'teks'  => $pItem['judul'] ?? '',
             'url'   => base_url('pengumuman/detail/' . ($pItem['slug'] ?? $pItem['id_pengumuman'] ?? '')),
         ];
@@ -234,7 +234,7 @@ if (!empty($berita) && is_array($berita)) {
     foreach (array_slice($berita, 0, 4) as $bItem) {
         $runningItems[] = [
             'label' => 'BERITA TERKINI',
-            'badge' => 'bg-blue-600 text-white',
+            'badge' => 'bg-emerald-600 text-white',
             'teks'  => $bItem['judul'] ?? '',
             'url'   => base_url('berita/detail/' . ($bItem['slug'] ?? $bItem['id_berita'] ?? '')),
         ];
@@ -244,24 +244,24 @@ if (!empty($berita) && is_array($berita)) {
 if (empty($runningItems)) {
     $runningItems = [
         [
-            'label' => 'INFO SPMB',
-            'badge' => 'bg-amber-500 text-slate-950',
-            'teks'  => 'Selamat Datang di Portal Resmi SMK YPPP Wonomulyo — Pendaftaran Murid Baru (SPMB) Telah Dibuka!',
-            'url'   => base_url('ppdb'),
+            'label' => 'INFO PMB',
+            'badge' => 'bg-amber-500 text-emerald-950',
+            'teks'  => 'Selamat Datang di Portal Resmi STAI DDI Majene — Penerimaan Mahasiswa Baru (PMB) Telah Dibuka!',
+            'url'   => base_url('pmb'),
         ],
         [
-            'label' => 'VOKASI UNGGUL',
-            'badge' => 'bg-blue-600 text-white',
-            'teks'  => 'Mencetak Lulusan Kompeten, Berkarakter, dan Siap Kerja di Dunia Usaha & Dunia Industri (DUDI).',
-            'url'   => base_url('jurusan'),
+            'label' => 'KAMPUS UNGGUL',
+            'badge' => 'bg-emerald-600 text-white',
+            'teks'  => 'Mencetak Sarjana Islam yang Berilmu Amaliah, Beramal Ilmiah, dan Berakhlakul Karimah.',
+            'url'   => base_url('prodi'),
         ],
     ];
 }
 ?>
-<div class="bg-slate-950 border-b border-blue-900/50 text-white overflow-hidden">
+<div class="bg-emerald-950 border-b border-emerald-800/60 text-white overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-11">
         <!-- Label Tetap Kiri -->
-        <div class="flex items-center gap-2 pr-4 py-1.5 bg-slate-950 z-10 shrink-0 border-r border-slate-800">
+        <div class="flex items-center gap-2 pr-4 py-1.5 bg-emerald-950 z-10 shrink-0 border-r border-emerald-800">
             <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
@@ -277,14 +277,14 @@ if (empty($runningItems)) {
                 <?php for ($loop = 0; $loop < 2; $loop++) : ?>
                     <div class="flex items-center gap-10 shrink-0">
                         <?php foreach ($runningItems as $rItem) : ?>
-                            <a href="<?= esc($rItem['url']) ?>" class="inline-flex items-center gap-2.5 text-xs text-slate-200 hover:text-amber-300 transition group">
+                            <a href="<?= esc($rItem['url']) ?>" class="inline-flex items-center gap-2.5 text-xs text-emerald-50 hover:text-amber-300 transition group">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider <?= esc($rItem['badge']) ?>">
                                     <?= esc($rItem['label']) ?>
                                 </span>
                                 <span class="font-medium group-hover:underline">
                                     <?= esc($rItem['teks']) ?>
                                 </span>
-                                <span class="text-slate-600 ml-3">&bull;</span>
+                                <span class="text-emerald-700 ml-3">&bull;</span>
                             </a>
                         <?php endforeach; ?>
                     </div>
@@ -297,30 +297,30 @@ if (empty($runningItems)) {
 <!-- ================= PEMBUNGKUS KONTEN UTAMA CENTER (MAX-W-7XL MX-AUTO) ================= -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
 
-    <!-- ================= 2. QUICK BANNER PPDB & INFO SEKOLAH ================= -->
-    <div class="reveal-up relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-blue-900/50 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- ================= 2. QUICK BANNER PMB & INFO KAMPUS ================= -->
+    <div class="reveal-up relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-emerald-800/60 flex flex-col md:flex-row items-center justify-between gap-6">
         <!-- Dekorasi Cahaya Halus -->
-        <div class="absolute -right-12 -top-12 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none animate-float-slow"></div>
-        <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-amber-500/15 rounded-full blur-2xl pointer-events-none animate-float-slow"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
 
         <div class="relative z-10 space-y-2 text-center md:text-left">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                Sistem Penerimaan Murid Baru (SPMB)
+                Penerimaan Mahasiswa Baru (PMB Online)
             </span>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-                Wujudkan Masa Depan Vokasi Bersama <span class="text-amber-400">SMK YPPP Wonomulyo</span>
+                Raih Masa Depan Gemilang Bersama <span class="text-amber-400">STAI DDI Majene</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
-                Pilih kompetensi keahlian unggulan dengan dukungan fasilitas praktik modern, tenaga pendidik tersertifikasi, dan jaringan mitra industri luas.
+            <p class="text-xs sm:text-sm text-emerald-100/85 max-w-2xl">
+                Pilih program studi unggulan berbasis nilai keislaman, didukung dosen berkompeten, fasilitas akademik modern, dan peluang beasiswa pendidikan.
             </p>
         </div>
         <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <a href="<?= base_url('ppdb') ?>" class="btn-shimmer px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-lg hover:-translate-y-0.5 transition-all duration-300">
-                Daftar SPMB Sekarang &rarr;
+            <a href="<?= base_url('pmb') ?>" class="btn-shimmer px-5 py-3 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                Daftar PMB Sekarang &rarr;
             </a>
-            <a href="<?= base_url('jurusan') ?>" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/15 hover:-translate-y-0.5 transition-all duration-300">
-                Lihat Jurusan
+            <a href="<?= base_url('prodi') ?>" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/15 hover:-translate-y-0.5 transition-all duration-300">
+                Lihat Program Studi
             </a>
         </div>
     </div>
@@ -328,10 +328,10 @@ if (empty($runningItems)) {
     <!-- ================= 3. CONTAINER UTAMA (BANNER SAMPING & BERITA/PENGUMUMAN) ================= -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- KOLOM KIRI: BANNER INFORMASI / PPDB SLIDER -->
+        <!-- KOLOM KIRI: BANNER INFORMASI / PMB SLIDER -->
         <?php if (!empty($banners)) : ?>
             <div class="reveal-up lg:col-span-5 order-2 lg:order-1 lg:sticky lg:top-20">
-                <div class="relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-500 bg-slate-900 group border border-slate-200/80">
+                <div class="relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-500 bg-emerald-950 group border border-slate-200/80">
                     <div id="bannerSlider" class="flex transition-transform duration-500 ease-out w-full">
                         <?php foreach ($banners as $banner) : ?>
                             <?php $imagePath = base_url('uploads/banner/' . $banner['gambar']); ?>
@@ -341,18 +341,18 @@ if (empty($runningItems)) {
                                     alt="<?= esc($banner['judul']) ?>"
                                     onclick="openPreview('<?= $imagePath ?>', '<?= esc($banner['judul']) ?>')"
                                     class="w-full h-full object-cover cursor-pointer transition-transform duration-700 group-hover:scale-105"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/0f172a/f59e0b?text=Info+SMK+YPPP';">
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/022c22/f59e0b?text=Info+STAI+DDI+Majene';">
 
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent flex items-end pointer-events-none">
+                                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/45 to-transparent flex items-end pointer-events-none">
                                     <div class="p-5 sm:p-6 text-white space-y-2.5 pointer-events-auto w-full">
-                                        <span class="px-3 py-1 bg-blue-700/90 backdrop-blur-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-lg border border-blue-400/30 inline-block">
-                                            <?= esc($banner['posisi'] ?? 'Informasi') ?>
+                                        <span class="px-3 py-1 bg-emerald-700/90 backdrop-blur-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-lg border border-emerald-400/30 inline-block">
+                                            <?= esc($banner['posisi'] ?? 'Informasi Kampus') ?>
                                         </span>
                                         <h3 class="text-lg sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">
                                             <?= esc($banner['judul']) ?>
                                         </h3>
                                         <?php if (!empty($banner['link'])) : ?>
-                                            <a href="<?= esc($banner['link']) ?>" class="btn-shimmer inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl transition-all duration-300 shadow-md w-full justify-center mt-2 group/banner">
+                                            <a href="<?= esc($banner['link']) ?>" class="btn-shimmer inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs rounded-xl transition-all duration-300 shadow-md w-full justify-center mt-2 group/banner">
                                                 <span>Lihat Detail Informasi</span>
                                                 <svg class="w-4 h-4 transition-transform duration-300 group-hover/banner:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -366,12 +366,12 @@ if (empty($runningItems)) {
                     </div>
 
                     <!-- Navigasi Banner Slider -->
-                    <button onclick="moveSlide(-1)" aria-label="Banner Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/50 hover:bg-amber-500 hover:text-slate-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 backdrop-blur-sm z-10">
+                    <button onclick="moveSlide(-1)" aria-label="Banner Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-emerald-950/60 hover:bg-amber-500 hover:text-emerald-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 backdrop-blur-sm z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
-                    <button onclick="moveSlide(1)" aria-label="Banner Selanjutnya" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/50 hover:bg-amber-500 hover:text-slate-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 backdrop-blur-sm z-10">
+                    <button onclick="moveSlide(1)" aria-label="Banner Selanjutnya" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-emerald-950/60 hover:bg-amber-500 hover:text-emerald-950 text-white transition-all duration-300 opacity-0 group-hover:opacity-100 backdrop-blur-sm z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
@@ -387,68 +387,69 @@ if (empty($runningItems)) {
             </div>
         <?php endif; ?>
 
-        <!-- KOLOM KANAN: STATISTIK SEKOLAH, BERITA & PENGUMUMAN -->
+        <!-- KOLOM KANAN: STATISTIK KAMPUS, BERITA & PENGUMUMAN -->
         <div class="<?= !empty($banners) ? 'lg:col-span-7' : 'lg:col-span-12' ?> order-1 lg:order-2 space-y-8">
 
-            <!-- STATISTIK KUNCI SEKOLAH (DENGAN ANIMASI HITUNG ANGKA) -->
+            <!-- STATISTIK KUNCI KAMPUS (DENGAN ANIMASI HITUNG ANGKA) -->
             <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-blue-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.05s;">
-                    <div class="p-2.5 bg-blue-50 text-blue-700 rounded-xl group-hover:scale-110 group-hover:bg-blue-700 group-hover:text-white transition-all duration-300">
+                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-emerald-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.05s;">
+                    <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl group-hover:scale-110 group-hover:bg-emerald-700 group-hover:text-white transition-all duration-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                         </svg>
                     </div>
                     <div>
-                        <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_jurusan ?? count($jurusan_list ?? [])) ?>">0</span>
-                        <span class="text-[11px] text-slate-500 font-semibold">Kompetensi Keahlian</span>
+                        <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_prodi ?? count($prodi_list ?? [])) ?>">0</span>
+                        <span class="text-[11px] text-slate-500 font-semibold">Program Studi</span>
                     </div>
                 </div>
 
                 <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-amber-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.12s;">
-                    <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all duration-300">
+                    <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-emerald-950 transition-all duration-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </div>
                     <div>
-                        <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_gtk ?? 0) ?>">0</span>
-                        <span class="text-[11px] text-slate-500 font-semibold">Guru &amp; Tendik</span>
+                        <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_dosen ?? 0) ?>">0</span>
+                        <span class="text-[11px] text-slate-500 font-semibold">Dosen &amp; Tendik</span>
                     </div>
                 </div>
 
-                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-emerald-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.19s;">
-                    <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-teal-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.19s;">
+                    <div class="p-2.5 bg-teal-50 text-teal-600 rounded-xl group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <div>
                         <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_mitra ?? count($mitra_list ?? [])) ?>">0</span>
-                        <span class="text-[11px] text-slate-500 font-semibold">Mitra Industri</span>
+                        <span class="text-[11px] text-slate-500 font-semibold">Mitra Kerja Sama</span>
                     </div>
                 </div>
 
-                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-indigo-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.26s;">
-                    <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                <div class="reveal-up bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-lime-300 transition-all duration-300 flex items-center gap-3 group" style="transition-delay: 0.26s;">
+                    <div class="p-2.5 bg-lime-50 text-lime-700 rounded-xl group-hover:scale-110 group-hover:bg-lime-600 group-hover:text-white transition-all duration-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                         </svg>
                     </div>
                     <div>
                         <span class="counter-number block text-xl font-extrabold text-slate-800" data-target="<?= (int) ($total_prestasi ?? 0) ?>">0</span>
-                        <span class="text-[11px] text-slate-500 font-semibold">Prestasi Siswa</span>
+                        <span class="text-[11px] text-slate-500 font-semibold">Prestasi Kampus</span>
                     </div>
                 </div>
             </section>
 
-            <!-- BERITA & ARTIKEL SEKOLAH TERKINI -->
+            <!-- BERITA & ARTIKEL KAMPUS TERKINI -->
             <section class="reveal-up space-y-4">
-                <div class="flex items-center justify-between border-b-2 border-blue-700 pb-2">
+                <div class="flex items-center justify-between border-b-2 border-emerald-700 pb-2">
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                        <span class="w-3 h-3 bg-blue-700 rounded-full inline-block animate-pulse"></span>
+                        <span class="w-3 h-3 bg-emerald-700 rounded-full inline-block animate-pulse"></span>
                         Berita &amp; Kegiatan Terbaru
                     </h2>
-                    <a href="<?= base_url('berita') ?>" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1 group">
+                    <a href="<?= base_url('berita') ?>" class="text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 group">
                         <span>Semua Berita</span>
                         <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
@@ -468,26 +469,26 @@ if (empty($runningItems)) {
                             $urlDetail = base_url('berita/detail/' . ($item['slug'] ?? $item['id_berita'] ?? ''));
                             $imgBerita = !empty($item['gambar'])
                                 ? base_url('uploads/berita/' . $item['gambar'])
-                                : 'https://placehold.co/600x400/0f172a/f59e0b?text=SMK+YPPP+Wonomulyo';
+                                : 'https://placehold.co/600x400/022c22/f59e0b?text=STAI+DDI+Majene';
                             ?>
-                            <article class="reveal-up bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden hover:shadow-lg hover:-translate-y-1.5 hover:border-blue-300 transition-all duration-300 group flex flex-col justify-between" style="transition-delay: <?= $bIdx * 0.08 ?>s;">
+                            <article class="reveal-up bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden hover:shadow-lg hover:-translate-y-1.5 hover:border-emerald-300 transition-all duration-300 group flex flex-col justify-between" style="transition-delay: <?= $bIdx * 0.08 ?>s;">
                                 <div>
                                     <div class="relative h-44 overflow-hidden bg-slate-100">
                                         <img src="<?= $imgBerita ?>"
                                             alt="<?= esc($item['judul']) ?>"
                                             onclick="openPreview('<?= $imgBerita ?>', '<?= esc($item['judul']) ?>')"
                                             class="w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-500 ease-out"
-                                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=Berita+Sekolah';">
-                                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-blue-700 text-white text-[10px] font-bold rounded-lg uppercase tracking-wider shadow">
+                                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/022c22/f59e0b?text=Berita+Kampus';">
+                                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-700 text-white text-[10px] font-bold rounded-lg uppercase tracking-wider shadow">
                                             <?= esc($item['kategori'] ?? 'Berita') ?>
                                         </span>
                                     </div>
                                     <div class="p-4 space-y-2">
                                         <div class="flex items-center justify-between text-[11px] text-slate-400 font-medium">
                                             <span><?= date('d M Y', strtotime($item['tanggal'])) ?></span>
-                                            <span>Oleh <?= esc($item['penulis'] ?? 'Admin') ?></span>
+                                            <span>Oleh <?= esc($item['penulis'] ?? 'Humas') ?></span>
                                         </div>
-                                        <h3 class="font-bold text-slate-800 text-sm group-hover:text-blue-700 transition line-clamp-2">
+                                        <h3 class="font-bold text-slate-800 text-sm group-hover:text-emerald-700 transition line-clamp-2">
                                             <a href="<?= $urlDetail ?>">
                                                 <?= esc($item['judul']) ?>
                                             </a>
@@ -498,7 +499,7 @@ if (empty($runningItems)) {
                                     </div>
                                 </div>
                                 <div class="p-4 pt-0">
-                                    <a href="<?= $urlDetail ?>" class="inline-flex items-center text-xs font-bold text-blue-700 hover:underline gap-1 group/link">
+                                    <a href="<?= $urlDetail ?>" class="inline-flex items-center text-xs font-bold text-emerald-700 hover:underline gap-1 group/link">
                                         <span>Baca Selengkapnya</span>
                                         <span class="transition-transform duration-300 group-hover/link:translate-x-1">&rarr;</span>
                                     </a>
@@ -507,7 +508,7 @@ if (empty($runningItems)) {
                         <?php endforeach; ?>
                     <?php else : ?>
                         <div class="col-span-2 p-8 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">
-                            Belum ada berita sekolah yang dipublikasikan.
+                            Belum ada berita kampus yang dipublikasikan.
                         </div>
                     <?php endif; ?>
                 </div>
@@ -518,7 +519,7 @@ if (empty($runningItems)) {
                 <div class="flex items-center justify-between border-b-2 border-amber-500 pb-2">
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-2">
                         <span class="w-3 h-3 bg-amber-500 rounded-full inline-block animate-pulse"></span>
-                        Pengumuman &amp; Edaran Sekolah
+                        Pengumuman &amp; Edaran Akademik
                     </h2>
                     <a href="<?= base_url('pengumuman') ?>" class="text-xs font-bold text-amber-600 hover:underline inline-flex items-center gap-1 group">
                         <span>Semua Pengumuman</span>
@@ -539,14 +540,14 @@ if (empty($runningItems)) {
                                         <span class="text-[11px] font-semibold text-amber-600">
                                             <?= date('d M Y', strtotime($info['tanggal'])) ?>
                                         </span>
-                                        <h3 class="text-sm font-bold text-slate-800 group-hover:text-blue-700 transition">
+                                        <h3 class="text-sm font-bold text-slate-800 group-hover:text-emerald-700 transition">
                                             <?= esc($info['judul']) ?>
                                         </h3>
                                         <p class="text-xs text-slate-500 line-clamp-1">
                                             <?= esc(strip_tags($info['isi'] ?? '')) ?>
                                         </p>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-amber-500 group-hover:text-slate-950 text-slate-600 text-[11px] font-bold shrink-0 transition-colors duration-300">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-amber-500 group-hover:text-emerald-950 text-slate-600 text-[11px] font-bold shrink-0 transition-colors duration-300">
                                         Detail
                                     </span>
                                 </div>
@@ -564,32 +565,32 @@ if (empty($runningItems)) {
 
     </div>
 
-    <!-- ================= 4. KOMPETENSI KEAHLIAN (JURUSAN) ================= -->
-    <?php if (!empty($jurusan_list)) : ?>
+    <!-- ================= 4. PROGRAM STUDI (PRODI) ================= -->
+    <?php if (!empty($prodi_list)) : ?>
         <section class="reveal-up bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
                 <div>
-                    <h2 class="text-xl font-extrabold text-slate-800">Program Kompetensi Keahlian (Jurusan)</h2>
-                    <p class="text-xs text-slate-500">Program keahlian terakreditasi yang relevan dengan kebutuhan dunia usaha dan industri</p>
+                    <h2 class="text-xl font-extrabold text-slate-800">Program Studi (S1)</h2>
+                    <p class="text-xs text-slate-500">Program studi terakreditasi yang memadukan keilmuan Islam dan kompetensi profesional</p>
                 </div>
-                <a href="<?= base_url('jurusan') ?>" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1 group">
-                    <span>Lihat Detail Kurikulum &amp; Prospek Kerja</span>
+                <a href="<?= base_url('prodi') ?>" class="text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 group">
+                    <span>Lihat Detail Kurikulum &amp; Akreditasi</span>
                     <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <?php foreach ($jurusan_list as $jIdx => $jur) : ?>
-                    <a href="<?= base_url('jurusan/' . esc($jur['slug'] ?? $jur['id_jurusan'])) ?>" class="reveal-up p-5 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-blue-50/70 hover:border-blue-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group flex items-start gap-4" style="transition-delay: <?= $jIdx * 0.07 ?>s;">
-                        <div class="w-12 h-12 rounded-xl bg-blue-900 text-amber-400 flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-amber-500 group-hover:text-slate-950 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                            <?= esc($jur['kode_jurusan'] ?? strtoupper(substr($jur['nama_jurusan'], 0, 3))) ?>
+                <?php foreach ($prodi_list as $pIdx => $prodi) : ?>
+                    <a href="<?= base_url('prodi/' . esc($prodi['slug'] ?? $prodi['id_prodi'])) ?>" class="reveal-up p-5 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-emerald-50/70 hover:border-emerald-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group flex items-start gap-4" style="transition-delay: <?= $pIdx * 0.07 ?>s;">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-900 text-amber-400 flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-amber-500 group-hover:text-emerald-950 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <?= esc($prodi['kode_prodi'] ?? strtoupper(substr($prodi['nama_prodi'], 0, 3))) ?>
                         </div>
                         <div>
-                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-blue-700 transition">
-                                <?= esc($jur['nama_jurusan']) ?>
+                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-emerald-700 transition">
+                                <?= esc($prodi['nama_prodi']) ?>
                             </h3>
                             <p class="text-xs text-slate-500 mt-1 line-clamp-2">
-                                <?= esc(strip_tags($jur['deskripsi'] ?? 'Kompetensi keahlian unggulan SMK YPPP Wonomulyo.')) ?>
+                                <?= esc(strip_tags($prodi['deskripsi'] ?? 'Program Studi unggulan STAI DDI Majene.')) ?>
                             </p>
                         </div>
                     </a>
@@ -598,32 +599,33 @@ if (empty($runningItems)) {
         </section>
     <?php endif; ?>
 
-    <!-- ================= 5. MITRA INDUSTRI & BKK ================= -->
+    <!-- ================= 5. MITRA KERJA SAMA & LEMBAGA ================= -->
     <?php if (!empty($mitra_list)) : ?>
         <section class="reveal-up bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
                 <div>
-                    <h2 class="text-xl font-extrabold text-slate-800">Mitra Dunia Usaha &amp; Dunia Industri (DUDI)</h2>
-                    <p class="text-xs text-slate-500">Jaringan kemitraan Praktik Kerja Lapangan (PKL) dan rekrutmen lulusan melalui BKK</p>
+                    <h2 class="text-xl font-extrabold text-slate-800">Mitra Kerja Sama &amp; Kelembagaan</h2>
+                    <p class="text-xs text-slate-500">Jaringan kemitraan Tri Dharma Perguruan Tinggi, PPL/KKN, serta lembaga pendidikan dan pemerintahan</p>
                 </div>
-                <a href="<?= base_url('mitra') ?>" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1 group">
-                    <span>Seluruh Mitra Industri</span>
+                <a href="<?= base_url('mitra') ?>" class="text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 group">
+                    <span>Seluruh Mitra Kerja Sama</span>
                     <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-center">
                 <?php foreach (array_slice($mitra_list, 0, 12) as $mIdx => $mitra) : ?>
-                    <div class="reveal-up p-4 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-blue-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center group" style="transition-delay: <?= $mIdx * 0.04 ?>s;">
+                    <?php $namaMitra = $mitra['nama_mitra'] ?? $mitra['nama_perusahaan'] ?? 'Mitra'; ?>
+                    <div class="reveal-up p-4 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-emerald-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center group" style="transition-delay: <?= $mIdx * 0.04 ?>s;">
                         <?php if (!empty($mitra['logo'])) : ?>
-                            <img src="<?= base_url('uploads/mitra/' . $mitra['logo']) ?>" alt="<?= esc($mitra['nama_perusahaan']) ?>" class="h-12 object-contain mb-2 transition-transform duration-300 group-hover:scale-110">
+                            <img src="<?= base_url('uploads/mitra/' . $mitra['logo']) ?>" alt="<?= esc($namaMitra) ?>" class="h-12 object-contain mb-2 transition-transform duration-300 group-hover:scale-110">
                         <?php else : ?>
-                            <div class="w-10 h-10 mb-2 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs transition-transform duration-300 group-hover:scale-110">
-                                <?= strtoupper(substr($mitra['nama_perusahaan'], 0, 2)) ?>
+                            <div class="w-10 h-10 mb-2 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs transition-transform duration-300 group-hover:scale-110">
+                                <?= strtoupper(substr($namaMitra, 0, 2)) ?>
                             </div>
                         <?php endif; ?>
                         <span class="block text-[11px] font-bold text-slate-700 line-clamp-1">
-                            <?= esc($mitra['nama_perusahaan']) ?>
+                            <?= esc($namaMitra) ?>
                         </span>
                     </div>
                 <?php endforeach; ?>
@@ -634,8 +636,8 @@ if (empty($runningItems)) {
 </div>
 
 <!-- ================= MODAL PREVIEW GAMBAR (SLIDER, BANNER & BERITA) ================= -->
-<div id="imagePreviewModal" onclick="if(event.target === this) closePreview()" class="fixed inset-0 z-50 hidden opacity-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300">
-    <button onclick="closePreview()" aria-label="Tutup Preview" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 text-white transition-all duration-300 hover:rotate-90">
+<div id="imagePreviewModal" onclick="if(event.target === this) closePreview()" class="fixed inset-0 z-50 hidden opacity-0 bg-emerald-950/90 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300">
+    <button onclick="closePreview()" aria-label="Tutup Preview" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-amber-500 hover:text-emerald-950 text-white transition-all duration-300 hover:rotate-90">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -648,7 +650,7 @@ if (empty($runningItems)) {
 
 <!-- ================= SCRIPT HERO SLIDER, JARING LABA-LABA, BANNER SLIDER & REVEAL ================= -->
 <script>
-    // 0. EFEK JARING LABA-LABA INTERAKTIF PADA SLIDER
+    // 0. EFEK JARING LABA-LABA INTERAKTIF PADA SLIDER (EMERALD & GOLD)
     (function initSpiderWebNetwork() {
         const wrapper = document.getElementById('heroSectionWrapper');
         const canvas = document.getElementById('spiderWebCanvas');
@@ -729,7 +731,7 @@ if (empty($runningItems)) {
                         ctx.lineTo(p2.x, p2.y);
                         ctx.strokeStyle = (p1.isGold || p2.isGold) ?
                             `rgba(251, 191, 36, ${alpha})` :
-                            `rgba(147, 197, 253, ${alpha})`;
+                            `rgba(110, 231, 183, ${alpha})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -760,7 +762,7 @@ if (empty($runningItems)) {
                 ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
                 ctx.fillStyle = p1.isGold ?
                     'rgba(253, 224, 71, 0.9)' :
-                    'rgba(191, 219, 254, 0.8)';
+                    'rgba(167, 243, 208, 0.85)';
                 ctx.fill();
             }
 

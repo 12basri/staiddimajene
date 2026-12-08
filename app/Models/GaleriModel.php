@@ -10,8 +10,6 @@ class GaleriModel extends Model
     protected $primaryKey       = 'id_galeri';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
     protected $allowedFields    = [
         'judul',
         'tipe',
@@ -19,9 +17,4 @@ class GaleriModel extends Model
         'keterangan',
         'tanggal',
     ];
-
-    protected $useTimestamps = true;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = '';
 }

@@ -14,6 +14,18 @@ class Galeri extends BaseController
         $this->galeriModel = new GaleriModel();
     }
 
+    /**
+     * Mengonversi URL YouTube biasa (watch?v= atau youtu.be/) menjadi URL Embed
+     */
+    private function formatEmbedUrl(string $url): string
+    {
+        $url = trim($url);
+        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $url, $matches)) {
+            return 'https://www.youtube.com/embed/' . $matches[1];
+        }
+        return $url;
+    }
+
     public function index()
     {
         if (!session()->get('isLoggedIn')) {
@@ -21,8 +33,8 @@ class Galeri extends BaseController
         }
 
         $data = [
-            'title'      => 'Manajemen Galeri - SMK YPPP Wonomulyo',
-            'galeriList' => $this->galeriModel->orderBy('tanggal', 'DESC')->orderBy('id_galeri', 'DESC')->findAll(),
+            'title'  => 'Galeri Foto & Video - STAI DDI Majene',
+            'galeri' => $this->galeriModel->orderBy('tanggal', 'DESC')->orderBy('id_galeri', 'DESC')->findAll(),
         ];
 
         return view('admin/galeri/index', $data);
@@ -30,7 +42,15 @@ class Galeri extends BaseController
 
     public function tambah()
     {
-        return redirect()->to('/admin/galeri');
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $data = [
+            'title' => 'Tambah Galeri Foto / Video - STAI DDI Majene',
+        ];
+
+        return view('admin/galeri/tambah', $data);
     }
 
     public function simpan()
@@ -39,29 +59,30 @@ class Galeri extends BaseController
             return redirect()->to('/login');
         }
 
-        $tipe        = $this->request->getPost('tipe') ?? 'Foto';
+        $tipe        = $this->request->getPost('tipe') ?: 'Foto';
         $fileAtauUrl = '';
 
         if ($tipe === 'Video') {
-            $fileAtauUrl = trim((string) $this->request->getPost('url_video'));
-            if ($fileAtauUrl === '') {
-                return redirect()->to('/admin/galeri')->with('error', 'URL video wajib diisi untuk tipe Video.');
-            }
+            $rawUrl      = (string) $this->request->getPost('embed_url');
+            $fileAtauUrl = $this->formatEmbedUrl($rawUrl);
         } else {
             $fileFoto = $this->request->getFile('file_foto');
             if ($fileFoto && $fileFoto->isValid() && !$fileFoto->hasMoved()) {
-                $fileAtauUrl = $fileFoto->getRandomName();
-                $fileFoto->move('uploads/galeri', $fileAtauUrl);
-            } else {
-                return redirect()->to('/admin/galeri')->with('error', 'Silakan pilih file foto yang valid.');
+                $namaFoto = $fileFoto->getRandomName();
+                $fileFoto->move('uploads/galeri', $namaFoto);
+                $fileAtauUrl = $namaFoto;
             }
         }
 
+        if (empty($fileAtauUrl)) {
+            return redirect()->back()->withInput()->with('error', 'Harap unggah file foto atau masukkan URL Embed video terlebih dahulu.');
+        }
+
         $this->galeriModel->insert([
-            'judul'         => trim((string) $this->request->getPost('judul')),
+            'judul'         => $this->request->getPost('judul'),
             'tipe'          => $tipe,
             'file_atau_url' => $fileAtauUrl,
-            'keterangan'    => trim((string) $this->request->getPost('keterangan')) ?: null,
+            'keterangan'    => $this->request->getPost('keterangan'),
             'tanggal'       => $this->request->getPost('tanggal') ?: date('Y-m-d'),
         ]);
 
@@ -70,7 +91,21 @@ class Galeri extends BaseController
 
     public function edit($id)
     {
-        return redirect()->to('/admin/galeri');
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $galeri = $this->galeriModel->find($id);
+        if (!$galeri) {
+            return redirect()->to('/admin/galeri')->with('error', 'Data galeri tidak ditemukan.');
+        }
+
+        $data = [
+            'title'  => 'Edit Galeri - STAI DDI Majene',
+            'galeri' => $galeri,
+        ];
+
+        return view('admin/galeri/edit', $data);
     }
 
     public function update($id)
@@ -84,39 +119,40 @@ class Galeri extends BaseController
             return redirect()->to('/admin/galeri')->with('error', 'Data galeri tidak ditemukan.');
         }
 
-        $tipe        = $this->request->getPost('tipe') ?? $galeri['tipe'];
+        $tipe        = $this->request->getPost('tipe') ?: 'Foto';
         $fileAtauUrl = $galeri['file_atau_url'];
 
         if ($tipe === 'Video') {
-            $urlBaru = trim((string) $this->request->getPost('url_video'));
-            if ($urlBaru !== '') {
-                if (($galeri['tipe'] ?? '') === 'Foto' && !empty($galeri['file_atau_url']) && is_file('uploads/galeri/' . $galeri['file_atau_url'])) {
-                    @unlink('uploads/galeri/' . $galeri['file_atau_url']);
-                }
-                $fileAtauUrl = $urlBaru;
+            $rawUrl = (string) $this->request->getPost('embed_url');
+            if (!empty($rawUrl)) {
+                $fileAtauUrl = $this->formatEmbedUrl($rawUrl);
+            }
+            // Hapus file foto lama jika sebelumnya bertipe Foto
+            if ($galeri['tipe'] === 'Foto' && !empty($galeri['file_atau_url']) && file_exists('uploads/galeri/' . $galeri['file_atau_url'])) {
+                @unlink('uploads/galeri/' . $galeri['file_atau_url']);
             }
         } else {
             $fileFoto = $this->request->getFile('file_foto');
             if ($fileFoto && $fileFoto->isValid() && !$fileFoto->hasMoved()) {
-                $namaBaru = $fileFoto->getRandomName();
-                $fileFoto->move('uploads/galeri', $namaBaru);
+                $namaFoto = $fileFoto->getRandomName();
+                $fileFoto->move('uploads/galeri', $namaFoto);
+                $fileAtauUrl = $namaFoto;
 
-                if (($galeri['tipe'] ?? '') === 'Foto' && !empty($galeri['file_atau_url']) && is_file('uploads/galeri/' . $galeri['file_atau_url'])) {
+                if ($galeri['tipe'] === 'Foto' && !empty($galeri['file_atau_url']) && file_exists('uploads/galeri/' . $galeri['file_atau_url'])) {
                     @unlink('uploads/galeri/' . $galeri['file_atau_url']);
                 }
-                $fileAtauUrl = $namaBaru;
             }
         }
 
         $this->galeriModel->update($id, [
-            'judul'         => trim((string) $this->request->getPost('judul')),
+            'judul'         => $this->request->getPost('judul'),
             'tipe'          => $tipe,
             'file_atau_url' => $fileAtauUrl,
-            'keterangan'    => trim((string) $this->request->getPost('keterangan')) ?: null,
-            'tanggal'       => $this->request->getPost('tanggal') ?: ($galeri['tanggal'] ?? date('Y-m-d')),
+            'keterangan'    => $this->request->getPost('keterangan'),
+            'tanggal'       => $this->request->getPost('tanggal'),
         ]);
 
-        return redirect()->to('/admin/galeri')->with('success', 'Data galeri berhasil diperbarui.');
+        return redirect()->to('/admin/galeri')->with('success', 'Item galeri berhasil diperbarui.');
     }
 
     public function hapus($id)
@@ -127,12 +163,12 @@ class Galeri extends BaseController
 
         $galeri = $this->galeriModel->find($id);
         if ($galeri) {
-            if (($galeri['tipe'] ?? '') === 'Foto' && !empty($galeri['file_atau_url']) && is_file('uploads/galeri/' . $galeri['file_atau_url'])) {
+            if ($galeri['tipe'] === 'Foto' && !empty($galeri['file_atau_url']) && file_exists('uploads/galeri/' . $galeri['file_atau_url'])) {
                 @unlink('uploads/galeri/' . $galeri['file_atau_url']);
             }
             $this->galeriModel->delete($id);
         }
 
-        return redirect()->to('/admin/galeri')->with('success', 'Data galeri berhasil dihapus.');
+        return redirect()->to('/admin/galeri')->with('success', 'Item galeri berhasil dihapus.');
     }
 }

@@ -16,6 +16,6 @@ class FasilitasModel extends Model
         'jumlah',
         'kondisi',
         'deskripsi',
-        'foto'
+        'foto',
     ];
 }

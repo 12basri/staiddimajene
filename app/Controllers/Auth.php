@@ -9,7 +9,7 @@ class Auth extends BaseController
     public function index()
     {
         if (session()->get('isLoggedIn')) {
-            return $this->redirectByLevel((string) session()->get('level'));
+            return $this->redirectByRole((string) (session()->get('role') ?? session()->get('level')));
         }
         return view('auth/login');
     }
@@ -22,16 +22,19 @@ class Auth extends BaseController
         $username = trim((string) $this->request->getPost('username'));
         $password = (string) $this->request->getPost('password');
 
-        // 1. Cari user berdasarkan username terlebih dahulu
+        // 1. Cari user berdasarkan username atau email
         $user = $db->table('users')
+            ->groupStart()
             ->where('username', $username)
+            ->orWhere('email', $username)
+            ->groupEnd()
             ->get()
             ->getRowArray();
 
         if ($user) {
-            // 2. Pastikan status akun Aktif (aman terhadap perbedaan huruf besar/kecil)
+            // 2. Pastikan status akun Aktif
             if (strtolower((string) ($user['status'] ?? '')) !== 'aktif') {
-                $session->setFlashdata('error', 'Akun Anda berstatus Nonaktif. Silakan hubungi Administrator.');
+                $session->setFlashdata('error', 'Akun Anda berstatus Nonaktif. Silakan hubungi Administrator STAI DDI Majene.');
                 return redirect()->to('/login');
             }
 
@@ -40,20 +43,27 @@ class Auth extends BaseController
                 || ($password === (string) $user['password']);
 
             if ($isPasswordValid) {
-                $levelUser = trim((string) ($user['level'] ?? 'Admin'));
+                // Mendukung kolom 'role' (tabel baru) maupun 'level' (jika masih ada struktur lama)
+                $roleUser = trim((string) ($user['role'] ?? $user['level'] ?? 'Humas & Berita'));
+
+                // Update waktu login terakhir (last_login)
+                $db->table('users')
+                    ->where('id_user', $user['id_user'])
+                    ->update(['last_login' => date('Y-m-d H:i:s')]);
 
                 $sessionData = [
-                    'id_user'      => $user['id'],
+                    'id_user'      => $user['id_user'],
                     'nama_lengkap' => $user['nama_lengkap'],
                     'username'     => $user['username'],
                     'email'        => $user['email'],
-                    'level'        => $levelUser,
+                    'role'         => $roleUser,
+                    'level'        => $roleUser, // Alias agar tetap kompatibel dengan view lama
                     'foto'         => $user['foto'] ?? 'default.png',
                     'isLoggedIn'   => true,
                 ];
                 $session->set($sessionData);
 
-                return $this->redirectByLevel($levelUser);
+                return $this->redirectByRole($roleUser);
             }
         }
 
@@ -68,15 +78,18 @@ class Auth extends BaseController
     }
 
     /**
-     * Arahkan halaman tujuan sesuai level akun
+     * Arahkan halaman tujuan sesuai role akun STAI DDI Majene
      */
-    private function redirectByLevel(string $level)
+    private function redirectByRole(string $role)
     {
-        if (strtolower(trim($level)) === 'super admin') {
-            return redirect()->to('/dashboard');
+        $normalizedRole = strtolower(trim($role));
+
+        // Super Admin, Admin Akademik, Panitia PMB, dan Operator Prodi diarahkan ke Dashboard Utama
+        if (in_array($normalizedRole, ['super admin', 'admin akademik', 'panitia pmb', 'operator prodi'])) {
+            return redirect()->to('/admin/dashboard');
         }
 
-        // Level Admin / Humas / Redaksi diarahkan ke Dashboard Humas
-        return redirect()->to('/dasboard-humas');
+        // Role Humas & Berita diarahkan ke Dashboard Humas
+        return redirect()->to('/dashboard-humas');
     }
 }

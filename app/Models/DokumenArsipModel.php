@@ -10,9 +10,6 @@ class DokumenArsipModel extends Model
     protected $primaryKey       = 'id_dokumen';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $protectFields    = true;
-
-    // WAJIB mencantumkan semua kolom yang boleh diisi
     protected $allowedFields    = [
         'judul',
         'nomor_dokumen',
@@ -22,9 +19,6 @@ class DokumenArsipModel extends Model
         'tipe_file',
         'tanggal_upload',
         'akses',
-        'deskripsi'
+        'deskripsi',
     ];
-
-    // Dates
-    protected $useTimestamps = false; // Karena di MySQL sudah ada DEFAULT CURRENT_TIMESTAMP
 }

@@ -3,21 +3,45 @@
 <!-- Meta Tags untuk Share Sosial Media (WhatsApp, FB, Twitter/X) -->
 <?= $this->section('head') ?>
 <?php
-$shareImg = !empty($berita['gambar'])
-    ? base_url('uploads/berita/' . $berita['gambar'])
-    : base_url('assets/images/default-share.jpg');
+try {
+    $db = \Config\Database::connect();
+    if (empty($identitas)) {
+        $identitas = $profilKampus ?? $profilSekolah ?? ($db->table('profil_kampus')->get()->getRowArray() ?? []);
+    }
+} catch (\Throwable $e) {
+    $identitas = $identitas ?? [];
+}
 
-$shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
+$namaKampus = $identitas['nama_kampus'] ?? $identitas['nama_sekolah'] ?? 'STAI DDI Majene';
+
+// Helper resolusi URL gambar berita
+$resolveImgBerita = static function (?string $file): string {
+    $raw = trim((string) $file);
+    if ($raw === '') {
+        return '';
+    }
+    if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+        return $raw;
+    }
+    if (is_file(FCPATH . ltrim($raw, '/'))) {
+        return base_url(ltrim($raw, '/'));
+    }
+    return base_url('uploads/berita/' . ltrim($raw, '/'));
+};
+
+$gambarUtama = $resolveImgBerita($berita['gambar'] ?? '');
+$shareImg    = $gambarUtama !== '' ? $gambarUtama : base_url('assets/images/default-share.jpg');
+$shareDesc   = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
 ?>
 <!-- Open Graph Basic -->
 <meta property="og:type" content="article" />
-<meta property="og:site_name" content="SMK YPPP Wonomulyo" />
-<meta property="og:title" content="<?= esc($berita['judul']) ?>" />
+<meta property="og:site_name" content="<?= esc($namaKampus) ?>" />
+<meta property="og:title" content="<?= esc($berita['judul'] ?? '') ?>" />
 <meta property="og:description" content="<?= esc($shareDesc) ?>" />
 
 <!-- Open Graph Image -->
-<meta property="og:image" content="<?= $shareImg ?>" />
-<meta property="og:image:secure_url" content="<?= $shareImg ?>" />
+<meta property="og:image" content="<?= esc($shareImg) ?>" />
+<meta property="og:image:secure_url" content="<?= esc($shareImg) ?>" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -25,14 +49,32 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
 
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="<?= esc($berita['judul']) ?>" />
+<meta name="twitter:title" content="<?= esc($berita['judul'] ?? '') ?>" />
 <meta name="twitter:description" content="<?= esc($shareDesc) ?>" />
-<meta name="twitter:image" content="<?= $shareImg ?>" />
+<meta name="twitter:image" content="<?= esc($shareImg) ?>" />
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 
-<div x-data="{ copied: false }" class="max-w-7xl mx-auto px-4 py-6 mb-16">
+<?php
+// Fallback berita terkini apabila controller belum mengirim $beritaTerkini
+if (!isset($beritaTerkini)) {
+    try {
+        $db = \Config\Database::connect();
+        $idSekarang = $berita['id_berita'] ?? $berita['id'] ?? 0;
+        $qTerkini = $db->table('berita')->orderBy('tanggal', 'DESC')->limit(5);
+        if (!empty($idSekarang)) {
+            $pk = $db->fieldExists('id_berita', 'berita') ? 'id_berita' : 'id';
+            $qTerkini->where($pk . ' !=', $idSekarang);
+        }
+        $beritaTerkini = $qTerkini->get()->getResultArray();
+    } catch (\Throwable $e) {
+        $beritaTerkini = [];
+    }
+}
+?>
+
+<div x-data="{ copied: false }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         <!-- ================= KONTEN UTAMA BERITA ================= -->
@@ -40,23 +82,23 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
 
             <!-- Breadcrumb -->
             <nav aria-label="Breadcrumb" class="text-xs font-semibold text-slate-500 flex flex-wrap items-center gap-2">
-                <a href="<?= base_url('/') ?>" class="hover:text-blue-700 transition">Beranda</a>
+                <a href="<?= base_url('/') ?>" class="hover:text-emerald-700 transition">Beranda</a>
                 <span>/</span>
-                <a href="<?= base_url('berita') ?>" class="hover:text-blue-700 transition">Berita</a>
+                <a href="<?= base_url('berita') ?>" class="hover:text-emerald-700 transition">Berita</a>
                 <span>/</span>
-                <span class="text-slate-800 font-bold line-clamp-1"><?= esc($berita['judul']) ?></span>
+                <span class="text-slate-800 font-bold line-clamp-1"><?= esc($berita['judul'] ?? '') ?></span>
             </nav>
 
             <!-- Kategori, Judul & Meta Data -->
             <div class="space-y-3.5 border-b border-slate-100 pb-6">
                 <?php if (!empty($berita['kategori'])) : ?>
-                    <span class="inline-block px-3 py-1 rounded-lg bg-blue-50 border border-blue-200/70 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-bold uppercase tracking-wider">
                         <?= esc($berita['kategori']) ?>
                     </span>
                 <?php endif; ?>
 
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
-                    <?= esc($berita['judul']) ?>
+                    <?= esc($berita['judul'] ?? '') ?>
                 </h1>
 
                 <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
@@ -70,7 +112,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     <?php endif; ?>
 
                     <div class="flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                         <time datetime="<?= esc($berita['tanggal'] ?? '') ?>">
@@ -91,13 +133,13 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
             </div>
 
             <!-- Gambar Utama -->
-            <?php if (!empty($berita['gambar'])) : ?>
-                <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/60 max-h-[460px] w-full">
+            <?php if ($gambarUtama !== '') : ?>
+                <div class="rounded-2xl overflow-hidden bg-emerald-950 border border-slate-200/60 max-h-[460px] w-full">
                     <img
-                        src="<?= base_url('uploads/berita/' . $berita['gambar']) ?>"
-                        alt="<?= esc($berita['judul']) ?>"
+                        src="<?= esc($gambarUtama) ?>"
+                        alt="<?= esc($berita['judul'] ?? '') ?>"
                         class="w-full h-full object-cover"
-                        onerror="this.onerror=null; this.src='https://placehold.co/1200x630/0f172a/f59e0b?text=Berita+SMK+YPPP+Wonomulyo';">
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x630/022c22/f59e0b?text=Berita+STAI+DDI+Majene';">
                 </div>
             <?php endif; ?>
 
@@ -111,7 +153,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
 
             <!-- Footer Artikel: Bagikan & Kembali -->
             <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <a href="<?= base_url('berita') ?>" class="inline-flex items-center text-xs font-extrabold text-blue-700 hover:text-amber-600 transition">
+                <a href="<?= base_url('berita') ?>" class="inline-flex items-center text-xs font-extrabold text-emerald-700 hover:text-amber-600 transition">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
                     </svg>
@@ -123,7 +165,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     <span class="text-xs font-semibold text-slate-400 mr-1">Bagikan:</span>
 
                     <!-- WhatsApp -->
-                    <a href="https://api.whatsapp.com/send?text=<?= urlencode($berita['judul'] . ' - ' . current_url()) ?>"
+                    <a href="https://api.whatsapp.com/send?text=<?= urlencode(($berita['judul'] ?? '') . ' - ' . current_url()) ?>"
                         target="_blank" rel="noopener noreferrer" title="Bagikan ke WhatsApp"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold transition">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -143,7 +185,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     </a>
 
                     <!-- X / Twitter -->
-                    <a href="https://twitter.com/intent/tweet?text=<?= urlencode($berita['judul']) ?>&url=<?= urlencode(current_url()) ?>"
+                    <a href="https://twitter.com/intent/tweet?text=<?= urlencode($berita['judul'] ?? '') ?>&url=<?= urlencode(current_url()) ?>"
                         target="_blank" rel="noopener noreferrer" title="Bagikan ke X (Twitter)"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -153,7 +195,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     </a>
 
                     <!-- Telegram -->
-                    <a href="https://t.me/share/url?url=<?= urlencode(current_url()) ?>&text=<?= urlencode($berita['judul']) ?>"
+                    <a href="https://t.me/share/url?url=<?= urlencode(current_url()) ?>&text=<?= urlencode($berita['judul'] ?? '') ?>"
                         target="_blank" rel="noopener noreferrer" title="Bagikan ke Telegram"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white text-xs font-bold transition">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -166,7 +208,7 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     <button type="button"
                         @click="navigator.clipboard.writeText('<?= current_url() ?>'); copied = true; setTimeout(() => copied = false, 2000)"
                         title="Salin Tautan"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-slate-950 text-xs font-bold transition">
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-emerald-950 text-xs font-bold transition">
                         <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                         </svg>
@@ -193,19 +235,20 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                     <div class="space-y-4 divide-y divide-slate-100">
                         <?php foreach ($beritaTerkini as $item) : ?>
                             <?php
-                            $slugOrId  = !empty($item['slug']) ? $item['slug'] : ($item['id_berita'] ?? '');
-                            $urlItem   = base_url('berita/detail/' . $slugOrId);
+                            $slugOrId = !empty($item['slug']) ? $item['slug'] : ($item['id_berita'] ?? $item['id'] ?? '');
+                            $urlItem  = base_url('berita/detail/' . $slugOrId);
+                            $imgItem  = $resolveImgBerita($item['gambar'] ?? '');
                             ?>
                             <div class="pt-3.5 first:pt-0 flex items-start gap-3 group">
-                                <a href="<?= $urlItem ?>" class="w-16 h-16 rounded-xl overflow-hidden bg-slate-900 shrink-0 border border-slate-200/60">
-                                    <?php if (!empty($item['gambar'])) : ?>
-                                        <img src="<?= base_url('uploads/berita/' . $item['gambar']) ?>"
-                                            alt="<?= esc($item['judul']) ?>"
+                                <a href="<?= $urlItem ?>" class="w-16 h-16 rounded-xl overflow-hidden bg-emerald-950 shrink-0 border border-slate-200/60">
+                                    <?php if ($imgItem !== '') : ?>
+                                        <img src="<?= esc($imgItem) ?>"
+                                            alt="<?= esc($item['judul'] ?? '') ?>"
                                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/0f172a/f59e0b?text=SMK';">
+                                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/022c22/f59e0b?text=STAI';">
                                     <?php else : ?>
                                         <div class="w-full h-full flex items-center justify-center text-[10px] font-bold text-amber-400">
-                                            SMK
+                                            STAI
                                         </div>
                                     <?php endif; ?>
                                 </a>
@@ -214,9 +257,9 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                                     <time class="block text-[11px] font-semibold text-amber-600">
                                         <?= !empty($item['tanggal']) ? date('d M Y', strtotime($item['tanggal'])) : '' ?>
                                     </time>
-                                    <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-700 transition line-clamp-2 leading-snug">
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 transition line-clamp-2 leading-snug">
                                         <a href="<?= $urlItem ?>">
-                                            <?= esc($item['judul']) ?>
+                                            <?= esc($item['judul'] ?? '') ?>
                                         </a>
                                     </h4>
                                 </div>
@@ -228,18 +271,18 @@ $shareDesc = character_limiter(strip_tags($berita['isi'] ?? ''), 150);
                 <?php endif; ?>
             </div>
 
-            <!-- Kartu Info PPDB Singkat di Sidebar -->
-            <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-6 text-white shadow-lg border border-blue-900/50 space-y-3">
+            <!-- Kartu Info PMB Singkat di Sidebar -->
+            <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 rounded-3xl p-6 text-white shadow-lg border border-emerald-800/60 space-y-3">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
-                    SPMB Online
+                    PMB Online
                 </span>
                 <h3 class="text-base font-extrabold leading-snug">
-                    Sistem Penerimaan Murid Baru SMK YPPP Wonomulyo
+                    Penerimaan Mahasiswa Baru <?= esc($namaKampus) ?>
                 </h3>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                    Daftarkan diri Anda secara online untuk bergabung bersama pilihan kompetensi keahlian unggulan kami.
+                <p class="text-xs text-emerald-100/85 leading-relaxed">
+                    Daftarkan diri Anda secara online untuk bergabung bersama pilihan program studi unggulan kami.
                 </p>
-                <a href="<?= base_url('ppdb') ?>" class="block w-full text-center py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
+                <a href="<?= base_url('pmb') ?>" class="block w-full text-center py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs rounded-xl shadow transition">
                     Daftar Sekarang &rarr;
                 </a>
             </div>

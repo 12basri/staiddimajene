@@ -3,22 +3,22 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
-use App\Models\ProfilSekolahModel;
+use App\Models\ProfilKampusModel;
 use App\Models\VisiMisiModel;
 
 class Profil extends BaseController
 {
-    protected ProfilSekolahModel $profilModel;
+    protected ProfilKampusModel $profilModel;
     protected VisiMisiModel $visiMisiModel;
 
     public function __construct()
     {
-        $this->profilModel   = new ProfilSekolahModel();
+        $this->profilModel   = new ProfilKampusModel();
         $this->visiMisiModel = new VisiMisiModel();
     }
 
     // ==========================================
-    // IDENTITAS & SAMBUTAN KEPALA SEKOLAH
+    // IDENTITAS & SAMBUTAN KETUA STAI
     // ==========================================
 
     public function identitas()
@@ -29,20 +29,20 @@ class Profil extends BaseController
 
         $profil = $this->profilModel->first();
 
-        // Jika data belum ada di tabel profil_sekolah, buat baris default
         if (!$profil) {
             $this->profilModel->insert([
-                'nama_sekolah'   => 'SMK YPPP Wonomulyo',
-                'akreditasi'     => 'A',
-                'kecamatan'      => 'Wonomulyo',
-                'kabupaten_kota' => 'Kab. Polewali Mandar',
+                'kode_pt'        => '213049',
+                'nama_kampus'    => 'STAI DDI Majene',
+                'akreditasi'     => 'Baik',
+                'kecamatan'      => 'Banggae',
+                'kabupaten_kota' => 'Kab. Majene',
                 'provinsi'       => 'Sulawesi Barat',
             ]);
             $profil = $this->profilModel->first();
         }
 
         $data = [
-            'title'  => 'Identitas & Sambutan Sekolah - SMK YPPP Wonomulyo',
+            'title'  => 'Identitas & Sambutan Kampus - STAI DDI Majene',
             'profil' => $profil,
         ];
 
@@ -55,15 +55,29 @@ class Profil extends BaseController
             return redirect()->to('/login');
         }
 
-        $profil = $this->profilModel->first();
-        $id     = $profil['id_profil'] ?? 1;
+        $db     = \Config\Database::connect();
+        $table  = $this->profilModel->table; // otomatis mengikuti nama tabel di Model
+        $fields = $db->getFieldNames($table);
+        $profil = $db->table($table)->get()->getRowArray();
 
-        $dataUpdate = [
-            'npsn'            => $this->request->getPost('npsn'),
-            'nama_sekolah'    => $this->request->getPost('nama_sekolah'),
+        // Nilai dari form (mendukung name baru maupun lama)
+        $kodePt    = $this->request->getPost('kode_pt') ?? $this->request->getPost('npsn');
+        $namaKamp  = $this->request->getPost('nama_kampus') ?? $this->request->getPost('nama_sekolah');
+        $ketua     = $this->request->getPost('ketua_stai') ?? $this->request->getPost('nama_ketua') ?? $this->request->getPost('kepala_sekolah');
+        $sambutan  = $this->request->getPost('sambutan_ketua') ?? $this->request->getPost('sambutan_kepsek');
+
+        // Peta kandidat nama kolom di database
+        $kandidatData = [
+            'kode_pt'         => $kodePt,
+            'npsn'            => $kodePt,
+            'nama_kampus'     => $namaKamp,
+            'nama_sekolah'    => $namaKamp,
             'akreditasi'      => $this->request->getPost('akreditasi'),
-            'kepala_sekolah'  => $this->request->getPost('kepala_sekolah'),
-            'sambutan_kepsek' => $this->request->getPost('sambutan_kepsek'),
+            'ketua_stai'      => $ketua,
+            'nama_ketua'      => $ketua,
+            'kepala_sekolah'  => $ketua,
+            'sambutan_ketua'  => $sambutan,
+            'sambutan_kepsek' => $sambutan,
             'sejarah'         => $this->request->getPost('sejarah'),
             'alamat'          => $this->request->getPost('alamat'),
             'kecamatan'       => $this->request->getPost('kecamatan'),
@@ -75,33 +89,52 @@ class Profil extends BaseController
             'maps'            => $this->request->getPost('maps'),
         ];
 
-        // Upload Logo Sekolah (jika ada file baru)
+        // Upload Logo Kampus (jika ada file baru)
         $fileLogo = $this->request->getFile('logo');
         if ($fileLogo && $fileLogo->isValid() && !$fileLogo->hasMoved()) {
             $namaLogo = $fileLogo->getRandomName();
-            $fileLogo->move('uploads/profil', $namaLogo);
-            $dataUpdate['logo'] = $namaLogo;
+            $fileLogo->move(FCPATH . 'uploads/profil', $namaLogo);
+            $kandidatData['logo'] = $namaLogo;
 
-            if (!empty($profil['logo']) && file_exists('uploads/profil/' . $profil['logo'])) {
-                @unlink('uploads/profil/' . $profil['logo']);
+            if (!empty($profil['logo']) && is_file(FCPATH . 'uploads/profil/' . $profil['logo'])) {
+                @unlink(FCPATH . 'uploads/profil/' . $profil['logo']);
             }
         }
 
-        // Upload Foto Kepala Sekolah (jika ada file baru)
-        $fileKepsek = $this->request->getFile('foto_kepsek');
-        if ($fileKepsek && $fileKepsek->isValid() && !$fileKepsek->hasMoved()) {
-            $namaKepsek = $fileKepsek->getRandomName();
-            $fileKepsek->move('uploads/profil', $namaKepsek);
-            $dataUpdate['foto_kepsek'] = $namaKepsek;
+        // Upload Foto Ketua STAI (mendukung name="foto_ketua" maupun name="foto_kepsek")
+        $fileKetua = $this->request->getFile('foto_ketua');
+        if (!$fileKetua || !$fileKetua->isValid()) {
+            $fileKetua = $this->request->getFile('foto_kepsek');
+        }
 
-            if (!empty($profil['foto_kepsek']) && file_exists('uploads/profil/' . $profil['foto_kepsek'])) {
-                @unlink('uploads/profil/' . $profil['foto_kepsek']);
+        if ($fileKetua && $fileKetua->isValid() && !$fileKetua->hasMoved()) {
+            $namaKetua = $fileKetua->getRandomName();
+            $fileKetua->move(FCPATH . 'uploads/profil', $namaKetua);
+            $kandidatData['foto_ketua']  = $namaKetua;
+            $kandidatData['foto_kepsek'] = $namaKetua;
+
+            $fotoLama = $profil['foto_ketua'] ?? $profil['foto_kepsek'] ?? '';
+            if (!empty($fotoLama) && is_file(FCPATH . 'uploads/profil/' . $fotoLama)) {
+                @unlink(FCPATH . 'uploads/profil/' . $fotoLama);
             }
         }
 
-        $this->profilModel->update($id, $dataUpdate);
+        // Filter hanya kolom yang benar-benar ada di tabel database
+        $dataUpdate = [];
+        foreach ($kandidatData as $kolom => $nilai) {
+            if (in_array($kolom, $fields, true) && $nilai !== null) {
+                $dataUpdate[$kolom] = $nilai;
+            }
+        }
 
-        return redirect()->to('/admin/profil/identitas')->with('success', 'Identitas dan profil sekolah berhasil diperbarui.');
+        if ($profil) {
+            $pk = in_array('id_profil', $fields, true) ? 'id_profil' : ($fields[0] ?? 'id');
+            $db->table($table)->where($pk, $profil[$pk])->update($dataUpdate);
+        } else {
+            $db->table($table)->insert($dataUpdate);
+        }
+
+        return redirect()->to('/admin/profil/identitas')->with('success', 'Identitas dan profil kampus berhasil diperbarui.');
     }
 
     // ==========================================
@@ -117,7 +150,7 @@ class Profil extends BaseController
         $visiMisi = $this->visiMisiModel->orderBy('id_visi', 'DESC')->first();
 
         $data = [
-            'title'     => 'Visi, Misi & Tujuan - SMK YPPP Wonomulyo',
+            'title'     => 'Visi, Misi & Tujuan - STAI DDI Majene',
             'visi_misi' => $visiMisi,
         ];
 
@@ -130,20 +163,31 @@ class Profil extends BaseController
             return redirect()->to('/login');
         }
 
-        $visiMisi = $this->visiMisiModel->orderBy('id_visi', 'DESC')->first();
+        $db       = \Config\Database::connect();
+        $table    = $this->visiMisiModel->table;
+        $fields   = $db->getFieldNames($table);
+        $pk       = in_array('id_visi', $fields, true) ? 'id_visi' : ($fields[0] ?? 'id');
+        $visiMisi = $db->table($table)->orderBy($pk, 'DESC')->get()->getRowArray();
 
-        $dataSimpan = [
+        $kandidatSimpan = [
             'visi'   => $this->request->getPost('visi'),
             'misi'   => $this->request->getPost('misi'),
             'tujuan' => $this->request->getPost('tujuan'),
         ];
 
-        if ($visiMisi) {
-            $this->visiMisiModel->update($visiMisi['id_visi'], $dataSimpan);
-        } else {
-            $this->visiMisiModel->insert($dataSimpan);
+        $dataSimpan = [];
+        foreach ($kandidatSimpan as $kolom => $nilai) {
+            if (in_array($kolom, $fields, true) && $nilai !== null) {
+                $dataSimpan[$kolom] = $nilai;
+            }
         }
 
-        return redirect()->to('/admin/profil/visi-misi')->with('success', 'Visi, Misi & Tujuan sekolah berhasil disimpan.');
+        if ($visiMisi) {
+            $db->table($table)->where($pk, $visiMisi[$pk])->update($dataSimpan);
+        } else {
+            $db->table($table)->insert($dataSimpan);
+        }
+
+        return redirect()->to('/admin/profil/visi-misi')->with('success', 'Visi, Misi & Tujuan kampus berhasil disimpan.');
     }
 }

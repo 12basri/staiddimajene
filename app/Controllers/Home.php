@@ -4,35 +4,39 @@ namespace App\Controllers;
 
 use App\Models\BannerModel;
 use App\Models\BeritaModel;
-use App\Models\DokumenModel;
-use App\Models\EkstrakurikulerModel;
+use App\Models\DokumenArsipModel;
+use App\Models\DosenTendikModel;
 use App\Models\FasilitasModel;
 use App\Models\GaleriModel;
-use App\Models\GtkModel;
-use App\Models\JurusanModel;
-use App\Models\MitraIndustriModel;
+use App\Models\LembagaUnitModel;
+use App\Models\MitraKerjasamaModel;
 use App\Models\PengumumanModel;
-use App\Models\PpdbModel;
+use App\Models\PmbPendaftarModel;
 use App\Models\PrestasiModel;
-use App\Models\ProfilSekolahModel;
+use App\Models\ProfilKampusModel;
+use App\Models\ProgramStudiModel;
 use App\Models\SliderModel;
+use App\Models\StrukturPejabatModel;
+use App\Models\UkmOrganisasiModel;
 use App\Models\VisiMisiModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Home extends BaseController
 {
-    protected ProfilSekolahModel $profilModel;
+    protected ProfilKampusModel $profilModel;
     protected VisiMisiModel $visiMisiModel;
-    protected JurusanModel $jurusanModel;
-    protected GtkModel $gtkModel;
-    protected EkstrakurikulerModel $ekskulModel;
+    protected StrukturPejabatModel $pejabatModel;
+    protected ProgramStudiModel $prodiModel;
+    protected DosenTendikModel $dosenModel;
+    protected LembagaUnitModel $lembagaModel;
+    protected UkmOrganisasiModel $ukmModel;
     protected FasilitasModel $fasilitasModel;
     protected PrestasiModel $prestasiModel;
-    protected MitraIndustriModel $mitraModel;
-    protected PpdbModel $ppdbModel;
+    protected MitraKerjasamaModel $mitraModel;
+    protected PmbPendaftarModel $pmbModel;
     protected BeritaModel $beritaModel;
     protected PengumumanModel $pengumumanModel;
-    protected DokumenModel $dokumenModel;
+    protected DokumenArsipModel $dokumenModel;
     protected GaleriModel $galeriModel;
     protected SliderModel $sliderModel;
     protected BannerModel $bannerModel;
@@ -41,38 +45,42 @@ class Home extends BaseController
     {
         helper(['text', 'url', 'number', 'form']);
 
-        $this->profilModel     = new ProfilSekolahModel();
+        $this->profilModel     = new ProfilKampusModel();
         $this->visiMisiModel   = new VisiMisiModel();
-        $this->jurusanModel    = new JurusanModel();
-        $this->gtkModel        = new GtkModel();
-        $this->ekskulModel     = new EkstrakurikulerModel();
+        $this->pejabatModel    = new StrukturPejabatModel();
+        $this->prodiModel      = new ProgramStudiModel();
+        $this->dosenModel      = new DosenTendikModel();
+        $this->lembagaModel    = new LembagaUnitModel();
+        $this->ukmModel        = new UkmOrganisasiModel();
         $this->fasilitasModel  = new FasilitasModel();
         $this->prestasiModel   = new PrestasiModel();
-        $this->mitraModel      = new MitraIndustriModel();
-        $this->ppdbModel       = new PpdbModel();
+        $this->mitraModel      = new MitraKerjasamaModel();
+        $this->pmbModel        = new PmbPendaftarModel();
         $this->beritaModel     = new BeritaModel();
         $this->pengumumanModel = new PengumumanModel();
-        $this->dokumenModel    = new DokumenModel();
+        $this->dokumenModel    = new DokumenArsipModel();
         $this->galeriModel     = new GaleriModel();
         $this->sliderModel     = new SliderModel();
         $this->bannerModel     = new BannerModel();
     }
 
     /**
-     * Data global untuk Navbar & Footer (Identitas Sekolah & Daftar Jurusan)
+     * Data global untuk Navbar & Footer (Identitas Kampus & Daftar Prodi)
      */
     private function getNavData(): array
     {
-        $profilSekolah = $this->profilModel->first() ?? [];
-        $navJurusan    = $this->jurusanModel
+        $profilKampus = $this->profilModel->first() ?? [];
+        $navProdi     = $this->prodiModel
             ->where('status', 'Aktif')
-            ->orderBy('nama_jurusan', 'ASC')
+            ->orderBy('nama_prodi', 'ASC')
             ->findAll();
 
         return [
-            'profilSekolah' => $profilSekolah,
-            'identitas'     => $profilSekolah,
-            'navJurusan'    => $navJurusan,
+            'profilKampus'  => $profilKampus,
+            'profilSekolah' => $profilKampus,
+            'identitas'     => $profilKampus,
+            'navProdi'      => $navProdi,
+            'navJurusan'    => $navProdi,
         ];
     }
 
@@ -83,20 +91,32 @@ class Home extends BaseController
     public function index(): string
     {
         $db           = \Config\Database::connect();
-        $tabelGtk     = $this->gtkModel->table ?? 'gtk';
-        $jurusanAktif = $this->jurusanModel->where('status', 'Aktif')->orderBy('id_jurusan', 'ASC')->findAll();
-        $mitraAktif   = $this->mitraModel->orderBy('id_mitra', 'DESC')->findAll();
+        $tabelDosen   = $this->dosenModel->table ?? 'dosen_tendik';
+        $tabelSlider  = $this->sliderModel->table ?? 'slider';
+        $tabelPejabat = $this->pejabatModel->table ?? 'struktur_pejabat';
 
-        $totalGtk = $db->fieldExists('status', $tabelGtk)
-            ? $this->gtkModel->where('status', 'Aktif')->countAllResults()
-            : $this->gtkModel->countAllResults();
+        $prodiAktif = $this->prodiModel->where('status', 'Aktif')->orderBy('id_prodi', 'ASC')->findAll();
+        $mitraAktif = $this->mitraModel->orderBy('id_mitra', 'DESC')->findAll();
+
+        $totalDosen = $db->fieldExists('status', $tabelDosen)
+            ? $this->dosenModel->where('status', 'Aktif')->countAllResults()
+            : $this->dosenModel->countAllResults();
+
+        // Query Sliders (aman jika kolom 'urutan' tidak tersedia)
+        $sliderOrder = $db->fieldExists('urutan', $tabelSlider) ? 'urutan' : ($this->sliderModel->primaryKey ?? 'id');
+        $sliders     = $this->sliderModel->where('status', 'aktif')->orderBy($sliderOrder, 'ASC')->findAll();
+
+        // Query Pejabat (aman jika kolom 'urutan' tidak tersedia)
+        $pejabatOrder = $db->fieldExists('urutan', $tabelPejabat) ? 'urutan' : ($this->pejabatModel->primaryKey ?? 'id_pejabat');
+        $pejabat      = $this->pejabatModel->where('status', 'Aktif')->orderBy($pejabatOrder, 'ASC')->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'SMK YPPP Wonomulyo - Unggul, Berkarakter & Siap Kerja',
-            'sliders'        => $this->sliderModel->where('status', 'aktif')->orderBy('urutan', 'ASC')->findAll(),
+            'title'          => 'STAI DDI Majene - Berilmu Amaliah, Beramal Ilmiah & Berakhlakul Karimah',
+            'sliders'        => $sliders,
             'banners'        => $this->bannerModel->where('status', 'aktif')->orderBy('id', 'DESC')->findAll(),
-            'jurusan'        => $jurusanAktif,
-            'jurusan_list'   => $jurusanAktif,
+            'prodi'          => $prodiAktif,
+            'prodi_list'     => $prodiAktif,
+            'pejabat'        => $pejabat,
             'berita'         => $this->beritaModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(6),
             'pengumuman'     => $this->pengumumanModel->where('status', 'Publish')->orderBy('tanggal', 'DESC')->findAll(4),
             'prestasi'       => $this->prestasiModel->orderBy('tahun', 'DESC')->orderBy('id_prestasi', 'DESC')->findAll(4),
@@ -104,28 +124,36 @@ class Home extends BaseController
             'mitra_list'     => $mitraAktif,
             'galeri'         => $this->galeriModel->orderBy('tanggal', 'DESC')->findAll(6),
 
-            // Statistik Realtime Sekolah
-            'total_jurusan'  => $this->jurusanModel->where('status', 'Aktif')->countAllResults(),
-            'total_gtk'      => $totalGtk,
-            'total_ekskul'   => $this->ekskulModel->where('status', 'Aktif')->countAllResults(),
+            // Statistik Realtime Kampus
+            'total_prodi'    => $this->prodiModel->where('status', 'Aktif')->countAllResults(),
+            'total_dosen'    => $totalDosen,
+            'total_ukm'      => $this->ukmModel->where('status', 'Aktif')->countAllResults(),
             'total_mitra'    => $this->mitraModel->countAllResults(),
             'total_prestasi' => $this->prestasiModel->countAllResults(),
         ]);
 
-        return view('pages/beranda', $data);
+        $viewPath = is_file(APPPATH . 'Views/pages/beranda.php')
+            ? 'pages/beranda'
+            : 'pages/home';
+
+        return view($viewPath, $data);
     }
 
     // ==========================================
-    // 2. PROFIL SEKOLAH
+    // 2. PROFIL KAMPUS
     // ==========================================
 
     public function profil(): string
     {
+        $db          = \Config\Database::connect();
+        $tabelSlider = $this->sliderModel->table ?? 'slider';
+        $sliderOrder = $db->fieldExists('urutan', $tabelSlider) ? 'urutan' : ($this->sliderModel->primaryKey ?? 'id');
+
         $profil  = $this->profilModel->first() ?? [];
-        $sliders = $this->sliderModel->where('status', 'aktif')->orderBy('urutan', 'ASC')->findAll();
+        $sliders = $this->sliderModel->where('status', 'aktif')->orderBy($sliderOrder, 'ASC')->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'     => 'Profil & Gambaran Umum - SMK YPPP Wonomulyo',
+            'title'     => 'Profil & Gambaran Umum - STAI DDI Majene',
             'profil'    => $profil,
             'identitas' => $profil,
             'banners'   => $sliders,
@@ -141,32 +169,58 @@ class Home extends BaseController
     public function visiMisi(): string
     {
         $data = array_merge($this->getNavData(), [
-            'title'     => 'Visi, Misi & Tujuan - SMK YPPP Wonomulyo',
+            'title'     => 'Visi, Misi & Tujuan - STAI DDI Majene',
             'visi_misi' => $this->visiMisiModel->orderBy('id_visi', 'DESC')->first() ?? [],
         ]);
 
         return view('pages/profil/visi_misi', $data);
     }
 
-    public function gtk(): string
+    public function strukturPejabat(): string
     {
-        $db       = \Config\Database::connect();
-        $tabelGtk = $this->gtkModel->table ?? 'gtk';
-        $kategori = $this->request->getGet('kategori');
+        $db           = \Config\Database::connect();
+        $tabelPejabat = $this->pejabatModel->table ?? 'struktur_pejabat';
+        $builder      = $this->pejabatModel->where('status', 'Aktif');
 
-        // Deteksi otomatis nama kolom yang ada pada tabel GTK
-        $kolomStatus   = $db->fieldExists('status', $tabelGtk) ? 'status' : null;
-        $kolomKategori = $db->fieldExists('kategori', $tabelGtk)
+        if ($db->fieldExists('urutan', $tabelPejabat)) {
+            $builder->orderBy('urutan', 'ASC');
+        }
+
+        $pejabatList = $builder->orderBy('id_pejabat', 'ASC')->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'        => 'Struktur Pejabat Kampus - STAI DDI Majene',
+            'pejabatList'  => $pejabatList,
+            'pejabat_list' => $pejabatList,
+            'pejabat'      => $pejabatList,
+        ]);
+
+        $viewPath = is_file(APPPATH . 'Views/pages/profil/pejabat.php')
+            ? 'pages/profil/pejabat'
+            : 'pages/profil/struktur_pejabat';
+
+        return view($viewPath, $data);
+    }
+
+    public function dosen(): string
+    {
+        $db         = \Config\Database::connect();
+        $tabelDosen = $this->dosenModel->table ?? 'dosen_tendik';
+        $kategori   = $this->request->getGet('kategori');
+
+        // Deteksi otomatis nama kolom yang ada pada tabel Dosen & Tendik
+        $kolomStatus   = $db->fieldExists('status', $tabelDosen) ? 'status' : null;
+        $kolomKategori = $db->fieldExists('kategori', $tabelDosen)
             ? 'kategori'
-            : ($db->fieldExists('jenis_ptk', $tabelGtk) ? 'jenis_ptk' : null);
-        $kolomUrutan   = $db->fieldExists('urutan', $tabelGtk) ? 'urutan' : null;
-        $kolomNama     = $db->fieldExists('nama', $tabelGtk)
-            ? 'nama'
-            : ($db->fieldExists('nama_lengkap', $tabelGtk)
-                ? 'nama_lengkap'
-                : ($db->fieldExists('nama_gtk', $tabelGtk) ? 'nama_gtk' : ($this->gtkModel->primaryKey ?? 'id_gtk')));
+            : ($db->fieldExists('jenis_ptk', $tabelDosen) ? 'jenis_ptk' : null);
+        $kolomUrutan   = $db->fieldExists('urutan', $tabelDosen) ? 'urutan' : null;
+        $kolomNama     = $db->fieldExists('nama_lengkap', $tabelDosen)
+            ? 'nama_lengkap'
+            : ($db->fieldExists('nama', $tabelDosen)
+                ? 'nama'
+                : ($db->fieldExists('nama_dosen', $tabelDosen) ? 'nama_dosen' : ($this->dosenModel->primaryKey ?? 'id_dosen')));
 
-        $builder = $this->gtkModel;
+        $builder = $this->dosenModel;
 
         if ($kolomStatus !== null) {
             $builder->where($kolomStatus, 'Aktif');
@@ -180,16 +234,32 @@ class Home extends BaseController
             $builder->orderBy($kolomUrutan, 'ASC');
         }
 
-        $gtkList = $builder->orderBy($kolomNama, 'ASC')->findAll();
+        $dosenList = $builder->orderBy($kolomNama, 'ASC')->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Guru & Tenaga Kependidikan - SMK YPPP Wonomulyo',
-            'gtkList'        => $gtkList,
-            'gtk_list'       => $gtkList,
+            'title'          => 'Dosen & Tenaga Kependidikan - STAI DDI Majene',
+            'dosenList'      => $dosenList,
+            'dosen_list'     => $dosenList,
             'filterKategori' => $kategori,
         ]);
 
-        return view('pages/profil/gtk', $data);
+        return view('pages/profil/dosen', $data);
+    }
+
+    public function lembaga(): string
+    {
+        $lembagaList = $this->lembagaModel
+            ->orderBy('id_lembaga', 'ASC')
+            ->findAll();
+
+        $data = array_merge($this->getNavData(), [
+            'title'        => 'Lembaga & Unit Kerja (LPM/LPPM) - STAI DDI Majene',
+            'lembagaList'  => $lembagaList,
+            'lembaga_list' => $lembagaList,
+            'lembaga'      => $lembagaList,
+        ]);
+
+        return view('pages/profil/lembaga', $data);
     }
 
     public function fasilitas(): string
@@ -203,7 +273,7 @@ class Home extends BaseController
         $fasilitasList = $this->fasilitasModel->orderBy('id_fasilitas', 'DESC')->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Sarana & Prasarana - SMK YPPP Wonomulyo',
+            'title'          => 'Sarana & Prasarana - STAI DDI Majene',
             'fasilitasList'  => $fasilitasList,
             'fasilitas_list' => $fasilitasList,
             'filterKategori' => $kategori,
@@ -213,74 +283,74 @@ class Home extends BaseController
     }
 
     // ==========================================
-    // 3. KOMPETENSI KEAHLIAN (JURUSAN)
+    // 3. PROGRAM STUDI
     // ==========================================
 
-    public function jurusan(): string
+    public function prodi(): string
     {
-        $jurusanList = $this->jurusanModel
+        $prodiList = $this->prodiModel
             ->where('status', 'Aktif')
-            ->orderBy('nama_jurusan', 'ASC')
+            ->orderBy('nama_prodi', 'ASC')
             ->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'        => 'Kompetensi Keahlian - SMK YPPP Wonomulyo',
-            'jurusanList'  => $jurusanList,
-            'jurusan_list' => $jurusanList,
+            'title'      => 'Program Studi - STAI DDI Majene',
+            'prodiList'  => $prodiList,
+            'prodi_list' => $prodiList,
         ]);
 
-        return view('pages/jurusan', $data);
+        return view('pages/prodi', $data);
     }
 
-    public function detailJurusan($param = null): string
+    public function detailProdi($param = null): string
     {
         if (!$param) {
-            throw PageNotFoundException::forPageNotFound('Kompetensi keahlian tidak ditemukan.');
+            throw PageNotFoundException::forPageNotFound('Program Studi tidak ditemukan.');
         }
 
-        $field   = is_numeric($param) ? 'id_jurusan' : 'slug';
-        $jurusan = $this->jurusanModel
+        $field = is_numeric($param) ? 'id_prodi' : 'slug';
+        $prodi = $this->prodiModel
             ->where('status', 'Aktif')
             ->where($field, $param)
             ->first();
 
-        if (!$jurusan) {
-            throw PageNotFoundException::forPageNotFound('Kompetensi keahlian tidak ditemukan.');
+        if (!$prodi) {
+            throw PageNotFoundException::forPageNotFound('Program Studi tidak ditemukan.');
         }
 
-        $jurusanLainnya = $this->jurusanModel
+        $prodiLainnya = $this->prodiModel
             ->where('status', 'Aktif')
-            ->where('id_jurusan !=', $jurusan['id_jurusan'])
+            ->where('id_prodi !=', $prodi['id_prodi'])
             ->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'          => $jurusan['nama_jurusan'] . ' - SMK YPPP Wonomulyo',
-            'jurusan'        => $jurusan,
-            'jurusanLainnya' => $jurusanLainnya,
+            'title'        => $prodi['nama_prodi'] . ' - STAI DDI Majene',
+            'prodi'        => $prodi,
+            'prodiLainnya' => $prodiLainnya,
         ]);
 
-        return view('pages/detail_jurusan', $data);
+        return view('pages/detail_prodi', $data);
     }
 
     // ==========================================
-    // 4. KESISWAAN (EKSKUL & PRESTASI) & BKK / MITRA
+    // 4. KEMAHASISWAAN (ORMAWA/UKM & PRESTASI) & MITRA KERJA SAMA
     // ==========================================
 
-    public function ekstrakurikuler(): string
+    public function ukm(): string
     {
-        $ekskulList = $this->ekskulModel
+        $ukmList = $this->ukmModel
             ->where('status', 'Aktif')
-            ->orderBy('nama_ekskul', 'ASC')
+            ->orderBy('nama_ukm', 'ASC')
             ->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'           => 'Ekstrakurikuler - SMK YPPP Wonomulyo',
-            'ekskulList'      => $ekskulList,
-            'ekskul_list'     => $ekskulList,
-            'ekstrakurikuler' => $ekskulList,
+            'title'    => 'ORMAWA & UKM Mahasiswa - STAI DDI Majene',
+            'ukmList'  => $ukmList,
+            'ukm_list' => $ukmList,
+            'ukm'      => $ukmList,
         ]);
 
-        return view('pages/ekstrakurikuler', $data);
+        return view('pages/ukm', $data);
     }
 
     public function prestasi(): string
@@ -297,7 +367,7 @@ class Home extends BaseController
             ->paginate(9, 'prestasi');
 
         $data = array_merge($this->getNavData(), [
-            'title'         => 'Prestasi Siswa & Sekolah - SMK YPPP Wonomulyo',
+            'title'         => 'Prestasi Mahasiswa, Dosen & Kampus - STAI DDI Majene',
             'prestasiList'  => $prestasiList,
             'prestasi_list' => $prestasiList,
             'prestasi'      => $prestasiList,
@@ -308,29 +378,29 @@ class Home extends BaseController
         return view('pages/prestasi', $data);
     }
 
-    public function mitraIndustri(): string
+    public function mitraKerjasama(): string
     {
         $keyword = $this->request->getGet('q');
 
         if (!empty($keyword)) {
             $this->mitraModel->groupStart()
-                ->like('nama_perusahaan', $keyword)
-                ->orLike('bidang_usaha', $keyword)
-                ->orLike('kota', $keyword)
+                ->like('nama_mitra', $keyword)
+                ->orLike('bidang_kerjasama', $keyword)
+                ->orLike('jenis_mitra', $keyword)
                 ->groupEnd();
         }
 
-        $mitraList = $this->mitraModel->orderBy('nama_perusahaan', 'ASC')->findAll();
+        $mitraList = $this->mitraModel->orderBy('id_mitra', 'DESC')->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'      => 'Mitra Industri & BKK - SMK YPPP Wonomulyo',
+            'title'      => 'Mitra Kerja Sama - STAI DDI Majene',
             'mitraList'  => $mitraList,
             'mitra_list' => $mitraList,
             'keyword'    => $keyword,
         ]);
 
-        $viewPath = is_file(APPPATH . 'Views/pages/mitra_industri.php')
-            ? 'pages/mitra_industri'
+        $viewPath = is_file(APPPATH . 'Views/pages/mitra_kerjasama.php')
+            ? 'pages/mitra_kerjasama'
             : 'pages/mitra';
 
         return view($viewPath, $data);
@@ -338,66 +408,68 @@ class Home extends BaseController
 
     public function mitra(): string
     {
-        return $this->mitraIndustri();
+        return $this->mitraKerjasama();
     }
 
     // ==========================================
-    // 5. PPDB ONLINE (PENERIMAAN PESERTA DIDIK BARU)
+    // 5. PMB ONLINE (PENERIMAAN MAHASISWA BARU)
     // ==========================================
 
-    public function ppdb(): string
+    public function pmb(): string
     {
-        $jurusanList = $this->jurusanModel
+        $prodiList = $this->prodiModel
             ->where('status', 'Aktif')
-            ->orderBy('nama_jurusan', 'ASC')
+            ->orderBy('nama_prodi', 'ASC')
             ->findAll();
 
         $data = array_merge($this->getNavData(), [
-            'title'        => 'PPDB Online - SMK YPPP Wonomulyo',
-            'jurusanList'  => $jurusanList,
-            'jurusan_list' => $jurusanList,
-            'brosurPpdb'   => $this->dokumenModel->where('kategori', 'PPDB')->where('akses', 'Publik')->findAll(),
+            'title'      => 'PMB Online - STAI DDI Majene',
+            'prodiList'  => $prodiList,
+            'prodi_list' => $prodiList,
+            'brosurPmb'  => $this->dokumenModel->where('kategori', 'PMB')->where('akses', 'Publik')->findAll(),
         ]);
 
-        return view('pages/ppdb', $data);
+        return view('pages/pmb', $data);
     }
 
-    public function daftarPpdb()
+    public function daftarPmb()
     {
         $rules = [
-            'nisn'                => 'required|min_length[10]|max_length[20]',
-            'nama_lengkap'        => 'required|min_length[3]|max_length[150]',
-            'jenis_kelamin'       => 'required|in_list[L,P]',
-            'asal_sekolah'        => 'required',
-            'id_jurusan_pilihan1' => 'required|numeric',
-            'no_hp_siswa'         => 'required',
-            'alamat'              => 'required',
+            'nisn'              => 'required|min_length[10]|max_length[20]',
+            'nama_lengkap'      => 'required|min_length[3]|max_length[150]',
+            'jenis_kelamin'     => 'required|in_list[L,P]',
+            'asal_sekolah'      => 'required',
+            'id_prodi_pilihan1' => 'required|numeric',
+            'no_hp_mahasiswa'   => 'required',
+            'alamat'            => 'required',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $noPendaftaran = 'PPDB-' . date('Y') . '-' . strtoupper(substr(uniqid(), -5));
+        $noPendaftaran = 'PMB-' . date('Y') . '-' . strtoupper(substr(uniqid(), -5));
 
-        $this->ppdbModel->insert([
-            'no_pendaftaran'      => $noPendaftaran,
-            'nisn'                => $this->request->getPost('nisn'),
-            'nama_lengkap'        => $this->request->getPost('nama_lengkap'),
-            'jenis_kelamin'       => $this->request->getPost('jenis_kelamin'),
-            'tempat_lahir'        => $this->request->getPost('tempat_lahir'),
-            'tanggal_lahir'       => $this->request->getPost('tanggal_lahir'),
-            'asal_sekolah'        => $this->request->getPost('asal_sekolah'),
-            'id_jurusan_pilihan1' => $this->request->getPost('id_jurusan_pilihan1'),
-            'id_jurusan_pilihan2' => $this->request->getPost('id_jurusan_pilihan2') ?: null,
-            'no_hp_siswa'         => $this->request->getPost('no_hp_siswa'),
-            'nama_orang_tua'      => $this->request->getPost('nama_orang_tua'),
-            'no_hp_ortu'          => $this->request->getPost('no_hp_ortu'),
-            'alamat'              => $this->request->getPost('alamat'),
-            'tahun_ajaran'        => date('Y') . '/' . (date('Y') + 1),
+        $this->pmbModel->insert([
+            'no_pendaftaran'    => $noPendaftaran,
+            'nisn'              => $this->request->getPost('nisn'),
+            'nik'               => $this->request->getPost('nik'),
+            'nama_lengkap'      => $this->request->getPost('nama_lengkap'),
+            'jenis_kelamin'     => $this->request->getPost('jenis_kelamin'),
+            'tempat_lahir'      => $this->request->getPost('tempat_lahir'),
+            'tanggal_lahir'     => $this->request->getPost('tanggal_lahir'),
+            'asal_sekolah'      => $this->request->getPost('asal_sekolah'),
+            'id_prodi_pilihan1' => $this->request->getPost('id_prodi_pilihan1'),
+            'id_prodi_pilihan2' => $this->request->getPost('id_prodi_pilihan2') ?: null,
+            'jalur_masuk'       => $this->request->getPost('jalur_masuk') ?: 'Reguler',
+            'no_hp_mahasiswa'   => $this->request->getPost('no_hp_mahasiswa'),
+            'nama_orang_tua'    => $this->request->getPost('nama_orang_tua'),
+            'no_hp_ortu'        => $this->request->getPost('no_hp_ortu'),
+            'alamat'            => $this->request->getPost('alamat'),
+            'tahun_akademik'    => date('Y') . '/' . (date('Y') + 1),
         ]);
 
-        return redirect()->to('/ppdb')->with('success', 'Pendaftaran berhasil! Nomor Pendaftaran Anda: <b>' . $noPendaftaran . '</b>');
+        return redirect()->to('/pmb')->with('success', 'Pendaftaran PMB berhasil! Nomor Pendaftaran Anda: <b>' . $noPendaftaran . '</b>');
     }
 
     // ==========================================
@@ -426,7 +498,7 @@ class Home extends BaseController
         $beritaList = $this->beritaModel->orderBy('tanggal', 'DESC')->paginate(9, 'berita');
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Berita & Artikel - SMK YPPP Wonomulyo',
+            'title'          => 'Berita & Artikel - STAI DDI Majene',
             'berita'         => $beritaList,
             'beritaList'     => $beritaList,
             'pager'          => $this->beritaModel->pager,
@@ -453,7 +525,6 @@ class Home extends BaseController
             throw PageNotFoundException::forPageNotFound('Berita tidak ditemukan.');
         }
 
-        // Tambah jumlah pembaca (views)
         $this->beritaModel->update($berita['id_berita'], [
             'views' => ($berita['views'] ?? 0) + 1,
         ]);
@@ -465,7 +536,7 @@ class Home extends BaseController
             ->findAll(5);
 
         $data = array_merge($this->getNavData(), [
-            'title'         => $berita['judul'] . ' - SMK YPPP Wonomulyo',
+            'title'         => $berita['judul'] . ' - STAI DDI Majene',
             'berita'        => $berita,
             'beritaTerkini' => $beritaTerkini,
         ]);
@@ -489,7 +560,7 @@ class Home extends BaseController
         $pengumumanList = $this->pengumumanModel->orderBy('tanggal', 'DESC')->paginate(10, 'pengumuman');
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Pengumuman Sekolah - SMK YPPP Wonomulyo',
+            'title'          => 'Pengumuman Akademik - STAI DDI Majene',
             'pengumuman'     => $pengumumanList,
             'pengumumanList' => $pengumumanList,
             'pager'          => $this->pengumumanModel->pager,
@@ -516,7 +587,7 @@ class Home extends BaseController
         }
 
         $data = array_merge($this->getNavData(), [
-            'title'      => $pengumuman['judul'] . ' - SMK YPPP Wonomulyo',
+            'title'      => $pengumuman['judul'] . ' - STAI DDI Majene',
             'pengumuman' => $pengumuman,
         ]);
 
@@ -538,7 +609,7 @@ class Home extends BaseController
         $galeriList = $this->galeriModel->orderBy('tanggal', 'DESC')->paginate(12, 'galeri');
 
         $data = array_merge($this->getNavData(), [
-            'title'       => 'Galeri Kegiatan - SMK YPPP Wonomulyo',
+            'title'       => 'Galeri Kegiatan - STAI DDI Majene',
             'galeri'      => $galeriList,
             'galeriList'  => $galeriList,
             'galeri_list' => $galeriList,
@@ -571,7 +642,7 @@ class Home extends BaseController
         $dokumenList = $this->dokumenModel->orderBy('id_dokumen', 'DESC')->paginate(10, 'dokumen');
 
         $data = array_merge($this->getNavData(), [
-            'title'          => 'Pusat Unduhan & Dokumen - SMK YPPP Wonomulyo',
+            'title'          => 'Pusat Unduhan & Dokumen Arsip - STAI DDI Majene',
             'dokumen'        => $dokumenList,
             'dokumenList'    => $dokumenList,
             'pager'          => $this->dokumenModel->pager,

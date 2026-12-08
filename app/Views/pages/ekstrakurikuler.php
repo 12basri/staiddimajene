@@ -5,12 +5,27 @@
 <?php
 try {
     $db = \Config\Database::connect();
-    // Ambil data ekstrakurikuler otomatis jika controller belum mengirim variabel $ekstrakurikuler / $ekskulList
-    $daftarEkskul = $ekstrakurikuler ?? $ekskul_list ?? $ekskulList ?? $db->table('ekstrakurikuler')
-        ->where('status', 'Aktif')
-        ->orderBy('nama_ekskul', 'ASC')
-        ->get()
-        ->getResultArray();
+    // Ambil data ekstrakurikuler otomatis jika controller belum mengirim variabel
+    if (isset($ekstrakurikuler)) {
+        $daftarEkskul = $ekstrakurikuler;
+    } elseif (isset($ekskul_list)) {
+        $daftarEkskul = $ekskul_list;
+    } elseif (isset($ekskulList)) {
+        $daftarEkskul = $ekskulList;
+    } else {
+        // Cek tabel 'ekstrakurikuler', jika tidak ada coba tabel 'ekskul'
+        $namaTabel = $db->tableExists('ekstrakurikuler') ? 'ekstrakurikuler' : ($db->tableExists('ekskul') ? 'ekskul' : '');
+        if ($namaTabel !== '') {
+            $builder = $db->table($namaTabel);
+            if ($db->fieldExists('status', $namaTabel)) {
+                $builder->where('status', 'Aktif');
+            }
+            $kolomUrut = $db->fieldExists('nama_ekskul', $namaTabel) ? 'nama_ekskul' : ($db->fieldExists('nama', $namaTabel) ? 'nama' : 'id');
+            $daftarEkskul = $builder->orderBy($kolomUrut, 'ASC')->get()->getResultArray();
+        } else {
+            $daftarEkskul = [];
+        }
+    }
 } catch (\Throwable $e) {
     $daftarEkskul = $ekstrakurikuler ?? $ekskul_list ?? $ekskulList ?? [];
 }
@@ -101,10 +116,41 @@ foreach ($daftarEkskul as $item) {
                 $jadwal     = $row['jadwal'] ?? $row['hari_latihan'] ?? 'Terjadwal Mingguan';
                 $tempat     = $row['tempat'] ?? $row['lokasi'] ?? 'Lingkungan Sekolah';
                 $deskripsi  = strip_tags((string)($row['deskripsi'] ?? $row['keterangan'] ?? 'Kegiatan pengembangan minat dan bakat siswa SMK YPPP Wonomulyo.'));
-                $fileFoto   = $row['gambar'] ?? $row['foto'] ?? '';
-                $urlFoto    = !empty($fileFoto)
-                    ? base_url('uploads/ekstrakurikuler/' . $fileFoto)
-                    : 'https://placehold.co/800x480/0f172a/f59e0b?text=' . urlencode($namaEkskul);
+
+                // Ambil nama file gambar dari berbagai kemungkinan nama kolom di database
+                $fileFoto = trim((string)(
+                    $row['gambar'] ??
+                    $row['foto'] ??
+                    $row['foto_ekskul'] ??
+                    $row['image'] ??
+                    $row['file_gambar'] ??
+                    $row['thumbnail'] ??
+                    $row['sampul'] ?? ''
+                ));
+
+                // Tentukan URL gambar yang valid sesuai letak file di folder public/
+                if ($fileFoto !== '') {
+                    $cleanPath = ltrim($fileFoto, '/');
+
+                    if (preg_match('/^https?:\/\//i', $fileFoto)) {
+                        $urlFoto = $fileFoto;
+                    } elseif (is_file(FCPATH . $cleanPath)) {
+                        // Jika di database sudah menyimpan path lengkap relatif terhadap public/ (misal: uploads/ekstrakurikuler/abc.jpg)
+                        $urlFoto = base_url($cleanPath);
+                    } elseif (is_file(FCPATH . 'uploads/ekstrakurikuler/' . $cleanPath)) {
+                        $urlFoto = base_url('uploads/ekstrakurikuler/' . $cleanPath);
+                    } elseif (is_file(FCPATH . 'uploads/ekskul/' . $cleanPath)) {
+                        $urlFoto = base_url('uploads/ekskul/' . $cleanPath);
+                    } elseif (is_file(FCPATH . 'uploads/' . $cleanPath)) {
+                        $urlFoto = base_url('uploads/' . $cleanPath);
+                    } elseif (is_file(FCPATH . 'img/ekstrakurikuler/' . $cleanPath)) {
+                        $urlFoto = base_url('img/ekstrakurikuler/' . $cleanPath);
+                    } else {
+                        $urlFoto = base_url('uploads/ekstrakurikuler/' . $cleanPath);
+                    }
+                } else {
+                    $urlFoto = 'https://placehold.co/800x480/0f172a/f59e0b?text=' . urlencode($namaEkskul);
+                }
 
                 $payloadModal = [
                     'nama'      => $namaEkskul,
@@ -123,8 +169,9 @@ foreach ($daftarEkskul as $item) {
                     <div>
                         <!-- Gambar Kegiatan Ekskul -->
                         <div class="relative aspect-video bg-slate-900 overflow-hidden">
-                            <img src="<?= $urlFoto ?>"
+                            <img src="<?= esc($urlFoto, 'attr') ?>"
                                 alt="<?= esc($namaEkskul) ?>"
+                                loading="lazy"
                                 @click='bukaDetail(<?= htmlspecialchars(json_encode($payloadModal), ENT_QUOTES, 'UTF-8') ?>)'
                                 class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-500"
                                 onerror="this.onerror=null; this.src='https://placehold.co/800x480/0f172a/f59e0b?text=Ekskul+SMK+YPPP';">

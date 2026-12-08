@@ -15,21 +15,25 @@ class Dashboard extends BaseController
 
         $db = \Config\Database::connect();
 
-        // Mengambil data ringkas statistik dari database SMK YPPP Wonomulyo
+        // Mengambil data ringkas statistik dari database STAI DDI Majene
         $data = [
-            'title'          => 'Dashboard Administrator - SMK YPPP Wonomulyo',
-            'total_jurusan'  => $db->table('jurusan')->countAllResults(),
-            'total_gtk'      => $db->table('gtk')->countAllResults(),
-            'total_ppdb'     => $db->table('ppdb_pendaftar')->countAllResults(),
-            'total_ekskul'   => $db->table('ekstrakurikuler')->countAllResults(),
+            'title'          => 'Dashboard Administrator - STAI DDI Majene',
+            'total_prodi'    => $db->table('program_studi')->countAllResults(),
+            'total_dosen'    => $db->table('dosen_tendik')->countAllResults(),
+            'total_pmb'      => $db->table('pmb_pendaftar')->countAllResults(),
+            'total_ukm'      => $db->table('ukm_organisasi')->countAllResults(),
             'total_prestasi' => $db->table('prestasi')->countAllResults(),
             'total_berita'   => $db->table('berita')->countAllResults(),
             'total_dokumen'  => $db->table('dokumen_arsip')->countAllResults(),
             'total_users'    => $db->table('users')->countAllResults(),
-            'berita_terbaru' => $db->table('berita')->orderBy('id_berita', 'DESC')->limit(5)->get()->getResultArray(),
-            'ppdb_terbaru'   => $db->table('ppdb_pendaftar')
-                ->select('ppdb_pendaftar.*, jurusan.nama_jurusan')
-                ->join('jurusan', 'jurusan.id_jurusan = ppdb_pendaftar.id_jurusan_pilihan1', 'left')
+            'berita_terbaru' => $db->table('berita')
+                ->orderBy('id_berita', 'DESC')
+                ->limit(5)
+                ->get()
+                ->getResultArray(),
+            'pmb_terbaru'    => $db->table('pmb_pendaftar')
+                ->select('pmb_pendaftar.*, program_studi.nama_prodi, program_studi.jenjang')
+                ->join('program_studi', 'program_studi.id_prodi = pmb_pendaftar.id_prodi_pilihan1', 'left')
                 ->orderBy('id_pendaftar', 'DESC')
                 ->limit(5)
                 ->get()

@@ -13,10 +13,11 @@ class PrestasiModel extends Model
     protected $allowedFields    = [
         'judul_prestasi',
         'nama_peraih',
+        'kategori_peraih',
         'tingkat',
         'peringkat',
         'tahun',
         'deskripsi',
-        'foto'
+        'foto',
     ];
 }

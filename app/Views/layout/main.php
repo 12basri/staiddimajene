@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'Dashboard Admin - SMK YPPP Wonomulyo' ?></title>
+    <title><?= esc($title ?? 'Dashboard Admin - STAI DDI Majene') ?></title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,13 +25,13 @@
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        smk: {
+                        kampus: {
                             navy: '#0f172a',
-                            sidebar: '#0f172a',
-                            sidebarHover: '#1e293b',
-                            blue: '#1d4ed8',
-                            lightblue: '#3b82f6',
-                            gold: '#f59e0b',
+                            sidebar: '#064e3b', // Hijau tua DDI untuk sidebar (atau '#0f172a' jika ingin tetap gelap netral)
+                            sidebarHover: '#065f46', // Hover hijau DDI (atau '#1e293b' jika sidebar gelap netral)
+                            primary: '#047857', // Emerald 700
+                            light: '#10b981', // Emerald 500
+                            gold: '#f59e0b', // Aksen emas
                             red: '#dc2626'
                         }
                     }

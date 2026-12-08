@@ -21,11 +21,24 @@ class Pengumuman extends BaseController
         }
 
         $data = [
-            'title'          => 'Pengumuman Sekolah - SMK YPPP Wonomulyo',
-            'pengumumanList' => $this->pengumumanModel->orderBy('tanggal', 'DESC')->orderBy('id_pengumuman', 'DESC')->findAll(),
+            'title'      => 'Pengumuman & Edaran Akademik - STAI DDI Majene',
+            'pengumuman' => $this->pengumumanModel->orderBy('tanggal', 'DESC')->orderBy('id_pengumuman', 'DESC')->findAll(),
         ];
 
         return view('admin/pengumuman/index', $data);
+    }
+
+    public function tambah()
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $data = [
+            'title' => 'Tambah Pengumuman - STAI DDI Majene',
+        ];
+
+        return view('admin/pengumuman/tambah', $data);
     }
 
     public function simpan()
@@ -34,15 +47,16 @@ class Pengumuman extends BaseController
             return redirect()->to('/login');
         }
 
-        $judul = $this->request->getPost('judul');
-        $slug  = url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
+        $judul = (string) $this->request->getPost('judul');
+        $slug  = url_title($judul, '-', true) . '-' . time();
 
         $dataSimpan = [
             'judul'   => $judul,
             'slug'    => $slug,
             'isi'     => $this->request->getPost('isi'),
+            'penulis' => $this->request->getPost('penulis') ?: (session()->get('nama_lengkap') ?? 'Bagian Akademik'),
             'tanggal' => $this->request->getPost('tanggal') ?: date('Y-m-d'),
-            'status'  => $this->request->getPost('status') ?? 'Aktif',
+            'status'  => $this->request->getPost('status') ?: 'Publish',
         ];
 
         $fileLampiran = $this->request->getFile('file_lampiran');
@@ -54,7 +68,26 @@ class Pengumuman extends BaseController
 
         $this->pengumumanModel->insert($dataSimpan);
 
-        return redirect()->to('/admin/pengumuman')->with('success', 'Pengumuman baru berhasil ditambahkan.');
+        return redirect()->to('/admin/pengumuman')->with('success', 'Pengumuman berhasil diterbitkan.');
+    }
+
+    public function edit($id)
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $pengumuman = $this->pengumumanModel->find($id);
+        if (!$pengumuman) {
+            return redirect()->to('/admin/pengumuman')->with('error', 'Data pengumuman tidak ditemukan.');
+        }
+
+        $data = [
+            'title'      => 'Edit Pengumuman - STAI DDI Majene',
+            'pengumuman' => $pengumuman,
+        ];
+
+        return view('admin/pengumuman/edit', $data);
     }
 
     public function update($id)
@@ -68,17 +101,16 @@ class Pengumuman extends BaseController
             return redirect()->to('/admin/pengumuman')->with('error', 'Data pengumuman tidak ditemukan.');
         }
 
-        $judul = $this->request->getPost('judul');
-        $slug  = ($pengumuman['judul'] === $judul)
-            ? $pengumuman['slug']
-            : url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
+        $judul = (string) $this->request->getPost('judul');
+        $slug  = ($judul !== $pengumuman['judul']) ? url_title($judul, '-', true) . '-' . time() : $pengumuman['slug'];
 
         $dataUpdate = [
             'judul'   => $judul,
             'slug'    => $slug,
             'isi'     => $this->request->getPost('isi'),
-            'tanggal' => $this->request->getPost('tanggal') ?: $pengumuman['tanggal'],
-            'status'  => $this->request->getPost('status') ?? 'Aktif',
+            'penulis' => $this->request->getPost('penulis'),
+            'tanggal' => $this->request->getPost('tanggal'),
+            'status'  => $this->request->getPost('status') ?: 'Publish',
         ];
 
         $fileLampiran = $this->request->getFile('file_lampiran');

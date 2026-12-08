@@ -3,23 +3,48 @@
 <!-- Meta Tags untuk Share Sosial Media -->
 <?= $this->section('head') ?>
 <?php
-$judulPengumuman = $pengumuman['judul'] ?? 'Detail Pengumuman - SMK YPPP Wonomulyo';
+try {
+    $db = \Config\Database::connect();
+    if (empty($identitas)) {
+        $identitas = $profilKampus ?? $profilSekolah ?? ($db->table('profil_kampus')->get()->getRowArray() ?? []);
+    }
+} catch (\Throwable $e) {
+    $identitas = $identitas ?? [];
+}
+
+$namaKampus      = $identitas['nama_kampus'] ?? $identitas['nama_sekolah'] ?? 'STAI DDI Majene';
+$judulPengumuman = $pengumuman['judul'] ?? 'Detail Pengumuman - ' . $namaKampus;
 $isiPengumuman   = $pengumuman['isi'] ?? $pengumuman['konten'] ?? $pengumuman['keterangan'] ?? '';
 $shareDesc       = character_limiter(strip_tags((string) $isiPengumuman), 150);
-$shareImg        = !empty($pengumuman['gambar'])
-    ? base_url('uploads/pengumuman/' . $pengumuman['gambar'])
-    : base_url('assets/images/default-share.jpg');
+
+// Helper resolusi URL file/gambar pengumuman
+$resolveFilePengumuman = static function (?string $file): string {
+    $raw = trim((string) $file);
+    if ($raw === '') {
+        return '';
+    }
+    if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+        return $raw;
+    }
+    if (is_file(FCPATH . ltrim($raw, '/'))) {
+        return base_url(ltrim($raw, '/'));
+    }
+    return base_url('uploads/pengumuman/' . ltrim($raw, '/'));
+};
+
+$gambarUtama = $resolveFilePengumuman($pengumuman['gambar'] ?? '');
+$shareImg    = $gambarUtama !== '' ? $gambarUtama : base_url('assets/images/default-share.jpg');
 ?>
 <meta property="og:type" content="article" />
-<meta property="og:site_name" content="SMK YPPP Wonomulyo" />
+<meta property="og:site_name" content="<?= esc($namaKampus) ?>" />
 <meta property="og:title" content="<?= esc($judulPengumuman) ?>" />
 <meta property="og:description" content="<?= esc($shareDesc) ?>" />
-<meta property="og:image" content="<?= $shareImg ?>" />
+<meta property="og:image" content="<?= esc($shareImg) ?>" />
 <meta property="og:url" content="<?= current_url() ?>" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="<?= esc($judulPengumuman) ?>" />
 <meta name="twitter:description" content="<?= esc($shareDesc) ?>" />
-<meta name="twitter:image" content="<?= $shareImg ?>" />
+<meta name="twitter:image" content="<?= esc($shareImg) ?>" />
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -33,10 +58,10 @@ if (empty($daftarPengumumanLain)) {
         $idSekarang = $pengumuman['id_pengumuman'] ?? $pengumuman['id'] ?? 0;
         $builder = $db->table('pengumuman');
         if ($idSekarang) {
-            $builder->where('id_pengumuman !=', $idSekarang);
+            $pk = $db->fieldExists('id_pengumuman', 'pengumuman') ? 'id_pengumuman' : 'id';
+            $builder->where($pk . ' !=', $idSekarang);
         }
         $daftarPengumumanLain = $builder->orderBy('tanggal', 'DESC')
-            ->orderBy('id_pengumuman', 'DESC')
             ->limit(5)
             ->get()
             ->getResultArray();
@@ -46,10 +71,11 @@ if (empty($daftarPengumumanLain)) {
 }
 
 $tanggalTampil = $pengumuman['tanggal'] ?? $pengumuman['created_at'] ?? '';
-$fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['dokumen'] ?? '';
+$fileLampiran  = $pengumuman['file_lampiran'] ?? $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['dokumen'] ?? '';
+$urlLampiran   = $resolveFilePengumuman($fileLampiran);
 ?>
 
-<div x-data="{ copied: false }" class="max-w-7xl mx-auto px-4 py-6 mb-16">
+<div x-data="{ copied: false }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         <!-- ================= KONTEN UTAMA PENGUMUMAN ================= -->
@@ -57,9 +83,9 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
 
             <!-- Breadcrumb -->
             <nav aria-label="Breadcrumb" class="text-xs font-semibold text-slate-500 flex flex-wrap items-center gap-2">
-                <a href="<?= base_url('/') ?>" class="hover:text-blue-700 transition">Beranda</a>
+                <a href="<?= base_url('/') ?>" class="hover:text-emerald-700 transition">Beranda</a>
                 <span>/</span>
-                <a href="<?= base_url('pengumuman') ?>" class="hover:text-blue-700 transition">Pengumuman</a>
+                <a href="<?= base_url('pengumuman') ?>" class="hover:text-emerald-700 transition">Pengumuman</a>
                 <span>/</span>
                 <span class="text-slate-800 font-bold line-clamp-1"><?= esc($judulPengumuman) ?></span>
             </nav>
@@ -68,7 +94,7 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
             <div class="space-y-3.5 border-b border-slate-100 pb-6">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-block px-3 py-1 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-bold uppercase tracking-wider">
-                        <?= esc($pengumuman['kategori'] ?? 'Pengumuman Resmi') ?>
+                        <?= esc($pengumuman['kategori'] ?? 'Edaran Kampus') ?>
                     </span>
                     <?php if (!empty($pengumuman['prioritas']) && strtolower($pengumuman['prioritas']) === 'penting') : ?>
                         <span class="inline-block px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold uppercase tracking-wider">
@@ -93,7 +119,7 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
 
                     <?php if (!empty($tanggalTampil)) : ?>
                         <div class="flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <time datetime="<?= esc($tanggalTampil) ?>">
@@ -105,10 +131,10 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
             </div>
 
             <!-- Gambar Utama Pengumuman (Jika Ada) -->
-            <?php if (!empty($pengumuman['gambar'])) : ?>
-                <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/60 max-h-[460px] w-full">
+            <?php if ($gambarUtama !== '') : ?>
+                <div class="rounded-2xl overflow-hidden bg-emerald-950 border border-slate-200/60 max-h-[460px] w-full">
                     <img
-                        src="<?= base_url('uploads/pengumuman/' . $pengumuman['gambar']) ?>"
+                        src="<?= esc($gambarUtama) ?>"
                         alt="<?= esc($judulPengumuman) ?>"
                         class="w-full h-full object-cover"
                         onerror="this.style.display='none';">
@@ -121,21 +147,21 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
             </div>
 
             <!-- Kotak Unduh Lampiran (Jika Pengumuman Memiliki File Lampiran PDF/Doc) -->
-            <?php if (!empty($fileLampiran)) : ?>
-                <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <?php if ($urlLampiran !== '') : ?>
+                <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                         </div>
                         <div>
-                            <p class="text-xs font-extrabold text-slate-800">Lampiran Dokumen Pengumuman</p>
-                            <p class="text-[11px] text-slate-500 break-all"><?= esc($fileLampiran) ?></p>
+                            <p class="text-xs font-extrabold text-slate-800">Lampiran Dokumen Edaran / Pengumuman</p>
+                            <p class="text-[11px] text-slate-500 break-all"><?= esc(basename($fileLampiran)) ?></p>
                         </div>
                     </div>
-                    <a href="<?= base_url('uploads/pengumuman/' . $fileLampiran) ?>" target="_blank" download
-                        class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition shrink-0">
+                    <a href="<?= esc($urlLampiran) ?>" target="_blank" rel="noopener noreferrer" download
+                        class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition shrink-0">
                         Unduh Lampiran &rarr;
                     </a>
                 </div>
@@ -143,7 +169,7 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
 
             <!-- Footer Artikel: Kembali & Bagikan Sosial Media -->
             <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <a href="<?= base_url('pengumuman') ?>" class="inline-flex items-center text-xs font-extrabold text-blue-700 hover:text-amber-600 transition">
+                <a href="<?= base_url('pengumuman') ?>" class="inline-flex items-center text-xs font-extrabold text-emerald-700 hover:text-amber-600 transition">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
                     </svg>
@@ -186,7 +212,7 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
                     <!-- Salin Link -->
                     <button type="button"
                         @click="navigator.clipboard.writeText('<?= current_url() ?>'); copied = true; setTimeout(() => copied = false, 2000)"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-slate-950 text-xs font-bold transition">
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-700 hover:text-emerald-950 text-xs font-bold transition">
                         <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                         </svg>
@@ -223,7 +249,7 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
                                         <?= esc(date('d M Y', strtotime($tglItem))) ?>
                                     </time>
                                 <?php endif; ?>
-                                <h4 class="text-xs sm:text-sm font-bold text-slate-800 hover:text-blue-700 transition line-clamp-2 leading-snug">
+                                <h4 class="text-xs sm:text-sm font-bold text-slate-800 hover:text-emerald-700 transition line-clamp-2 leading-snug">
                                     <a href="<?= $urlItem ?>">
                                         <?= esc($item['judul'] ?? '-') ?>
                                     </a>
@@ -236,18 +262,18 @@ $fileLampiran  = $pengumuman['file'] ?? $pengumuman['lampiran'] ?? $pengumuman['
                 <?php endif; ?>
             </div>
 
-            <!-- Kartu Info PPDB Singkat di Sidebar -->
-            <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-6 text-white shadow-lg border border-blue-900/50 space-y-3">
+            <!-- Kartu Info PMB Singkat di Sidebar -->
+            <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 rounded-3xl p-6 text-white shadow-lg border border-emerald-800/60 space-y-3">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
-                    SPMB Online
+                    PMB Online
                 </span>
                 <h3 class="text-base font-extrabold leading-snug">
-                    Sistem Penerimaan Murid Baru SMK YPPP Wonomulyo
+                    Penerimaan Mahasiswa Baru <?= esc($namaKampus) ?>
                 </h3>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                    Daftarkan diri Anda secara online untuk bergabung bersama pilihan kompetensi keahlian unggulan kami.
+                <p class="text-xs text-emerald-100/85 leading-relaxed">
+                    Daftarkan diri Anda secara online untuk bergabung bersama pilihan program studi unggulan kami.
                 </p>
-                <a href="<?= base_url('ppdb') ?>" class="block w-full text-center py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
+                <a href="<?= base_url('pmb') ?>" class="block w-full text-center py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs rounded-xl shadow transition">
                     Daftar Sekarang &rarr;
                 </a>
             </div>

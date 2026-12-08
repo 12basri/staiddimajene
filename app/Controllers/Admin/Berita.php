@@ -21,11 +21,24 @@ class Berita extends BaseController
         }
 
         $data = [
-            'title'      => 'Berita & Artikel - SMK YPPP Wonomulyo',
-            'beritaList' => $this->beritaModel->orderBy('tanggal', 'DESC')->orderBy('id_berita', 'DESC')->findAll(),
+            'title'  => 'Kelola Berita Kampus - STAI DDI Majene',
+            'berita' => $this->beritaModel->orderBy('tanggal', 'DESC')->orderBy('id_berita', 'DESC')->findAll(),
         ];
 
-        return view('admin/berita', $data);
+        return view('admin/berita/index', $data);
+    }
+
+    public function tambah()
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $data = [
+            'title' => 'Tulis Berita Baru - STAI DDI Majene',
+        ];
+
+        return view('admin/berita/tambah', $data);
     }
 
     public function simpan()
@@ -34,17 +47,18 @@ class Berita extends BaseController
             return redirect()->to('/login');
         }
 
-        $judul = $this->request->getPost('judul');
-        $slug  = url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
+        $judul = (string) $this->request->getPost('judul');
+        $slug  = url_title($judul, '-', true) . '-' . time();
 
         $dataSimpan = [
             'judul'    => $judul,
             'slug'     => $slug,
-            'kategori' => $this->request->getPost('kategori') ?? 'Berita Sekolah',
+            'kategori' => $this->request->getPost('kategori') ?: 'Berita Kampus',
             'isi'      => $this->request->getPost('isi'),
+            'penulis'  => $this->request->getPost('penulis') ?: (session()->get('nama_lengkap') ?? 'Humas STAI DDI Majene'),
             'tanggal'  => $this->request->getPost('tanggal') ?: date('Y-m-d'),
-            'penulis'  => session()->get('nama_lengkap') ?? 'Admin',
-            'status'   => $this->request->getPost('status') ?? 'Publish',
+            'views'    => 0,
+            'status'   => $this->request->getPost('status') ?: 'Publish',
         ];
 
         $fileGambar = $this->request->getFile('gambar');
@@ -56,7 +70,26 @@ class Berita extends BaseController
 
         $this->beritaModel->insert($dataSimpan);
 
-        return redirect()->to('/admin/berita')->with('success', 'Berita baru berhasil diterbitkan.');
+        return redirect()->to('/admin/berita')->with('success', 'Berita kampus berhasil diterbitkan.');
+    }
+
+    public function edit($id)
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        $berita = $this->beritaModel->find($id);
+        if (!$berita) {
+            return redirect()->to('/admin/berita')->with('error', 'Data berita tidak ditemukan.');
+        }
+
+        $data = [
+            'title'  => 'Edit Berita Kampus - STAI DDI Majene',
+            'berita' => $berita,
+        ];
+
+        return view('admin/berita/edit', $data);
     }
 
     public function update($id)
@@ -70,18 +103,17 @@ class Berita extends BaseController
             return redirect()->to('/admin/berita')->with('error', 'Data berita tidak ditemukan.');
         }
 
-        $judul = $this->request->getPost('judul');
-        $slug  = ($berita['judul'] === $judul)
-            ? $berita['slug']
-            : url_title($judul, '-', true) . '-' . substr(uniqid(), -4);
+        $judul = (string) $this->request->getPost('judul');
+        $slug  = ($judul !== $berita['judul']) ? url_title($judul, '-', true) . '-' . time() : $berita['slug'];
 
         $dataUpdate = [
             'judul'    => $judul,
             'slug'     => $slug,
-            'kategori' => $this->request->getPost('kategori') ?? 'Berita Sekolah',
+            'kategori' => $this->request->getPost('kategori') ?: 'Berita Kampus',
             'isi'      => $this->request->getPost('isi'),
-            'tanggal'  => $this->request->getPost('tanggal') ?: $berita['tanggal'],
-            'status'   => $this->request->getPost('status') ?? 'Publish',
+            'penulis'  => $this->request->getPost('penulis'),
+            'tanggal'  => $this->request->getPost('tanggal'),
+            'status'   => $this->request->getPost('status') ?: 'Publish',
         ];
 
         $fileGambar = $this->request->getFile('gambar');
@@ -97,7 +129,7 @@ class Berita extends BaseController
 
         $this->beritaModel->update($id, $dataUpdate);
 
-        return redirect()->to('/admin/berita')->with('success', 'Berita berhasil diperbarui.');
+        return redirect()->to('/admin/berita')->with('success', 'Berita kampus berhasil diperbarui.');
     }
 
     public function hapus($id)
@@ -114,6 +146,6 @@ class Berita extends BaseController
             $this->beritaModel->delete($id);
         }
 
-        return redirect()->to('/admin/berita')->with('success', 'Berita berhasil dihapus.');
+        return redirect()->to('/admin/berita')->with('success', 'Berita kampus berhasil dihapus.');
     }
 }
